@@ -1,0 +1,75 @@
+<div class="buybar" id="buybar">
+  <div class="wrap">
+    <div class="p" id="barprice">{{ section.settings.price | default: "$40" }}<small id="barname">{{ section.settings.bar_name | default: "Portable Silent Nebulizer" }}</small></div>
+    <button class="btn btn-cta" onclick="document.getElementById('atc').scrollIntoView({behavior:'smooth',block:'center'})">{{ section.settings.atc_label | default: "Get yours now, save 20%" }}</button>
+  </div>
+</div>
+
+<script>
+  var slides=['{% if section.settings.neb_img_12_jpg != blank %}{{ section.settings.neb_img_12_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-12.jpg' | asset_url }}{% endif %}', '{% if section.settings.neb_img_13_jpg != blank %}{{ section.settings.neb_img_13_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-13.jpg' | asset_url }}{% endif %}', '{% if section.settings.neb_img_14_jpg != blank %}{{ section.settings.neb_img_14_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-14.jpg' | asset_url }}{% endif %}', '{% if section.settings.neb_img_15_jpg != blank %}{{ section.settings.neb_img_15_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-15.jpg' | asset_url }}{% endif %}', '{% if section.settings.neb_img_16_jpg != blank %}{{ section.settings.neb_img_16_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-16.jpg' | asset_url }}{% endif %}', '{% if section.settings.neb_img_17_jpg != blank %}{{ section.settings.neb_img_17_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-17.jpg' | asset_url }}{% endif %}', '{% if section.settings.neb_img_18_jpg != blank %}{{ section.settings.neb_img_18_jpg | image_url: width: 600 }}{% else %}{{ 'neb-img-18.jpg' | asset_url }}{% endif %}'];
+  var gi=0, main=document.getElementById('mainimg'), thumbs=document.querySelectorAll('#thumbs button');
+  function galSet(i){gi=(i+slides.length)%slides.length;main.src=slides[gi];thumbs.forEach(function(b,k){b.classList.toggle('active',k===gi);});}
+  function galStep(d){galSet(gi+d);}
+  var bar=document.getElementById('buybar');
+  window.addEventListener('scroll',function(){if(window.scrollY>640){bar.classList.add('show');}else{bar.classList.remove('show');}},{passive:true});
+</script>
+
+{% schema %}
+{
+  "name": "Neb Buy Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bar_name",
+      "label": "Bar Name",
+      "default": "Portable Silent Nebulizer"
+    },
+    {
+      "type": "text",
+      "id": "atc_label",
+      "label": "Atc Label",
+      "default": "Get yours now, save 20%"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_12_jpg",
+      "label": "Image: neb-img-12.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_13_jpg",
+      "label": "Image: neb-img-13.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_14_jpg",
+      "label": "Image: neb-img-14.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_15_jpg",
+      "label": "Image: neb-img-15.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_16_jpg",
+      "label": "Image: neb-img-16.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_17_jpg",
+      "label": "Image: neb-img-17.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_18_jpg",
+      "label": "Image: neb-img-18.jpg"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Buy Bar"
+    }
+  ]
+}
+{% endschema %}

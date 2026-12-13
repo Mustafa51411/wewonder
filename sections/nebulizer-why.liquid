@@ -1,0 +1,68 @@
+<section class="section" id="why">   <div class="wrap">     <div class="center"><h2>{{ section.settings.why_l1 | default: "Cold season is here." }}<br>{{ section.settings.why_l2 | default: "What makes this nebulizer" }} <span class="hl">{{ section.settings.why_l3 | default: "a must at home" }}</span></h2></div>     <div class="gcards g3" style="margin-top:30px">       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><rect x="6" y="14" width="36" height="20" rx="10"/><path d="M15 24h.01M22 24h.01M29 24h.01M36 24h.01"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="20" rx="10"/><path d="M15 24h.01M22 24h.01M29 24h.01M36 24h.01"/></g></svg></div><b>{{ section.settings.why_card_1 | default: "Very fine mist, easy to breathe in" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><path d="M24 5c8 9 13 15 13 22a13 13 0 01-26 0c0-7 5-13 13-22z"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5c8 9 13 15 13 22a13 13 0 01-26 0c0-7 5-13 13-22z"/></g></svg></div><b>{{ section.settings.why_card_2 | default: "Less medicine wasted in the cup" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><path d="M24 41S6 30 6 18a9 9 0 0118-3 9 9 0 0118 3c0 12-18 23-18 23z"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S6 30 6 18a9 9 0 0118-3 9 9 0 0118 3c0 12-18 23-18 23z"/></g></svg></div><b>{{ section.settings.why_card_3 | default: "Calm baby, more medicine inside" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><path d="M6 19h8l9-8v26l-9-8H6z"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19h8l9-8v26l-9-8H6z"/><path d="M30 17a9 9 0 010 14M35 12a16 16 0 010 24"/></g></svg></div><b>{{ section.settings.why_card_4 | default: "No loud motor to scare baby" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><rect x="5" y="14" width="34" height="20" rx="5"/><path d="M43 21v6"/><path d="M22 18l-5 7h7l-4 6"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14" width="34" height="20" rx="5"/><path d="M43 21v6"/><path d="M22 18l-5 7h7l-4 6"/></g></svg></div><b>{{ section.settings.why_card_5 | default: "Works without a plug, even in a power cut" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><rect x="14" y="5" width="20" height="38" rx="8"/><circle cx="24" cy="30" r="3.5"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="5" width="20" height="38" rx="8"/><circle cx="24" cy="30" r="3.5"/></g></svg></div><b>{{ section.settings.why_card_6 | default: "One button, easy to use" }}</b><small></small></div>     </div>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb Why",
+  "settings": [
+    {
+      "type": "text",
+      "id": "why_l1",
+      "label": "Why L1",
+      "default": "Cold season is here."
+    },
+    {
+      "type": "text",
+      "id": "why_l2",
+      "label": "Why L2",
+      "default": "What makes this nebulizer"
+    },
+    {
+      "type": "text",
+      "id": "why_l3",
+      "label": "Why L3",
+      "default": "a must at home"
+    },
+    {
+      "type": "text",
+      "id": "why_card_1",
+      "label": "Why Card 1",
+      "default": "Very fine mist, easy to breathe in"
+    },
+    {
+      "type": "text",
+      "id": "why_card_2",
+      "label": "Why Card 2",
+      "default": "Less medicine wasted in the cup"
+    },
+    {
+      "type": "text",
+      "id": "why_card_3",
+      "label": "Why Card 3",
+      "default": "Calm baby, more medicine inside"
+    },
+    {
+      "type": "text",
+      "id": "why_card_4",
+      "label": "Why Card 4",
+      "default": "No loud motor to scare baby"
+    },
+    {
+      "type": "text",
+      "id": "why_card_5",
+      "label": "Why Card 5",
+      "default": "Works without a plug, even in a power cut"
+    },
+    {
+      "type": "text",
+      "id": "why_card_6",
+      "label": "Why Card 6",
+      "default": "One button, easy to use"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Why"
+    }
+  ]
+}
+{% endschema %}

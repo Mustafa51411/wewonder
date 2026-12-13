@@ -1,0 +1,103 @@
+<section class="section" style="background:var(--sky-soft)">   <div class="wrap">     <div class="center"><h2>{{ section.settings.care_h1 | default: "Easy to keep" }} <span class="hl">{{ section.settings.care_h2 | default: "clean" }}</span></h2></div>     <div class="gcards" style="margin-top:30px">       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><path d="M24 5c8 9 13 15 13 22a13 13 0 01-26 0c0-7 5-13 13-22z"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5c8 9 13 15 13 22a13 13 0 01-26 0c0-7 5-13 13-22z"/></g></svg></div><b>{{ section.settings.care_card_1 | default: "Rinse with water after each use" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><circle cx="24" cy="24" r="9"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M37 11l-3.5 3.5M14.5 33.5L11 37"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="9"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M37 11l-3.5 3.5M14.5 33.5L11 37"/></g></svg></div><b>{{ section.settings.care_card_2 | default: "Let it dry in the air" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><rect x="6" y="14" width="36" height="20" rx="10"/><path d="M15 24h.01M22 24h.01M29 24h.01M36 24h.01"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="20" rx="10"/><path d="M15 24h.01M22 24h.01M29 24h.01M36 24h.01"/></g></svg></div><b>{{ section.settings.care_card_3 | default: "Do not touch the mesh" }}</b><small></small></div>       <div class="gc"><div class="i" style="background:none;width:auto;height:auto;margin:0 auto 8px"><svg class="ico" viewBox="0 0 48 48"><g transform="translate(3.5,3.5)" fill="#8FD9F5" stroke="none"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></g><g fill="none" stroke="#1A2B3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></g></svg></div><b>{{ section.settings.care_card_4 | default: "Need help? Message us on WhatsApp" }}</b><small></small></div>     </div>     <div class="rowx" style="margin-top:44px">       <div><p class="pumphook">{{ section.settings.pump_hook | default: "Looking for a pump?" }}</p><img class="pumpimg" src="{% if section.settings.neb_img_10_jpg != blank %}{{ section.settings.neb_img_10_jpg | image_url: width: 1600 }}{% else %}{% if section.settings.neb_img_10_jpg != blank %}{{ section.settings.neb_img_10_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-10.jpg' | asset_url }}{% endif %}{% endif %}" alt="WeeWonders {{ section.settings.pump_h2 | default: "wearable breast pump" }} kit"></div>       <div class="txt"><div class="kick">{{ section.settings.pump_kick | default: "Also from WeeWonders" }}</div><h2>{{ section.settings.pump_h1 | default: "Meet our hero, the" }} <span class="hl">{{ section.settings.pump_h2 | default: "wearable breast pump" }}</span></h2><ul class="bl"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.pump_b1 | default: "Hands-free, sits inside your bra" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.pump_b2 | default: "Quiet, under 50 dB" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.pump_b3 | default: "5 to 6 sessions per charge" }}</li></ul><a class="btn-link" href="https://weewonderslb.com/collections/all/products/weewonders-electrical-wearable-breast-pump" target="_blank" rel="noopener">{{ section.settings.pump_btn | default: "Browse the pump" }}</a></div>     </div>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb Care",
+  "settings": [
+    {
+      "type": "text",
+      "id": "care_h1",
+      "label": "Care H1",
+      "default": "Easy to keep"
+    },
+    {
+      "type": "text",
+      "id": "care_h2",
+      "label": "Care H2",
+      "default": "clean"
+    },
+    {
+      "type": "text",
+      "id": "care_card_1",
+      "label": "Care Card 1",
+      "default": "Rinse with water after each use"
+    },
+    {
+      "type": "text",
+      "id": "care_card_2",
+      "label": "Care Card 2",
+      "default": "Let it dry in the air"
+    },
+    {
+      "type": "text",
+      "id": "care_card_3",
+      "label": "Care Card 3",
+      "default": "Do not touch the mesh"
+    },
+    {
+      "type": "text",
+      "id": "care_card_4",
+      "label": "Care Card 4",
+      "default": "Need help? Message us on WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "pump_hook",
+      "label": "Pump Hook",
+      "default": "Looking for a pump?"
+    },
+    {
+      "type": "text",
+      "id": "pump_h2",
+      "label": "Pump H2",
+      "default": "wearable breast pump"
+    },
+    {
+      "type": "text",
+      "id": "pump_kick",
+      "label": "Pump Kick",
+      "default": "Also from WeeWonders"
+    },
+    {
+      "type": "text",
+      "id": "pump_h1",
+      "label": "Pump H1",
+      "default": "Meet our hero, the"
+    },
+    {
+      "type": "text",
+      "id": "pump_b1",
+      "label": "Pump B1",
+      "default": "Hands-free, sits inside your bra"
+    },
+    {
+      "type": "text",
+      "id": "pump_b2",
+      "label": "Pump B2",
+      "default": "Quiet, under 50 dB"
+    },
+    {
+      "type": "text",
+      "id": "pump_b3",
+      "label": "Pump B3",
+      "default": "5 to 6 sessions per charge"
+    },
+    {
+      "type": "text",
+      "id": "pump_btn",
+      "label": "Pump Btn",
+      "default": "Browse the pump"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_10_jpg",
+      "label": "Image: neb-img-10.jpg"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Care"
+    }
+  ]
+}
+{% endschema %}

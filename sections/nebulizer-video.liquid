@@ -1,0 +1,31 @@
+<section class="section" id="action" style="background:var(--navy);color:#fff">   <div class="wrap center">     <h2 style="color:#fff">{{ section.settings.action_h1 | default: "See it" }} <span style="color:var(--sky)">{{ section.settings.action_h2 | default: "in action" }}</span></h2>     <video class="vid" style="max-width:360px;aspect-ratio:9/16;margin:28px auto 0" src="{% if section.settings.neb_vid_01_mp4 != blank %}{{ section.settings.neb_vid_01_mp4.sources.first.url }}{% else %}{{ 'neb-vid-01.mp4' | asset_url }}{% endif %}" controls autoplay muted loop playsinline></video>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb Video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "action_h1",
+      "label": "Action H1",
+      "default": "See it"
+    },
+    {
+      "type": "text",
+      "id": "action_h2",
+      "label": "Action H2",
+      "default": "in action"
+    },
+    {
+      "type": "video",
+      "id": "neb_vid_01_mp4",
+      "label": "Video: neb-vid-01.mp4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Video"
+    }
+  ]
+}
+{% endschema %}

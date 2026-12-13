@@ -1,0 +1,110 @@
+<section class="section" style="background:var(--sky-soft)" id="faq">   <div class="wrap">     <div class="center"><h2><span class="hl">{{ section.settings.faq_h1 | default: "Questions" }}</span> {{ section.settings.faq_h2 | default: "parents ask" }}</h2></div>     <div class="faq">       <details><summary>Does it work with my child’s medication?<span class="pm">+</span></summary><p>{{ section.settings.faq_a1 | default: "It works with many liquid medicines. Ask your doctor or pharmacist about yours first." }}</p></details>       <details><summary>{{ section.settings.faq_q2 | default: "Is it really quiet?" }}<span class="pm">+</span></summary><p>{{ section.settings.faq_a2 | default: "Yes. It has no loud motor, only a soft hum." }}</p></details>       <details><summary>{{ section.settings.faq_q3 | default: "How long does a session take?" }}<span class="pm">+</span></summary><p>{{ section.settings.faq_a3 | default: "Your doctor decides. Follow what they tell you." }}</p></details>       <details><summary>{{ section.settings.faq_q4 | default: "Is it rechargeable?" }}<span class="pm">+</span></summary><p>{{ section.settings.faq_a4 | default: "It works on AA batteries or with a USB cable. Message us on WhatsApp for details." }}</p></details>       <details><summary>{{ section.settings.faq_q5 | default: "How do I clean it?" }}<span class="pm">+</span></summary><p>{{ section.settings.faq_a5 | default: "Rinse the cup, mask and mouthpiece with clean water after each use. Let them dry. Do not touch the mesh." }}</p></details>       <details><summary>{{ section.settings.faq_q6 | default: "What comes in the box?" }}<span class="pm">+</span></summary><p>{{ section.settings.faq_a6 | default: "The nebulizer and 2 masks. Message us on WhatsApp for the full list." }}</p></details>       <details><summary>{{ section.settings.faq_q7 | default: "How fast is delivery, and can I pay on delivery?" }}<span class="pm">+</span></summary><p>{{ section.settings.faq_a7 | default: "Delivery in Lebanon takes 2-3 days. You pay cash when it arrives." }}</p></details>     </div>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_h1",
+      "label": "Faq H1",
+      "default": "Questions"
+    },
+    {
+      "type": "text",
+      "id": "faq_h2",
+      "label": "Faq H2",
+      "default": "parents ask"
+    },
+    {
+      "type": "text",
+      "id": "faq_a1",
+      "label": "Faq A1",
+      "default": "It works with many liquid medicines. Ask your doctor or pharmacist about yours first."
+    },
+    {
+      "type": "text",
+      "id": "faq_q2",
+      "label": "Faq Q2",
+      "default": "Is it really quiet?"
+    },
+    {
+      "type": "text",
+      "id": "faq_a2",
+      "label": "Faq A2",
+      "default": "Yes. It has no loud motor, only a soft hum."
+    },
+    {
+      "type": "text",
+      "id": "faq_q3",
+      "label": "Faq Q3",
+      "default": "How long does a session take?"
+    },
+    {
+      "type": "text",
+      "id": "faq_a3",
+      "label": "Faq A3",
+      "default": "Your doctor decides. Follow what they tell you."
+    },
+    {
+      "type": "text",
+      "id": "faq_q4",
+      "label": "Faq Q4",
+      "default": "Is it rechargeable?"
+    },
+    {
+      "type": "text",
+      "id": "faq_a4",
+      "label": "Faq A4",
+      "default": "It works on AA batteries or with a USB cable. Message us on WhatsApp for details."
+    },
+    {
+      "type": "text",
+      "id": "faq_q5",
+      "label": "Faq Q5",
+      "default": "How do I clean it?"
+    },
+    {
+      "type": "text",
+      "id": "faq_a5",
+      "label": "Faq A5",
+      "default": "Rinse the cup, mask and mouthpiece with clean water after each use. Let them dry. Do not touch the mesh."
+    },
+    {
+      "type": "text",
+      "id": "care_card_3",
+      "label": "Care Card 3",
+      "default": "Do not touch the mesh"
+    },
+    {
+      "type": "text",
+      "id": "faq_q6",
+      "label": "Faq Q6",
+      "default": "What comes in the box?"
+    },
+    {
+      "type": "text",
+      "id": "faq_a6",
+      "label": "Faq A6",
+      "default": "The nebulizer and 2 masks. Message us on WhatsApp for the full list."
+    },
+    {
+      "type": "text",
+      "id": "faq_q7",
+      "label": "Faq Q7",
+      "default": "How fast is delivery, and can I pay on delivery?"
+    },
+    {
+      "type": "text",
+      "id": "faq_a7",
+      "label": "Faq A7",
+      "default": "Delivery in Lebanon takes 2-3 days. You pay cash when it arrives."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb FAQ"
+    }
+  ]
+}
+{% endschema %}

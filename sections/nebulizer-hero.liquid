@@ -1,0 +1,143 @@
+<section class="pdp single">   <div class="wrap">     <div class="gallery">       <div class="g-main">         <img width="1000" height="1000" loading="eager" fetchpriority="high" id="mainimg" src="{% if section.settings.neb_img_02_jpg != blank %}{{ section.settings.neb_img_02_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-02.jpg' | asset_url }}{% endif %}" alt="WeeWonders {{ section.settings.bar_name | default: "Portable Silent Nebulizer" }}">         <div class="g-nav g-prev" onclick="galStep(-1)">‹</div>         <div class="g-nav g-next" onclick="galStep(1)">›</div>       </div>       <div class="g-thumbs" id="thumbs" style="grid-template-columns:repeat(7,1fr)">         <button class="active" onclick="galSet(0)"><img width="200" height="200" loading="eager" src="{% if section.settings.neb_img_03_jpg != blank %}{{ section.settings.neb_img_03_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-03.jpg' | asset_url }}{% endif %}" alt=""></button><button class="" onclick="galSet(1)"><img width="200" height="200" loading="lazy" src="{% if section.settings.neb_img_04_jpg != blank %}{{ section.settings.neb_img_04_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-04.jpg' | asset_url }}{% endif %}" alt=""></button><button class="" onclick="galSet(2)"><img width="200" height="200" loading="lazy" src="{% if section.settings.neb_img_05_jpg != blank %}{{ section.settings.neb_img_05_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-05.jpg' | asset_url }}{% endif %}" alt=""></button><button class="" onclick="galSet(3)"><img width="200" height="200" loading="lazy" src="{% if section.settings.neb_img_06_jpg != blank %}{{ section.settings.neb_img_06_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-06.jpg' | asset_url }}{% endif %}" alt=""></button><button class="" onclick="galSet(4)"><img width="200" height="200" loading="lazy" src="{% if section.settings.neb_img_07_jpg != blank %}{{ section.settings.neb_img_07_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-07.jpg' | asset_url }}{% endif %}" alt=""></button><button class="" onclick="galSet(5)"><img width="200" height="200" loading="lazy" src="{% if section.settings.neb_img_08_jpg != blank %}{{ section.settings.neb_img_08_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-08.jpg' | asset_url }}{% endif %}" alt=""></button><button class="" onclick="galSet(6)"><img width="200" height="200" loading="lazy" src="{% if section.settings.neb_img_09_jpg != blank %}{{ section.settings.neb_img_09_jpg | image_url: width: 1600 }}{% else %}{{ 'neb-img-09.jpg' | asset_url }}{% endif %}" alt=""></button>       </div>     </div>     <div class="buy">       <h1 class="ttl" style="font-size:38px;font-weight:800;font-family:Plus Jakarta Sans,system-ui,sans-serif;">{{ section.settings.title | default: "WeeWonders Portable Silent Nebulizer" }}</h1>       <p class="sub">{{ section.settings.subtitle | default: "Ready for the cold season" }}</p>       <div class="pricebig"><span class="now" style="font-size:56px;font-weight:800;font-family:Plus Jakarta Sans,system-ui,sans-serif;">{{ section.settings.price | default: "$40" }}</span><span class="was">{{ section.settings.was_price | default: "$50" }}</span><span class="save">{{ section.settings.save_text | default: "Save 20%" }}</span></div>       <ul class="ksp">         <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9a4 4 0 010 6"/></svg></span>{{ section.settings.ksp_1 | default: "Silent mesh, very low sound" }}</li>         <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="18" rx="4"/><circle cx="12" cy="14" r="1.2"/></svg></span>{{ section.settings.ksp_2 | default: "Palm-sized, fits in your bag" }}</li>         <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="3"/><path d="M21 10v4"/></svg></span>{{ section.settings.ksp_3 | default: "Batteries or USB, no outlet needed" }}</li>         <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c4-4 12-4 16 0-1 6-4 10-8 11-4-1-7-5-8-11z"/></svg></span>{{ section.settings.ksp_4 | default: "2 masks included" }}</li>       </ul>       {%- comment -%} Real Shopify add-to-cart form. Native submit goes to /cart so the customer can review and check out. {%- endcomment -%}
+      {%- form 'product', product, id: 'neb-atc-form', class: 'neb-atc-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button class="btn btn-cta btn-lg" id="atc" type="submit" name="add"{% unless product.selected_or_first_available_variant.available %} disabled{% endunless %}>{{ section.settings.atc_label | default: "Get yours now, save 20%" }}</button>
+      {%- endform -%}       <a class="btn btn-lg btn-whatsapp" href="https://wa.me/{{ section.settings.whatsapp | default: "96181670851" }}?text=Hi%2C%20I%27d%20like%20to%20order%20the%20Portable%20Silent%20Nebulizer" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8A9.9 9.9 0 016.9 20.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1112 21.8M12 0A12 12 0 000 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6A12 12 0 1012 0"/></svg>{{ section.settings.wa_label | default: "Order on WhatsApp" }}</a>       <p class="micro">{{ section.settings.micro | default: "Use only with medication prescribed by your doctor, and as they direct" }}.</p>     </div>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bar_name",
+      "label": "Bar Name",
+      "default": "Portable Silent Nebulizer"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "WeeWonders Portable Silent Nebulizer"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Ready for the cold season"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$40"
+    },
+    {
+      "type": "text",
+      "id": "was_price",
+      "label": "Was Price",
+      "default": "$50"
+    },
+    {
+      "type": "text",
+      "id": "save_text",
+      "label": "Save Text",
+      "default": "Save 20%"
+    },
+    {
+      "type": "text",
+      "id": "ksp_1",
+      "label": "Ksp 1",
+      "default": "Silent mesh, very low sound"
+    },
+    {
+      "type": "text",
+      "id": "ksp_2",
+      "label": "Ksp 2",
+      "default": "Palm-sized, fits in your bag"
+    },
+    {
+      "type": "text",
+      "id": "ksp_3",
+      "label": "Ksp 3",
+      "default": "Batteries or USB, no outlet needed"
+    },
+    {
+      "type": "text",
+      "id": "ksp_4",
+      "label": "Ksp 4",
+      "default": "2 masks included"
+    },
+    {
+      "type": "text",
+      "id": "atc_label",
+      "label": "Atc Label",
+      "default": "Get yours now, save 20%"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp",
+      "label": "Whatsapp",
+      "default": "96181670851"
+    },
+    {
+      "type": "text",
+      "id": "wa_label",
+      "label": "Wa Label",
+      "default": "Order on WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "micro",
+      "label": "Micro",
+      "default": "Use only with medication prescribed by your doctor, and as they direct"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_02_jpg",
+      "label": "Image: neb-img-02.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_03_jpg",
+      "label": "Image: neb-img-03.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_04_jpg",
+      "label": "Image: neb-img-04.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_05_jpg",
+      "label": "Image: neb-img-05.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_06_jpg",
+      "label": "Image: neb-img-06.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_07_jpg",
+      "label": "Image: neb-img-07.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_08_jpg",
+      "label": "Image: neb-img-08.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "neb_img_09_jpg",
+      "label": "Image: neb-img-09.jpg"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Hero"
+    }
+  ]
+}
+{% endschema %}

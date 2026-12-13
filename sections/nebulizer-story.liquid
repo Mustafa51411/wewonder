@@ -1,0 +1,225 @@
+<section class="section alt" style="padding-top:20px">   <div class="wrap">     <div class="rowx">       <video class="vid" src="{% if section.settings.neb_vid_02_mp4 != blank %}{{ section.settings.neb_vid_02_mp4.sources.first.url }}{% else %}{{ 'neb-vid-02.mp4' | asset_url }}{% endif %}" autoplay muted loop playsinline></video>       <div class="txt"><div class="kick">{{ section.settings.mist_kick | default: "The mist" }}</div><h2>{{ section.settings.mist_h1 | default: "Tiny drops of" }} <span class="hl">{{ section.settings.mist_h2 | default: "fine mist" }}</span></h2><ul class="bl"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.mist_b1 | default: "A mesh with tiny holes makes the mist" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.mist_b2 | default: "Drops are very small, about 2 to 6 microns" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.mist_b3 | default: "No air pump needed" }}</li></ul></div>     </div>     <div class="rowx rev">       <video class="vid" src="{% if section.settings.neb_vid_03_mp4 != blank %}{{ section.settings.neb_vid_03_mp4.sources.first.url }}{% else %}{{ 'neb-vid-03.mp4' | asset_url }}{% endif %}" autoplay muted loop playsinline></video>       <div class="txt"><div class="kick">{{ section.settings.med_kick | default: "The medicine" }}</div><h2>{{ section.settings.med_h1 | default: "Less medicine" }} <span class="hl">{{ section.settings.med_h2 | default: "left behind" }}</span></h2><ul class="bl"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.med_b1 | default: "Old machines leave medicine in the cup" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.med_b2 | default: "Mesh leaves much less" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.med_b3 | default: "More of the dose is used" }}</li></ul></div>     </div>     <div class="rowx">       <video class="vid" src="{% if section.settings.neb_vid_04_mp4 != blank %}{{ section.settings.neb_vid_04_mp4.sources.first.url }}{% else %}{{ 'neb-vid-04.mp4' | asset_url }}{% endif %}" autoplay muted loop playsinline></video>       <div class="txt"><div class="kick">{{ section.settings.baby_kick | default: "The baby" }}</div><h2>{{ section.settings.baby_h1 | default: "A calm baby" }} <span class="hl">{{ section.settings.baby_h2 | default: "takes in more" }}</span></h2><ul class="bl"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.baby_b1 | default: "A crying baby takes in less mist" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.baby_b2 | default: "A quiet machine keeps baby calm" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.baby_b3 | default: "Sit baby on your lap, hold the mask close" }}</li></ul><small class="src">{{ section.settings.src_note | default: "Source: small study, 15 babies. A pointer only, not a promise." }}</small></div>     </div>     <div class="rowx rev">       <video class="vid" src="{% if section.settings.neb_vid_05_mp4 != blank %}{{ section.settings.neb_vid_05_mp4.sources.first.url }}{% else %}{{ 'neb-vid-05.mp4' | asset_url }}{% endif %}" autoplay muted loop playsinline></video>       <div class="txt"><div class="kick">{{ section.settings.sound_kick | default: "The sound" }}</div><h2>{{ section.settings.sound_h1 | default: "Quiet, so" }} <span class="hl">{{ section.settings.sound_h2 | default: "everyone sleeps" }}</span></h2><ul class="bl"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.sound_b1 | default: "No loud motor" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.sound_b2 | default: "Only a soft hum" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.sound_b3 | default: "Baby stays sleepy" }}</li></ul></div>     </div>     <div class="rowx">       <video class="vid" src="{% if section.settings.neb_vid_06_mp4 != blank %}{{ section.settings.neb_vid_06_mp4.sources.first.url }}{% else %}{{ 'neb-vid-06.mp4' | asset_url }}{% endif %}" autoplay muted loop playsinline></video>       <div class="txt"><div class="kick">{{ section.settings.routine_kick | default: "The routine" }}</div><h2>{{ section.settings.routine_h1 | default: "Ready, even" }} <span class="hl">{{ section.settings.routine_h2 | default: "without power" }}</span></h2><ul class="bl"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.routine_b1 | default: "Small, fits in your hand" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.routine_b2 | default: "No cable needed" }}</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>{{ section.settings.routine_b3 | default: "Press one button and start" }}</li></ul></div>     </div>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb Story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "mist_kick",
+      "label": "Mist Kick",
+      "default": "The mist"
+    },
+    {
+      "type": "text",
+      "id": "mist_h1",
+      "label": "Mist H1",
+      "default": "Tiny drops of"
+    },
+    {
+      "type": "text",
+      "id": "mist_h2",
+      "label": "Mist H2",
+      "default": "fine mist"
+    },
+    {
+      "type": "text",
+      "id": "mist_b1",
+      "label": "Mist B1",
+      "default": "A mesh with tiny holes makes the mist"
+    },
+    {
+      "type": "text",
+      "id": "mist_b2",
+      "label": "Mist B2",
+      "default": "Drops are very small, about 2 to 6 microns"
+    },
+    {
+      "type": "text",
+      "id": "mist_b3",
+      "label": "Mist B3",
+      "default": "No air pump needed"
+    },
+    {
+      "type": "text",
+      "id": "med_kick",
+      "label": "Med Kick",
+      "default": "The medicine"
+    },
+    {
+      "type": "text",
+      "id": "med_h1",
+      "label": "Med H1",
+      "default": "Less medicine"
+    },
+    {
+      "type": "text",
+      "id": "med_h2",
+      "label": "Med H2",
+      "default": "left behind"
+    },
+    {
+      "type": "text",
+      "id": "med_b1",
+      "label": "Med B1",
+      "default": "Old machines leave medicine in the cup"
+    },
+    {
+      "type": "text",
+      "id": "med_b2",
+      "label": "Med B2",
+      "default": "Mesh leaves much less"
+    },
+    {
+      "type": "text",
+      "id": "med_b3",
+      "label": "Med B3",
+      "default": "More of the dose is used"
+    },
+    {
+      "type": "text",
+      "id": "baby_kick",
+      "label": "Baby Kick",
+      "default": "The baby"
+    },
+    {
+      "type": "text",
+      "id": "baby_h1",
+      "label": "Baby H1",
+      "default": "A calm baby"
+    },
+    {
+      "type": "text",
+      "id": "baby_h2",
+      "label": "Baby H2",
+      "default": "takes in more"
+    },
+    {
+      "type": "text",
+      "id": "baby_b1",
+      "label": "Baby B1",
+      "default": "A crying baby takes in less mist"
+    },
+    {
+      "type": "text",
+      "id": "baby_b2",
+      "label": "Baby B2",
+      "default": "A quiet machine keeps baby calm"
+    },
+    {
+      "type": "text",
+      "id": "baby_b3",
+      "label": "Baby B3",
+      "default": "Sit baby on your lap, hold the mask close"
+    },
+    {
+      "type": "text",
+      "id": "src_note",
+      "label": "Src Note",
+      "default": "Source: small study, 15 babies. A pointer only, not a promise."
+    },
+    {
+      "type": "text",
+      "id": "sound_kick",
+      "label": "Sound Kick",
+      "default": "The sound"
+    },
+    {
+      "type": "text",
+      "id": "sound_h1",
+      "label": "Sound H1",
+      "default": "Quiet, so"
+    },
+    {
+      "type": "text",
+      "id": "sound_h2",
+      "label": "Sound H2",
+      "default": "everyone sleeps"
+    },
+    {
+      "type": "text",
+      "id": "sound_b1",
+      "label": "Sound B1",
+      "default": "No loud motor"
+    },
+    {
+      "type": "text",
+      "id": "sound_b2",
+      "label": "Sound B2",
+      "default": "Only a soft hum"
+    },
+    {
+      "type": "text",
+      "id": "sound_b3",
+      "label": "Sound B3",
+      "default": "Baby stays sleepy"
+    },
+    {
+      "type": "text",
+      "id": "routine_kick",
+      "label": "Routine Kick",
+      "default": "The routine"
+    },
+    {
+      "type": "text",
+      "id": "routine_h1",
+      "label": "Routine H1",
+      "default": "Ready, even"
+    },
+    {
+      "type": "text",
+      "id": "routine_h2",
+      "label": "Routine H2",
+      "default": "without power"
+    },
+    {
+      "type": "text",
+      "id": "routine_b1",
+      "label": "Routine B1",
+      "default": "Small, fits in your hand"
+    },
+    {
+      "type": "text",
+      "id": "routine_b2",
+      "label": "Routine B2",
+      "default": "No cable needed"
+    },
+    {
+      "type": "text",
+      "id": "routine_b3",
+      "label": "Routine B3",
+      "default": "Press one button and start"
+    },
+    {
+      "type": "video",
+      "id": "neb_vid_02_mp4",
+      "label": "Video: neb-vid-02.mp4"
+    },
+    {
+      "type": "video",
+      "id": "neb_vid_03_mp4",
+      "label": "Video: neb-vid-03.mp4"
+    },
+    {
+      "type": "video",
+      "id": "neb_vid_04_mp4",
+      "label": "Video: neb-vid-04.mp4"
+    },
+    {
+      "type": "video",
+      "id": "neb_vid_05_mp4",
+      "label": "Video: neb-vid-05.mp4"
+    },
+    {
+      "type": "video",
+      "id": "neb_vid_06_mp4",
+      "label": "Video: neb-vid-06.mp4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Story"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+<section class="section" id="reviews" style="background:linear-gradient(180deg,var(--sky-soft) 0%,#fff 60%)">   <div class="wrap">     <div class="center"><h2>{{ section.settings.reviews_h1 | default: "Hear it from" }} <span class="hl">{{ section.settings.reviews_h2 | default: "WeeWonders moms" }}</span></h2></div>     <div class="shots">
+      <div class="shot">{% if section.settings.review_1 != blank %}<img src="{{ section.settings.review_1 | image_url: width: 600 }}" alt="Customer review {{ forloop.index }}" loading="lazy">{% else %}<div class="shot-todo">Real WhatsApp screenshot</div>{% endif %}</div>
+      <div class="shot">{% if section.settings.review_2 != blank %}<img src="{{ section.settings.review_2 | image_url: width: 600 }}" alt="Customer review {{ forloop.index }}" loading="lazy">{% else %}<div class="shot-todo">Real WhatsApp screenshot</div>{% endif %}</div>
+      <div class="shot">{% if section.settings.review_3 != blank %}<img src="{{ section.settings.review_3 | image_url: width: 600 }}" alt="Customer review {{ forloop.index }}" loading="lazy">{% else %}<div class="shot-todo">Real WhatsApp screenshot</div>{% endif %}</div>
+      <div class="shot">{% if section.settings.review_4 != blank %}<img src="{{ section.settings.review_4 | image_url: width: 600 }}" alt="Customer review {{ forloop.index }}" loading="lazy">{% else %}<div class="shot-todo">Real WhatsApp screenshot</div>{% endif %}</div>
+      <div class="shot">{% if section.settings.review_5 != blank %}<img src="{{ section.settings.review_5 | image_url: width: 600 }}" alt="Customer review {{ forloop.index }}" loading="lazy">{% else %}<div class="shot-todo">Real WhatsApp screenshot</div>{% endif %}</div>
+    </div>   </div> </section>
+
+{% schema %}
+{
+  "name": "Neb Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "reviews_h1",
+      "label": "Reviews H1",
+      "default": "Hear it from"
+    },
+    {
+      "type": "text",
+      "id": "reviews_h2",
+      "label": "Reviews H2",
+      "default": "WeeWonders moms"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_1",
+      "label": "Review screenshot 1",
+      "info": "Upload a WhatsApp screenshot (vertical 9:16 works best)."
+    },
+    {
+      "type": "image_picker",
+      "id": "review_2",
+      "label": "Review screenshot 2",
+      "info": "Upload a WhatsApp screenshot (vertical 9:16 works best)."
+    },
+    {
+      "type": "image_picker",
+      "id": "review_3",
+      "label": "Review screenshot 3",
+      "info": "Upload a WhatsApp screenshot (vertical 9:16 works best)."
+    },
+    {
+      "type": "image_picker",
+      "id": "review_4",
+      "label": "Review screenshot 4",
+      "info": "Upload a WhatsApp screenshot (vertical 9:16 works best)."
+    },
+    {
+      "type": "image_picker",
+      "id": "review_5",
+      "label": "Review screenshot 5",
+      "info": "Upload a WhatsApp screenshot (vertical 9:16 works best)."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Neb Reviews"
+    }
+  ]
+}
+{% endschema %}
