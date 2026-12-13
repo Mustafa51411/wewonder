@@ -97,7 +97,7 @@
         <div><b>{{ section.settings.spec_3_big }}</b><small>{{ section.settings.spec_3_small }}</small></div>
       </div>
 
-      <div class="offer" id="offer" role="radiogroup" aria-label="Choose your set">
+      <div class="offer" id="offer" role="radiogroup" aria-label="Choose your set" data-reserve-label="{{ section.settings.reserve_label | escape }}">
       {%- assign oi = 0 -%}
       {%- for b in section.blocks -%}
         {%- if b.type == 'offer' -%}
@@ -128,7 +128,11 @@
             {%- assign ov = product.variants.first -%}
           {%- endif -%}
 
-          <div class="ocard{% if oi == 0 %} sel{% endif %}" role="radio" aria-checked="{% if oi == 0 %}true{% else %}false{% endif %}" tabindex="0" data-name="{{ b.settings.name | escape }}" data-price="{{ ov.price | money_without_trailing_zeros }}" data-variant-id="{{ ov.id }}" data-available="{{ ov.available }}" onclick="pickO(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickO(this)}" {{ b.shopify_attributes }}>
+          {%- assign ww_card_label = b.settings.name | default: ov.title | downcase -%}
+          {%- assign ww_is_reserve = false -%}
+          {%- if section.settings.reserve_double and ww_card_label contains 'double' -%}{%- assign ww_is_reserve = true -%}{%- endif -%}
+          {%- if section.settings.reserve_single and ww_card_label contains 'single' -%}{%- assign ww_is_reserve = true -%}{%- endif -%}
+          <div class="ocard{% if oi == 0 %} sel{% endif %}"{% if ww_is_reserve %} data-reserve="{{ section.settings.reserve_eta | escape }}"{% endif %} role="radio" aria-checked="{% if oi == 0 %}true{% else %}false{% endif %}" tabindex="0" data-name="{{ b.settings.name | escape }}" data-price="{{ ov.price | money_without_trailing_zeros }}" data-variant-id="{{ ov.id }}" data-available="{{ ov.available }}" onclick="pickO(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickO(this)}" {{ b.shopify_attributes }}>
             {%- if b.settings.flag != blank -%}
               <span class="flag">
                 <svg viewBox="0 0 100 100"><path d="M96.8,60.7 L86.9,67.8 L87.5,79.9 L75.6,82.1 L70.8,93.2 L59.1,90.0 L50.0,98.0 L40.9,90.0 L29.2,93.2 L24.4,82.1 L12.5,79.9 L13.1,67.8 L3.2,60.7 L9.0,50.0 L3.2,39.3 L13.1,32.2 L12.5,20.1 L24.4,17.9 L29.2,6.8 L40.9,10.0 L50.0,2.0 L59.1,10.0 L70.8,6.8 L75.6,17.9 L87.5,20.1 L86.9,32.2 L96.8,39.3 L91.0,50.0 Z" fill="var(--navy)"/></svg>
@@ -348,15 +352,62 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
             {%- endif -%}
             {%- endif -%}
             </ul>
+            {%- comment -%} Add-on cards for this pump card (each selectable in the theme editor) {%- endcomment -%}
+            {%- for ab in section.blocks -%}
+              {%- if ab.type == 'addon_card' -%}
+                {%- assign ab_show = ab.settings.applies_to | default: 'both' | downcase | strip -%}
+                {%- if ab_show == 'both' or ab_show == ww_card_type -%}
+                  {%- assign ab_p = ab.settings.product -%}
+                  {%- if ab_p != blank -%}
+                    {%- assign ab_v = ab_p.selected_or_first_available_variant -%}
+                    {%- if ab.settings.price != blank -%}{%- assign ab_price = ab.settings.price | plus: 0 -%}{%- else -%}{%- assign ab_price = ab_v.price | divided_by: 100.0 -%}{%- endif -%}
+                    {%- if ab.settings.was != blank -%}{%- assign ab_was = ab.settings.was | plus: 0 -%}{%- else -%}{%- assign ab_was = ab_v.compare_at_price | default: ab_v.price | divided_by: 100.0 -%}{%- endif -%}
+                    {%- assign ab_lab = ab.settings.label | default: ab_p.title -%}
+                    {%- assign ab_badge = ab.settings.badge | default: 'BLACK FRIDAY' -%}
+                    {%- assign ab_img = ab.settings.image | default: ab_p.featured_image -%}
+                    {%- assign ab_save = ab_was | minus: ab_price -%}
+                    <div class="bf-mtick" role="checkbox" tabindex="0" aria-checked="false" data-key="blk_{{ ab.id }}" data-variant-id="{{ ab_v.id }}" data-handle="{{ ab_p.handle }}" data-applies-to="{{ ab_show }}" {{ ab.shopify_attributes }}>
+                      <span class="bf-mbox"></span>
+                      <span class="bf-mimg"><img alt="{{ ab_lab | escape }}" src="{{ ab_img | image_url: width: 300 }}" loading="lazy"></span>
+                      <span class="bf-mtxt"><span class="bf-mt1">{{ ab_lab | escape }}</span><span class="bf-lt">{{ ab_badge | escape }}</span></span>
+                      <span class="bf-mp"><s>{{ ab_was | times: 100 | money_without_trailing_zeros }}</s><b>{{ ab_price | times: 100 | money_without_trailing_zeros }}</b><em class="bf-msave">You save {{ ab_save | times: 100 | money_without_trailing_zeros }}</em></span>
+                    </div>
+                  {%- else -%}
+                    <div class="bf-mtick bf-mtick-empty" role="checkbox" tabindex="0" aria-checked="false" data-key="" {{ ab.shopify_attributes }}>
+                      <span class="bf-mbox"></span>
+                      <span class="bf-mtxt"><span class="bf-mt1">Add-on card — pick a product in the editor</span></span>
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            
           </div>
           {%- assign oi = oi | plus: 1 -%}
         {%- endif -%}
       {%- endfor -%}
+      
       </div>
 
       {%- comment -%} Real bundle gift items from theme blocks {%- endcomment -%}
-<div id="bundle-gift-data" hidden><span data-bundle-gift data-applies-to="both" data-variant-id="48850126471465" data-product-title="Milk Storage Bags (50pcs)" data-available="true"></span></div>
+{%- comment -%} Free gift added to the cart - pick the product in Theme settings {%- endcomment -%}
+{%- assign cart_gift = section.settings.cart_gift_product -%}
+{%- if cart_gift == blank -%}{%- assign cart_gift = all_products[section.settings.storage_gift_handle] -%}{%- endif -%}
+{%- assign cart_gift_variant = cart_gift.selected_or_first_available_variant -%}
+<div id="bundle-gift-data" hidden><span data-bundle-gift data-applies-to="{{ section.settings.cart_gift_applies_to | default: 'both' }}" data-variant-id="{{ cart_gift_variant.id }}" data-product-title="{{ cart_gift.title | escape }}" data-available="{{ cart_gift_variant.available }}"></span></div>
 
+{%- comment -%} Baby Monitor add-on settings {%- endcomment -%}
+{%- assign mon_p = section.settings.monitor_product -%}
+{%- if mon_p == blank -%}{%- assign mon_p = all_products['baby-monitor'] -%}{%- endif -%}
+<div id="ww-mon-cfg" hidden data-label="{{ section.settings.monitor_label | escape }}" data-price="{{ section.settings.monitor_price | default: '25' }}" data-was="{{ section.settings.monitor_was | default: '44' }}" data-badge="{{ section.settings.monitor_badge | escape }}" data-image="{% if section.settings.monitor_image != blank %}{{ section.settings.monitor_image | image_url: width: 300 }}{% else %}https://cdn.shopify.com/s/files/1/0847/2120/5545/files/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.png?v=1787071365&amp;width=300{% endif %}" data-variant-id="{{ mon_p.selected_or_first_available_variant.id }}" data-handle="{{ mon_p.handle }}"></div>
+{%- comment -%} Repeatable add-on cards from theme blocks {%- endcomment -%}
+{%- for ab in section.blocks -%}
+  {%- if ab.type == 'addon_card' and ab.settings.product != blank -%}
+    {%- assign ab_p = ab.settings.product -%}
+    {%- assign ab_v = ab_p.selected_or_first_available_variant -%}
+    <div class="ww-addon-cfg" hidden data-key="blk_{{ ab.id }}" data-handle="{{ ab_p.handle }}" data-label="{{ ab.settings.label | default: ab_p.title | escape }}" data-badge="{{ ab.settings.badge | default: 'BLACK FRIDAY' | escape }}" data-price="{% if ab.settings.price != blank %}{{ ab.settings.price | escape }}{% else %}{{ ab_v.price | divided_by: 100.0 }}{% endif %}" data-was="{% if ab.settings.was != blank %}{{ ab.settings.was | escape }}{% else %}{{ ab_v.compare_at_price | default: ab_v.price | divided_by: 100.0 }}{% endif %}" data-image="{% if ab.settings.image != blank %}{{ ab.settings.image | image_url: width: 300 }}{% else %}{{ ab_p.featured_image | image_url: width: 300 }}{% endif %}" data-variant-id="{{ ab_v.id }}" data-applies-to="{{ ab.settings.applies_to | default: 'both' }}"></div>
+  {%- endif -%}
+{%- endfor -%}
       <div class="ww-addons" id="ww-addons" aria-label="Add to your order, 25% off">
   <div class="aot" id="ao-title">Add to your order with a <span class="aohl">Black Friday discount</span></div>
   <div class="aohead">
@@ -365,9 +416,6 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   </div>
   <div class="aotrack" id="ao-track"></div>
   <div class="aosum" id="ao-sum"><span id="ao-sum-a"></span><span id="ao-sum-b"></span></div>
-        </div>
-        <div class="aotrack" id="ao-track"></div>
-        <div class="aosum" id="ao-sum"><span id="ao-sum-a"></span><span id="ao-sum-b"></span></div>
       </div>
 
       <button class="btn btn-atc btn-lg" id="atc" type="button" onclick="addToCart(this)" data-label="{{ section.settings.atc_label | escape }}" data-sold-out-label="Sold out">
@@ -512,6 +560,7 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
 
     var giftEls = Array.prototype.slice.call(document.querySelectorAll('#bundle-gift-data [data-bundle-gift]')).filter(function(g) {
       var app = g.dataset.appliesTo;
+      if (g.dataset.available === 'false') return false; /* skip sold-out free gifts so the rest of the cart still adds */
       return app === bundleType || app === 'both';
     });
 
@@ -592,8 +641,26 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
     brush:{h:'bottle-cleaning-brush',t:'Cleaning Bottle Brushes',p:16,img:CDN+'ChatGPT_Image_Aug_18_2026_09_04_25_PM.png?v=1787076272',v:[['',53329921540393]]},
     bag:{h:'untitled-aug18_13-12-05',t:'Bag for Mom',p:38,img:CDN+'ChatGPTImageAug18_2026_06_03_54PM.png?v=1787068651',v:V.bag}
   };
+  var mc=document.getElementById('ww-mon-cfg');
+  if(mc){
+    var mv=parseInt(mc.getAttribute('data-variant-id'),10);
+    if(mv) P.monitor.v=[['',mv]];
+    if(mc.getAttribute('data-handle')) P.monitor.h=mc.getAttribute('data-handle');
+    if(mc.getAttribute('data-label')) P.monitor.t=mc.getAttribute('data-label');
+    if(mc.getAttribute('data-price')) P.monitor.fixed=parseFloat(mc.getAttribute('data-price'));
+    if(mc.getAttribute('data-was')) P.monitor.p=parseFloat(mc.getAttribute('data-was'));
+    if(mc.getAttribute('data-image')) P.monitor.img=mc.getAttribute('data-image');
+  }
   /* Only items that are NOT already free gifts in that set */
   var LIST={single:['screen','noise','warmer','brush','pillow','bag','cover','holder','monitor'],double:['screen','noise','warmer','brush','pillow','bag','cover','holder','monitor']};
+  /* Register repeatable add-on cards from theme blocks */
+  document.querySelectorAll('.ww-addon-cfg').forEach(function(el){
+    var k=el.getAttribute('data-key'), v=parseInt(el.getAttribute('data-variant-id'),10);
+    if(!k||!v) return;
+    P[k]={h:el.getAttribute('data-handle')||'',t:el.getAttribute('data-label')||'Add-on',p:parseFloat(el.getAttribute('data-was'))||0,fixed:parseFloat(el.getAttribute('data-price'))||0,img:el.getAttribute('data-image')||'',v:[['',v]],hidden:true};
+    LIST.single.push(k); LIST.double.push(k);
+  });
+  window.WWTick={set:function(k,on){st(k).on=!!on; summary(); updateWA(); updateBar();}};
   var gone={}; /* variant ids that are sold out (filled from the store at load) */
   var state={}; /* key -> {on:bool, vi:number} */
   var root=document.getElementById('ww-addons'); if(!root) return;
@@ -607,7 +674,7 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   function render(){
     var t=tier(),h='';
     avail(t).forEach(function(k){
- if(k==='monitor')return;
+ if(k==='monitor'||P[k].hidden)return;
       var p=P[k],s=st(k),sel='';
       if(vlist(k).length>1){if(gone[p.v[s.vi][1]])s.vi=vlist(k)[0];sel='<select class="aosel" data-k="'+k+'" aria-label="'+p.t+' option">'+vlist(k).map(function(i){return '<option value="'+i+'"'+(i===s.vi?' selected':'')+'>'+p.v[i][0]+'</option>';}).join('')+'</select>';}else if(gone[p.v[s.vi][1]]){s.vi=vlist(k)[0];}
       h+='<label class="aoc'+(s.on?' on':'')+'" data-k="'+k+'"><input class="aock" type="checkbox" data-k="'+k+'"'+(s.on?' checked':'')+'><span class="aobox"></span>'
@@ -633,6 +700,7 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
     document.querySelectorAll('[data-whatsapp-order]').forEach(function(a){
       var msg=(a.dataset.whatsappMessage||'Hi, I want to order the WeeWonders pump')+': '+(a.dataset.productTitle||'Wearable Breast Pump')+' - '+sel.dataset.name;
       if(extra.length) msg+=' + add-ons (special price): '+extra.join(', ');
+      if(sel.dataset.reserve){msg=msg.replace('I want to order','I want to reserve')+' (delivery in '+sel.dataset.reserve+')';}
       a.href='https://api.whatsapp.com/send/?phone='+a.dataset.whatsappNumber+'&text='+encodeURIComponent(msg)+'&type=phone_number&app_absent=0';
     });
   }
@@ -673,7 +741,7 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   if(typeof orig==='function'){window.pickO=function(){var r=orig.apply(this,arguments);render();return r;};}
   /* used by addToCart */
   window.WWAddons={items:function(bundleName,parent){
-    return chosen().map(function(k){var s=st(k);return {id:P[k].v[s.vi][1],quantity:1,properties:{'_WeeWonders add-on':(k==='monitor'?'Special price':'25% off'),'_Bundle parent variant':String(parent)}};});
+    return chosen().map(function(k){var s=st(k);return {id:P[k].v[s.vi][1],quantity:1,properties:{'_WeeWonders add-on':(k==='monitor'||P[k].h==='baby-monitor'?'Special price':'25% off'),'_Bundle parent variant':String(parent)}};});
   },names:function(){var m={};Object.keys(P).forEach(function(k){P[k].v.forEach(function(v){m[v[1]]=P[k].t+(v[0]?' ('+v[0]+')':'');});});return m;}};
   window.WWSaved=function(){var s=0;chosen().forEach(function(k){s+=P[k].p-dk(k);});return s;};
   window.WWMonitor={on:function(){return !!st('monitor').on;},set:function(v){st('monitor').on=!!v;try{summary();updateWA();updateBar();}catch(e){}render();}};
@@ -735,10 +803,11 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   document.head.appendChild(st);
 
   /* 1. Offer cards: stamp, price, green savings pill, gifts */
+  var SALE = { "Double Pump Set": 135 };
   $$(".ww-pdp .ocard").forEach(function (c) {
     var list = CFG.list[c.getAttribute("data-name")];
     if (!list) return;
-    var now = Math.round(list * (1 - CFG.pct / 100)), save = list - now;
+    var now = SALE[c.getAttribute("data-name")] || Math.round(list * (1 - CFG.pct / 100)), save = list - now;
     c.setAttribute("data-price", m(now));
 
     var f = $(".flag", c);
@@ -830,9 +899,18 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
 
   if (!window.WWMonitor || window.__wwmt) return;
   window.__wwmt = 1;
+  var MC=document.getElementById('ww-mon-cfg');
   var MON = { was: 44, price: 25,
-    img: "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.png?v=1787071365&width=300" };
-  var css = [
+    img: "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.png?v=1787071365&width=300",
+    label: 'Add a Baby Monitor', badge: 'BLACK FRIDAY' };
+  if(MC){
+    if(MC.getAttribute('data-was')) MON.was=parseFloat(MC.getAttribute('data-was'));
+    if(MC.getAttribute('data-price')) MON.price=parseFloat(MC.getAttribute('data-price'));
+    if(MC.getAttribute('data-image')) MON.img=MC.getAttribute('data-image');
+    if(MC.getAttribute('data-label')) MON.label=MC.getAttribute('data-label');
+    if(MC.getAttribute('data-badge')) MON.badge=MC.getAttribute('data-badge');
+  }
+var css = [
     ".bf-mtick{display:flex;align-items:center;gap:12px;margin:6px 12px 16px!important;padding:22px 14px!important;min-height:96px;border-radius:12px;background:#E7F6FD;border:1.5px dashed #5FB6E3;cursor:pointer;position:relative;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2B3C;text-align:left;box-sizing:border-box}",
     ".ww-addons .aot{font-weight:800!important;white-space:normal!important;line-height:1.5!important}",
     ".ww-addons .aoname{font-weight:800!important;color:#1A2B3C!important}",
@@ -889,33 +967,35 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   ].join("\n");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
+  var TICKS=[{key:'monitor',label:MON.label,badge:MON.badge,price:MON.price,was:MON.was,img:MON.img,applies:'both'}];
+  document.querySelectorAll('.ww-addon-cfg').forEach(function(el){
+    if(!el.getAttribute('data-variant-id')) return; /* new empty block: no row until a product is picked */
+    TICKS.push({key:el.getAttribute('data-key'),label:el.getAttribute('data-label')||'Add-on',badge:el.getAttribute('data-badge')||'BLACK FRIDAY',price:parseFloat(el.getAttribute('data-price'))||0,was:parseFloat(el.getAttribute('data-was'))||0,img:el.getAttribute('data-image')||'',applies:el.getAttribute('data-applies-to')||'both'});
+  });
+  var TICK = {};
   var ticks = [];
-  function sync() { var s = $("#offer .ocard.sel"); WWMonitor.set(!!(s && s.__mon)); }
+  function sync() { WWMonitor.set(!!TICK.monitor); }
   var orig = window.pickO;
   if (typeof orig === "function") {
     window.pickO = function () { var r = orig.apply(this, arguments); sync(); return r; };
   }
-  $$("#offer .ocard").forEach(function (c) {
-    var lab = document.createElement("div");
-    lab.className = "bf-mtick"; lab.setAttribute("role", "checkbox"); lab.setAttribute("tabindex", "0");
-    lab.setAttribute("aria-checked", "false");
-    lab.innerHTML = '<span class="bf-mbox"></span>' +
-      '<span class="bf-mimg"><img alt="Baby Monitor" src="' + MON.img + '"></span>' +
-      '<span class="bf-mtxt"><span class="bf-mt1">Add a Baby Monitor</span><span class="bf-lt">BLACK FRIDAY</span></span>' +
-      '<span class="bf-mp"><s>$' + MON.was + '</s><b>$' + MON.price + '</b><em class="bf-msave">You save $' + (MON.was - MON.price) + '</em></span>';
-    c.appendChild(lab);
+  /* Monitor row is built here, inside each pump card (original place). Add-on rows come from Liquid blocks. */
+  $$(".bf-mtick").forEach(function (lab) {
+    var key = lab.getAttribute("data-key");
+    if (!key) return; /* empty add-on block = editor placeholder only */
     ticks.push(lab);
     function toggle(e) {
       e.stopPropagation();
-      c.__mon = !c.__mon;
-      lab.classList.toggle("on", c.__mon); lab.setAttribute("aria-checked", String(c.__mon));
-      if (c.classList.contains("sel")) sync(); else if (window.pickO) window.pickO(c);
+      TICK[key] = !TICK[key];
+      lab.classList.toggle("on", !!TICK[key]); lab.setAttribute("aria-checked", String(!!TICK[key]));
+      if (key === "monitor") WWMonitor.set(!!TICK.monitor);
+      else if (window.WWTick) window.WWTick.set(key, !!TICK[key]);
     }
     lab.addEventListener("click", toggle);
     lab.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(e); } });
   });
-
-  /* Total saved pill in the sticky bar (pump + monitor + add-ons) */
+  sync();
+/* Total saved pill in the sticky bar (pump + monitor + add-ons) */
   var bp = $("#barprice");
   if (bp) {
     bp.className += " bf-hasave";
@@ -934,6 +1014,61 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
 })();
 </script>
 </div>
+
+<script>
+(function(){
+  var cfg=document.getElementById('offer'); if(!cfg) return;
+  var atc=document.getElementById('atc');
+  var st=document.createElement('style');
+  st.textContent=[
+    ".ww-pdp .wf-res{display:block;box-sizing:border-box;margin:10px 14px 12px;padding:8px 12px;border:1.5px solid #1A2B3C;border-radius:10px;background:#E4F6FD;color:#1A2B3C;font-size:12.5px!important;font-weight:700;line-height:1.35!important;letter-spacing:0!important;text-align:center}",
+    ".ww-pdp .wf-resnote{display:none;margin:10px 2px 0;text-align:center;color:#1A2B3C;font-weight:700;font-size:13.5px;line-height:1.4}",
+    ".ww-pdp .wf-resnote.on{display:block}"
+  ].join("");
+  document.head.appendChild(st);
+  function label(){ return cfg.getAttribute('data-reserve-label')||'Reserve your pump'; }
+  var note=null;
+  if(atc){ note=document.createElement('p'); note.className='wf-resnote'; atc.parentNode.insertBefore(note, atc.nextSibling); }
+  function sync(){
+    var sel=document.querySelector('#offer .ocard.sel'), on=!!(sel&&sel.hasAttribute('data-reserve'));
+    var eta=on?(sel.getAttribute('data-reserve')||'7 to 14 days'):'7 to 14 days';
+    var lab=atc&&atc.querySelector('span');
+    if(lab&&!atc.disabled) lab.textContent=on?label():(atc.getAttribute('data-label')||'Add to cart');
+    var bb=document.querySelector('#buybar .btn-cta');
+    if(bb) bb.textContent=on?label():'Add to cart';
+    if(note){ note.textContent=(Date.now()<Date.UTC(2026,10,30,21,59,59)?'Black Friday price locked. ':'Reserve at this price. ')+'Delivered in '+eta+'.'; note.classList.toggle('on',on); }
+  }
+  document.querySelectorAll('#offer .ocard[data-reserve]').forEach(function(c){
+    if(c.querySelector('.wf-res')) return;
+    var chip=document.createElement('div'); chip.className='wf-res';
+    chip.textContent='Reserve now, delivered in '+(c.getAttribute('data-reserve')||'7 to 14 days');
+    var g=c.querySelector('.ogifts'); if(g&&g.parentNode) g.parentNode.insertBefore(chip,g); else c.appendChild(chip);
+  });
+  var orig=window.pickO;
+  if(typeof orig==='function') window.pickO=function(){var r=orig.apply(this,arguments);sync();return r;};
+  document.addEventListener('click',function(){setTimeout(sync,60);});
+  sync();
+  var f=window.fetch;
+  if(typeof f==='function') window.fetch=function(u,opt){
+    try{
+      if(String(u).indexOf('cart/add')>-1&&opt&&typeof opt.body==='string'){
+        var b=JSON.parse(opt.body), sel=document.querySelector('#offer .ocard.sel');
+        if(sel&&sel.hasAttribute('data-reserve')&&b.items){
+          var vid=parseInt(sel.getAttribute('data-variant-id'),10);
+          b.items.forEach(function(it){ if(it.id===vid&&it.properties&&!it.properties['Reservation']) it.properties['Reservation']='Delivered in '+(sel.getAttribute('data-reserve')||'7 to 14 days'); });
+          opt=Object.assign({},opt,{body:JSON.stringify(b)});
+        }
+      }
+    }catch(e){}
+    return f.call(this,u,opt);
+  };
+})();
+</script>
+
+<script>
+/* WA glyph white override JS */
+(function(){function fix(){var f=document.querySelector('.ww-wa-float');if(!f)return;f.style.setProperty('color','#fff','important');var s=f.querySelector('svg');if(s){s.style.setProperty('color','#fff','important');s.style.setProperty('fill','#fff','important');}}fix();setTimeout(fix,300);setTimeout(fix,1200);try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});}catch(e){}})();
+</script>
 
 {% schema %}
 {
@@ -1213,6 +1348,95 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   },
   {
    "type": "header",
+   "content": "Free gift added to cart"
+  },
+  {
+   "type": "product",
+   "id": "cart_gift_product",
+   "label": "Free gift product",
+   "info": "This product is added free to every pump order. Leave empty to use the storage bags product below."
+  },
+  {
+   "type": "select",
+   "id": "cart_gift_applies_to",
+   "label": "Add the free gift to",
+   "default": "both",
+   "options": [
+    { "value": "both", "label": "Both pump cards" },
+    { "value": "double", "label": "Double Pump only" },
+    { "value": "single", "label": "Single Pump only" }
+   ]
+  },
+  {
+   "type": "header",
+   "content": "Baby Monitor offer card"
+  },
+  {
+   "type": "product",
+   "id": "monitor_product",
+   "label": "Baby Monitor product (cart line)",
+   "info": "Leave empty to use the baby-monitor product."
+  },
+  {
+   "type": "text",
+   "id": "monitor_label",
+   "label": "Card title",
+   "default": "Add a Baby Monitor"
+  },
+  {
+   "type": "text",
+   "id": "monitor_badge",
+   "label": "Badge text",
+   "default": "BLACK FRIDAY"
+  },
+  {
+   "type": "text",
+   "id": "monitor_price",
+   "label": "Special price",
+   "default": "25"
+  },
+  {
+   "type": "text",
+   "id": "monitor_was",
+   "label": "Crossed-out price",
+   "default": "44"
+  },
+  {
+   "type": "image_picker",
+   "id": "monitor_image",
+   "label": "Product photo (optional)",
+   "info": "Leave empty to use the current Baby Monitor photo."
+  },
+  {
+   "type": "header",
+   "content": "Reserve buttons (pre-order)"
+  },
+  {
+   "type": "checkbox",
+   "id": "reserve_double",
+   "label": "Double Pump Set uses the Reserve button",
+   "default": true
+  },
+  {
+   "type": "checkbox",
+   "id": "reserve_single",
+   "label": "Single Pump uses the Reserve button (turn on when out of stock)",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "reserve_label",
+   "label": "Reserve button label",
+   "default": "Reserve your pump"
+  },
+  {
+   "type": "text",
+   "id": "reserve_eta",
+   "label": "Delivery window for reservations",
+   "default": "7 to 14 days"
+  },
+  {
+   "type": "header",
    "content": "Advanced: fallback gifts (leave as is)"
   },
   {
@@ -1238,6 +1462,24 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
   }
  ],
  "blocks": [
+  {
+   "type": "addon_card",
+   "name": "Add-on card",
+   "settings": [
+    { "type": "product", "id": "product", "label": "Product (drives price, photo and cart line)", "info": "Pick the product for this add-on card." },
+    { "type": "text", "id": "label", "label": "Card title", "default": "Add this to your order" },
+    { "type": "text", "id": "badge", "label": "Badge text", "default": "BLACK FRIDAY" },
+    { "type": "text", "id": "price", "label": "Special price", "info": "Leave empty to use the product price." },
+    { "type": "text", "id": "was", "label": "Crossed-out price", "info": "Leave empty to use the product compare-at price." },
+    { "type": "image_picker", "id": "image", "label": "Custom photo (optional)", "info": "Leave empty to use the product photo." },
+    { "type": "select", "id": "applies_to", "label": "Show on which card?", "default": "both", "options": [
+      { "value": "both", "label": "Both pump cards" },
+      { "value": "double", "label": "Double Pump only" },
+      { "value": "single", "label": "Single Pump only" }
+    ] }
+   ]
+  },
+
   {
    "type": "gallery",
    "name": "Gallery photo",
@@ -1386,3 +1628,4 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
  ]
 }
 {% endschema %}
+ك
