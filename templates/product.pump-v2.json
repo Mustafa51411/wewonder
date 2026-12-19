@@ -203,7 +203,7 @@
         "monitor_price": "27",
         "monitor_was": "40",
         "monitor_image": "shopify://shop_images/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.webp",
-        "reserve_double": true,
+        "reserve_double": false,
         "reserve_single": false,
         "reserve_label": "Reserve your pump",
         "reserve_eta": "7 to 14 days",
