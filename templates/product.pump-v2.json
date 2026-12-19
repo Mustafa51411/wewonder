@@ -49,6 +49,7 @@
         },
         "gift_pillow": {
           "type": "bundle_gift",
+          "disabled": true,
           "settings": {
             "product": "breastfeeding-pillow",
             "applies_to": "single",
