@@ -37,6 +37,7 @@
         },
         "gift_bags": {
           "type": "bundle_gift",
+          "disabled": true,
           "settings": {
             "product": "milk-storage-box",
             "applies_to": "both",
