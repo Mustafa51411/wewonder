@@ -1,0 +1,641 @@
+{
+  "sections": {
+    "ww_product_UGy4NT": {
+      "type": "ww-product-xmas",
+      "blocks": {
+        "gift_sizing": {
+          "type": "bundle_gift",
+          "settings": {
+            "product": "",
+            "applies_to": "both",
+            "label": "+ FREE Sizing Kit",
+            "note": "4 sizes + a tool to find your fit",
+            "value": "FREE",
+            "icon": "sizing"
+          }
+        },
+        "gift_mombag": {
+          "type": "bundle_gift",
+          "settings": {
+            "product": "untitled-aug18_13-12-05",
+            "applies_to": "double",
+            "label": "+ FREE Mom Bag",
+            "note": "$38",
+            "value": "FREE",
+            "icon": ""
+          }
+        },
+        "gift_cover": {
+          "type": "bundle_gift",
+          "settings": {
+            "product": "baby-nursing-cover",
+            "applies_to": "single",
+            "label": "+ FREE Nursing Cover",
+            "note": "",
+            "value": "FREE",
+            "icon": ""
+          }
+        },
+        "gift_delivery": {
+          "type": "bundle_gift",
+          "settings": {
+            "product": "",
+            "applies_to": "both",
+            "label": "+ FREE Delivery",
+            "note": "",
+            "value": "FREE",
+            "icon": "delivery"
+          }
+        },
+        "gallery_tT6Gx3": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_njrBgL": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_9yDCUg": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_6XcCWi": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_bXFKWD": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_ENtzhY": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_wjdrpR": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_nGzWBP": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_Ge4xp7": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "offer_QYKgq9": {
+          "type": "offer",
+          "settings": {
+            "variant_title": "Double Pump Set",
+            "name": "Double Pump Set",
+            "flag": "MOST POPULAR",
+            "badge": "SAVE $50",
+            "was_price": "$220"
+          }
+        },
+        "offer_c4ibpi": {
+          "type": "offer",
+          "settings": {
+            "variant_title": "Single Pump",
+            "name": "Single Pump",
+            "flag": "",
+            "badge": "SAVE $10",
+            "was_price": "$110"
+          }
+        }
+      },
+      "block_order": [
+        "gift_sizing",
+        "gift_mombag",
+        "gift_cover",
+        "gift_delivery",
+        "gallery_tT6Gx3",
+        "gallery_njrBgL",
+        "gallery_9yDCUg",
+        "gallery_6XcCWi",
+        "gallery_bXFKWD",
+        "gallery_ENtzhY",
+        "gallery_wjdrpR",
+        "gallery_nGzWBP",
+        "gallery_Ge4xp7",
+        "offer_QYKgq9",
+        "offer_c4ibpi"
+      ],
+      "name": "XMAS Product (top)",
+      "settings": {
+        "hide_announcement_bar": false,
+        "topbar_text": "48 HOUR DELIVERY | 24/7 WHATSAPP SUPPORT",
+        "show_nav": false,
+        "nav_how": "How it works",
+        "nav_reviews": "Reviews",
+        "nav_faq": "FAQ",
+        "stamp_big": "6",
+        "stamp_small": "month warranty",
+        "show_gallery_warranty_badge": false,
+        "rating": "4.8",
+        "rating_note": "Loved by thousands of Lebanese mothers",
+        "heading": "Made to fit your body and your day",
+        "product_name": "The WeeWonders Wearable Breast Pump",
+        "promise": "Without the pain, the long pumping hours, or the complicated setup.",
+        "ksp_1": "Pump while you do everything else",
+        "ksp_2": "100% leak-proof",
+        "ksp_3": "Less pain from day one",
+        "ksp_4": "Battery that lasts you all day",
+        "spec_1_big": "5–6",
+        "spec_1_small": "sessions / charge",
+        "spec_2_big": "180 ml",
+        "spec_2_small": "leak-proof cup",
+        "spec_3_big": "4 modes",
+        "spec_3_small": "12 levels each",
+        "atc_label": "Add to cart",
+        "after_add": "cart",
+        "show_whatsapp_buttons": true,
+        "wa_label": "Order on WhatsApp",
+        "wa_phone": "96181670851",
+        "wa_message": "Hi, I want to order the WeeWonders pump",
+        "show_sticky_whatsapp": true,
+        "sticky_whatsapp_label": "Order on WhatsApp",
+        "guarantee_title": "6-month warranty",
+        "guarantee_text": "If it stops working or something goes wrong, we’ve got you covered.",
+        "trust_1": "48h delivery",
+        "trust_2": "6-month warranty",
+        "trust_3": "WhatsApp 7 days",
+        "trust_4": "Risk-free",
+        "cart_gift_product": "milk-storage-box",
+        "cart_gift_applies_to": "both",
+        "monitor_product": "baby-monitor",
+        "monitor_label": "Add a Baby Monitor",
+        "monitor_badge": "",
+        "monitor_price": "27",
+        "monitor_was": "40",
+        "monitor_image": "shopify://shop_images/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.webp",
+        "reserve_double": false,
+        "reserve_single": false,
+        "reserve_label": "",
+        "reserve_eta": "7 to 14 days",
+        "storage_gift_handle": "milk-storage-box",
+        "warmer_gift_handle": "bottle-warmer",
+        "pillow_gift_handle": "breastfeeding-pillow"
+      }
+    },
+    "ww_product_classic": {
+      "type": "ww-product",
+      "blocks": {
+        "addon_card_XqED97": {
+          "type": "addon_card",
+          "disabled": true,
+          "settings": {
+            "product": "baby-monitor",
+            "label": "Add to your order with a discount only",
+            "badge": "",
+            "price": "32",
+            "was": "40",
+            "applies_to": "both"
+          }
+        },
+        "gift_sizing": {
+          "type": "bundle_gift",
+          "settings": {
+            "product": "",
+            "applies_to": "both",
+            "label": "+ FREE Sizing Kit",
+            "note": "4 sizes + a tool to find your fit",
+            "value": "FREE",
+            "icon": "sizing"
+          }
+        },
+        "gift_bags": {
+          "type": "bundle_gift",
+          "disabled": true,
+          "settings": {
+            "product": "milk-storage-box",
+            "applies_to": "both",
+            "label": "+ FREE Storage Bags (50 pcs)",
+            "note": "",
+            "value": "$12",
+            "icon": "bags"
+          }
+        },
+        "gift_pillow": {
+          "type": "bundle_gift",
+          "disabled": true,
+          "settings": {
+            "product": "breastfeeding-pillow",
+            "applies_to": "single",
+            "label": "+ FREE Breastfeeding Pillow",
+            "note": "",
+            "value": "$14",
+            "icon": "pillow"
+          }
+        },
+        "gift_delivery": {
+          "type": "bundle_gift",
+          "settings": {
+            "product": "",
+            "applies_to": "both",
+            "label": "+ FREE Delivery",
+            "note": "",
+            "value": "FREE",
+            "icon": "delivery"
+          }
+        },
+        "gallery_tT6Gx3": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_njrBgL": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_9yDCUg": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_6XcCWi": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_bXFKWD": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_ENtzhY": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_wjdrpR": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_nGzWBP": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "gallery_Ge4xp7": {
+          "type": "gallery",
+          "settings": {}
+        },
+        "offer_QYKgq9": {
+          "type": "offer",
+          "settings": {
+            "variant_title": "Double Pump Set",
+            "name": "Double Pump Set",
+            "flag": "",
+            "badge": "Save $40",
+            "was_price": "$175"
+          }
+        },
+        "offer_c4ibpi": {
+          "type": "offer",
+          "settings": {
+            "variant_title": "Single Pump",
+            "name": "Single Pump",
+            "flag": "",
+            "badge": "Save $10",
+            "was_price": "$110"
+          }
+        },
+        "addon_card_a4LMwX": {
+          "type": "addon_card",
+          "settings": {
+            "product": "bottle-warmer",
+            "label": "Add a Fast Bottle Warmer",
+            "badge": "Special price",
+            "price": "35",
+            "was": "",
+            "applies_to": "both"
+          }
+        }
+      },
+      "block_order": [
+        "addon_card_XqED97",
+        "gift_sizing",
+        "gift_bags",
+        "gift_pillow",
+        "gift_delivery",
+        "gallery_tT6Gx3",
+        "gallery_njrBgL",
+        "gallery_9yDCUg",
+        "gallery_6XcCWi",
+        "gallery_bXFKWD",
+        "gallery_ENtzhY",
+        "gallery_wjdrpR",
+        "gallery_nGzWBP",
+        "gallery_Ge4xp7",
+        "offer_QYKgq9",
+        "offer_c4ibpi",
+        "addon_card_a4LMwX"
+      ],
+      "name": "WW Product (top)",
+      "settings": {
+        "hide_announcement_bar": false,
+        "topbar_text": "48 HOUR DELIVERY | 24/7 WHATSAPP SUPPORT",
+        "show_nav": false,
+        "nav_how": "How it works",
+        "nav_reviews": "Reviews",
+        "nav_faq": "FAQ",
+        "stamp_big": "6",
+        "stamp_small": "month warranty",
+        "show_gallery_warranty_badge": false,
+        "rating": "4.8",
+        "rating_note": "Loved by thousands of Lebanese mothers",
+        "heading": "Made to fit your body and your day",
+        "product_name": "The WeeWonders Wearable Breast Pump",
+        "promise": "Without the pain, the long pumping hours, or the complicated setup.",
+        "ksp_1": "Pump while you do everything else",
+        "ksp_2": "100% leak-proof",
+        "ksp_3": "Less pain from day one",
+        "ksp_4": "Battery that lasts you all day",
+        "spec_1_big": "5–6",
+        "spec_1_small": "sessions / charge",
+        "spec_2_big": "180 ml",
+        "spec_2_small": "leak-proof cup",
+        "spec_3_big": "4 modes",
+        "spec_3_small": "12 levels each",
+        "atc_label": "Add to cart",
+        "after_add": "cart",
+        "show_whatsapp_buttons": true,
+        "wa_label": "Order on WhatsApp",
+        "wa_phone": "96181670851",
+        "wa_message": "Hi, I want to order the WeeWonders pump",
+        "show_sticky_whatsapp": true,
+        "sticky_whatsapp_label": "Order on WhatsApp",
+        "guarantee_title": "6-month warranty",
+        "guarantee_text": "If it stops working or something goes wrong, we’ve got you covered.",
+        "trust_1": "48h delivery",
+        "trust_2": "6-month warranty",
+        "trust_3": "WhatsApp 7 days",
+        "trust_4": "Risk-free",
+        "cart_gift_product": "milk-storage-box",
+        "cart_gift_applies_to": "both",
+        "monitor_product": "baby-monitor",
+        "monitor_label": "Add a Baby Monitor",
+        "monitor_badge": "",
+        "monitor_price": "27",
+        "monitor_was": "40",
+        "monitor_image": "shopify://shop_images/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.webp",
+        "reserve_double": false,
+        "reserve_single": false,
+        "reserve_label": "Reserve your pump",
+        "reserve_eta": "7 to 14 days",
+        "storage_gift_handle": "milk-storage-box",
+        "warmer_gift_handle": "bottle-warmer",
+        "pillow_gift_handle": "breastfeeding-pillow"
+      },
+      "disabled": true
+    },
+    "ww_doctors_7BMrEf": {
+      "type": "ww-doctors",
+      "name": "WW Doctors videos",
+      "settings": {
+        "heading": "See what doctors say about our pump.",
+        "doctor_1_name": "Dr. Elite Sokhn",
+        "doctor_1_topic": "Breastfeeding and work",
+        "doctor_2_name": "Dr. Malak Koteich",
+        "doctor_2_topic": "Moms breastfeeding experiences",
+        "doctor_3_name": "Dr. Thuraya Alameddine",
+        "doctor_3_topic": "Nipple pain and pumping",
+        "doctor_4_name": "Dr. Farah Reslan",
+        "doctor_4_topic": "Why I chose WeeWonders"
+      }
+    },
+    "ww_difference_LYJXzr": {
+      "type": "ww-difference",
+      "name": "WW The Difference",
+      "settings": {
+        "show_feature_intro": true,
+        "feature_image_alt": "WeeWonders wearable breast pump",
+        "feature_heading": "What makes this one",
+        "feature_highlight": "different?",
+        "feature_1_title": "Sized to you",
+        "feature_1_text": "Comes with 4 flange sizes + a tool, so you never guess your size.",
+        "feature_2_title": "Whisper quiet",
+        "feature_2_text": "Under 50dB, no one hears it.",
+        "feature_3_title": "Leak-proof",
+        "feature_3_text": "Seals even upside down.",
+        "feature_4_title": "Truly hands-free",
+        "feature_4_text": "Wear it while you do anything else.",
+        "h_a": "The WeeWonders",
+        "h_b": "Difference",
+        "other_title": "Other pumps",
+        "wee_title": "WeeWonders",
+        "wee_sub": "Pump",
+        "pairs": "Your day revolves around it|Hands-free, it works on its own\nOne size, never actually yours|4 sizes + a tool to find yours\nToo weak to do the job|Soft on you, strong enough for the milk\nNever feels like it actually finished|Empties fully, so no milk is left behind"
+      }
+    },
+    "weewonders_whatsapp_wall_Nymgan": {
+      "type": "weewonders-whatsapp-wall",
+      "blocks": {
+        "screenshot_RFkWDX": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2819_d13e36b5-e050-469b-8a3a-d049fc825455.jpg",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        },
+        "screenshot_xzUjwX": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2827.jpg",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        },
+        "screenshot_K8aWmW": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-09-21_at_6.08.11_PM.png",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        },
+        "screenshot_EVXcXr": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2828_2dd26d31-35f4-4b3d-b37b-62b03b9aadf5.jpg",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        },
+        "screenshot_PFkD3J": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2832_3dad368b-1cfa-47e9-9912-fee26f2ecb36.jpg",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        },
+        "screenshot_qHqCkL": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_12.png",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        },
+        "screenshot_43aU4Y": {
+          "type": "screenshot",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2822_1.jpg",
+            "message": "",
+            "name": "",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "screenshot_RFkWDX",
+        "screenshot_xzUjwX",
+        "screenshot_K8aWmW",
+        "screenshot_EVXcXr",
+        "screenshot_PFkD3J",
+        "screenshot_qHqCkL",
+        "screenshot_43aU4Y"
+      ],
+      "name": "WhatsApp Wall",
+      "settings": {
+        "eyebrow": "From our WhatsApp",
+        "heading": "Hear it from WeeWonders Moms.",
+        "heading_plain": "Hear it from",
+        "heading_highlight": "WeeWonders Moms",
+        "subheading": "",
+        "privacy_note": "",
+        "show_stats": true,
+        "stats_aria_label": "Customer reported results",
+        "stat_1_number": 94,
+        "stat_1_label": "Comfortable all day",
+        "stat_2_number": 91,
+        "stat_2_label": "Smoother flow",
+        "stat_3_number": 89,
+        "stat_3_label": "More confident",
+        "stat_4_number": 92,
+        "stat_4_label": "Prefer it to old pump",
+        "stats_note": "",
+        "show_stats_note": false,
+        "show_cta": false,
+        "cta_heading": "",
+        "cta_text": "",
+        "cta_button": "Chat on WhatsApp",
+        "whatsapp_url": "https://wa.me/96181670851",
+        "bg": "#F5EFE6",
+        "pad_top": 52,
+        "pad_bottom": 0
+      }
+    },
+    "ww_reel_VCeV4Y": {
+      "type": "ww-reel",
+      "name": "WW Photo reel",
+      "settings": {
+        "seconds": 30
+      }
+    },
+    "ww_rule_MjtaJr": {
+      "type": "ww-rule",
+      "name": "WW The simple rule",
+      "settings": {
+        "lede": "The simple rule",
+        "h_a": "Empty consistently,",
+        "h_b": "so milk keeps coming",
+        "neg_badge": "😣",
+        "neg_alt": "Half-emptied breast: milk not emptied, low supply next time",
+        "neg_s1": "Half emptied",
+        "neg_s2": "Body reads it as: not needed",
+        "neg_res": "Less milk",
+        "pos_badge": "🙂‍↕️",
+        "pos_alt": "Fully emptied breast: milk fully emptied, high supply next time",
+        "pos_s1": "Fully emptied",
+        "pos_s2": "Body reads it as: keep up",
+        "pos_res": "More milk"
+      }
+    },
+    "ww_steps_CxVbwg": {
+      "type": "ww-steps",
+      "name": "WW How it works (steps)",
+      "settings": {
+        "h_a": "Five steps, then",
+        "h_b": "hands-free"
+      }
+    },
+    "ww_warranty_UQHa8L": {
+      "type": "ww-warranty",
+      "name": "WW Warranty badge",
+      "settings": {
+        "big": "6",
+        "small": "Month warranty",
+        "bold": "6-month full warranty",
+        "rest": "on the product.",
+        "line2": "If it breaks, you return it."
+      }
+    },
+    "ww_offer_bottom_riaPD8": {
+      "type": "ww-offer-bottom",
+      "blocks": {
+        "offer_single_only": {
+          "type": "offer",
+          "settings": {
+            "variant_title": "Single Pump",
+            "name": "Single Pump",
+            "flag": "",
+            "badge": "Free gifts included",
+            "was_price": "",
+            "summary": "Free sizing kit, gifts and delivery"
+          }
+        }
+      },
+      "block_order": [
+        "offer_single_only"
+      ],
+      "name": "WW Bottom offer",
+      "settings": {
+        "h_a": "Give your milk",
+        "h_b": "a way out",
+        "button": "Order yours now",
+        "default_badge": "",
+        "default_summary": "Free sizing kit, gifts and delivery",
+        "chip_1": "6-month warranty",
+        "chip_2": "Free sizing kit",
+        "chip_3": "48h delivery"
+      }
+    },
+    "ww_faq_TcwtHC": {
+      "type": "ww-faq",
+      "name": "WW FAQ",
+      "settings": {
+        "h_a": "Questions",
+        "h_b": "mothers ask",
+        "faq_1_question": "Single or Double?",
+        "faq_1_answer": "Single pumps one side; double pumps both at once and halves your time.",
+        "faq_2_question": "Will it tank my supply?",
+        "faq_2_answer": "A comfortable, consistent routine helps you complete your pumping session.",
+        "faq_3_question": "Which flange size fits me?",
+        "faq_3_answer": "Every box has 17, 19, 21 and 24mm plus a sizing tool.",
+        "faq_4_question": "What if it breaks?",
+        "faq_4_answer": "Your pump includes a six-month warranty handled in Lebanon.",
+        "faq_5_question": "Is it really discreet?",
+        "faq_5_answer": "It is fully in-bra, quiet and has no tubes or cords.",
+        "faq_6_question": "How fast is delivery?",
+        "faq_6_answer": "Tracked delivery across Lebanon takes 48 hours with WhatsApp support seven days a week."
+      }
+    }
+  },
+  "order": [
+    "ww_product_UGy4NT",
+    "ww_product_classic",
+    "ww_doctors_7BMrEf",
+    "ww_difference_LYJXzr",
+    "weewonders_whatsapp_wall_Nymgan",
+    "ww_reel_VCeV4Y",
+    "ww_rule_MjtaJr",
+    "ww_steps_CxVbwg",
+    "ww_warranty_UQHa8L",
+    "ww_offer_bottom_riaPD8",
+    "ww_faq_TcwtHC"
+  ]
+}

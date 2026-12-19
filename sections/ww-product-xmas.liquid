@@ -1,0 +1,1733 @@
+<link rel="stylesheet" href="{{ 'ww-pdp.css' | asset_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="ww-pdp">
+
+{%- assign fallback_gallery_image = product.featured_image -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'gallery' and block.settings.image != blank -%}
+    {%- assign fallback_gallery_image = block.settings.image -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign wa_num = section.settings.wa_phone | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}
+{%- capture wa_default_msg -%}{{ section.settings.wa_message }}: {{ product.title }} - Double Pump Set{%- endcapture -%}
+{%- assign fallback_storage_gift = all_products[section.settings.storage_gift_handle] -%}
+{%- assign fallback_warmer_gift = all_products[section.settings.warmer_gift_handle] -%}
+{%- assign fallback_pillow_gift = all_products[section.settings.pillow_gift_handle] -%}
+{%- comment -%} Free gift rows are rendered from the "Free gift" blocks in the theme editor first (Customize > click a Free gift block: pick the product and the Double/Single/Both card). When a card has no matching block, rows come from the product's own "Free gifts" product metafield, then from the shared "Free gift" metaobject list (Shopify admin > Content > Metaobjects), and finally from each offer card's own text list. {%- endcomment -%}
+{%- assign ww_empty_entries = '' | split: '' -%}
+{%- assign ww_gift_entries = metaobjects.free_gift.values | default: ww_empty_entries -%}
+{%- assign ww_gift_count = ww_gift_entries | size -%}
+{%- assign ww_prod_entries = product.metafields.custom.free_gifts.value -%}
+{%- assign ww_prod_count = ww_prod_entries | size -%}
+
+{%- if section.settings.hide_announcement_bar != true -%}
+  <div class="topbar">{{ section.settings.topbar_text }}</div>
+{%- endif -%}
+
+{%- if section.settings.show_nav -%}
+<header class="head">
+  <div class="wrap">
+    {%- if section.settings.logo != blank -%}
+      <img width="200" height="69" src="{{ section.settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}">
+    {%- else -%}
+      <span class="ww-brand-text">{{ shop.name }}</span>
+    {%- endif -%}
+    <nav>
+      <a href="#how">{{ section.settings.nav_how | default: "How it works" }}</a>
+      <a href="#reviews">{{ section.settings.nav_reviews | default: "Reviews" }}</a>
+      <a href="#faq">{{ section.settings.nav_faq | default: "FAQ" }}</a>
+    </nav>
+    <div class="rate"><span class="stars">★★★★★</span> {{ section.settings.rating }}</div>
+  </div>
+</header>
+{%- endif -%}
+
+<section class="pdp" id="ww-top">
+  <div class="wrap">
+    <div class="gallery">
+      <div class="g-main">
+        {%- if fallback_gallery_image != blank -%}
+          <img width="1200" height="960" loading="eager" fetchpriority="high" id="mainimg" src="{{ fallback_gallery_image | image_url: width: 1400 }}" alt="{{ product.title | escape }}">
+        {%- endif -%}
+        <div class="g-nav g-prev" onclick="galStep(-1)">‹</div>
+        <div class="g-nav g-next" onclick="galStep(1)">›</div>
+        {%- if section.settings.show_gallery_warranty_badge -%}
+        <div class="stamp s1">
+          <div class="scallop">
+            <svg viewBox="0 0 100 100"><path d="M96.8,60.7 L86.9,67.8 L87.5,79.9 L75.6,82.1 L70.8,93.2 L59.1,90.0 L50.0,98.0 L40.9,90.0 L29.2,93.2 L24.4,82.1 L12.5,79.9 L13.1,67.8 L3.2,60.7 L9.0,50.0 L3.2,39.3 L13.1,32.2 L12.5,20.1 L24.4,17.9 L29.2,6.8 L40.9,10.0 L50.0,2.0 L59.1,10.0 L70.8,6.8 L75.6,17.9 L87.5,20.1 L86.9,32.2 L96.8,39.3 L91.0,50.0 Z" fill="var(--navy)"/></svg>
+            <div class="txt"><b>{{ section.settings.stamp_big }}</b><small>{{ section.settings.stamp_small | replace: ' ', '<br>' }}</small></div>
+          </div>
+        </div>
+        {%- endif -%}
+      </div>
+      <div class="g-thumbs" id="thumbs">
+      {%- assign gi = 0 -%}
+      {%- for b in section.blocks -%}
+        {%- if b.type == 'gallery' -%}
+          {%- assign gallery_image = b.settings.image | default: product.images[gi] | default: product.featured_image -%}
+          {%- if gallery_image != blank -%}
+            <button {% if gi == 0 %}class="active"{% endif %} onclick="galSet({{ gi }})" aria-label="Photo {{ gi | plus: 1 }}" data-src="{{ gallery_image | image_url: width: 1400 }}" {{ b.shopify_attributes }}>
+              <img width="300" height="300" loading="{% if gi < 6 %}eager{% else %}lazy{% endif %}" src="{{ gallery_image | image_url: width: 300 }}" alt="{{ product.title | escape }}">
+            </button>
+            {%- assign gi = gi | plus: 1 -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="rate"><span class="stars">★★★★★</span> {{ section.settings.rating }}/5 <span class="en">{{ section.settings.rating_note }}</span></div>
+      <h1><span class="hl">{{ section.settings.heading }}</span>,</h1>
+      <div class="pname">{{ section.settings.product_name }}</div>
+      <p class="promise">{{ section.settings.promise }}</p>
+      <ul class="ksp">
+        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>{{ section.settings.ksp_1 }}</li>
+        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 7 9 7 13a7 7 0 11-14 0c0-4 3-8 7-13z"/></svg></span>{{ section.settings.ksp_2 }}</li>
+        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5.5 5.5 0 00-9.3-4A5.5 5.5 0 002 8.5c0 6 9.5 11 9.5 11s9.3-5 9.3-10.9z"/></svg></span>{{ section.settings.ksp_3 }}</li>
+        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="10" rx="3"/><path d="M21 10v4"/></svg></span>{{ section.settings.ksp_4 }}</li>
+      </ul>
+
+      <div class="specrow">
+        <div><b>{{ section.settings.spec_1_big }}</b><small>{{ section.settings.spec_1_small }}</small></div>
+        <div><b>{{ section.settings.spec_2_big }}</b><small>{{ section.settings.spec_2_small }}</small></div>
+        <div><b>{{ section.settings.spec_3_big }}</b><small>{{ section.settings.spec_3_small }}</small></div>
+      </div>
+
+      <div class="offer" id="offer" role="radiogroup" aria-label="Choose your set" data-reserve-label="{{ section.settings.reserve_label | escape }}">
+      {%- assign oi = 0 -%}
+      {%- for b in section.blocks -%}
+        {%- if b.type == 'offer' -%}
+          {%- assign ov = nil -%}
+          {%- for v in product.variants -%}
+            {%- if v.title == b.settings.variant_title -%}
+              {%- assign ov = v -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if ov == nil -%}
+            {%- assign b_title_lower = b.settings.variant_title | downcase -%}
+            {%- for v in product.variants -%}
+              {%- assign v_title_lower = v.title | downcase -%}
+              {%- if b_title_lower contains 'double' and v_title_lower contains 'double' -%}
+                {%- assign ov = v -%}
+                {%- break -%}
+              {%- elsif b_title_lower contains 'single' and v_title_lower contains 'single' -%}
+                {%- assign ov = v -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if ov == nil and product.variants.size > oi -%}
+            {%- assign ov = product.variants[oi] -%}
+          {%- endif -%}
+          {%- if ov == nil -%}
+            {%- assign ov = product.variants.first -%}
+          {%- endif -%}
+
+          {%- assign ww_card_label = b.settings.name | default: ov.title | downcase -%}
+          {%- assign ww_is_reserve = false -%}
+          {%- if section.settings.reserve_double and ww_card_label contains 'double' -%}{%- assign ww_is_reserve = true -%}{%- endif -%}
+          {%- if section.settings.reserve_single and ww_card_label contains 'single' -%}{%- assign ww_is_reserve = true -%}{%- endif -%}
+          <div class="ocard{% if oi == 0 %} sel{% endif %}"{% if ww_is_reserve %} data-reserve="{{ section.settings.reserve_eta | escape }}"{% endif %} role="radio" aria-checked="{% if oi == 0 %}true{% else %}false{% endif %}" tabindex="0" data-name="{{ b.settings.name | escape }}" data-price="{{ ov.price | money_without_trailing_zeros }}" data-variant-id="{{ ov.id }}" data-available="{{ ov.available }}" onclick="pickO(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickO(this)}" {{ b.shopify_attributes }}>
+            {%- if b.settings.flag != blank -%}
+              <span class="flag">
+                <svg viewBox="0 0 100 100"><path d="M96.8,60.7 L86.9,67.8 L87.5,79.9 L75.6,82.1 L70.8,93.2 L59.1,90.0 L50.0,98.0 L40.9,90.0 L29.2,93.2 L24.4,82.1 L12.5,79.9 L13.1,67.8 L3.2,60.7 L9.0,50.0 L3.2,39.3 L13.1,32.2 L12.5,20.1 L24.4,17.9 L29.2,6.8 L40.9,10.0 L50.0,2.0 L59.1,10.0 L70.8,6.8 L75.6,17.9 L87.5,20.1 L86.9,32.2 L96.8,39.3 L91.0,50.0 Z" fill="var(--navy)"/></svg>
+                <span>{{ b.settings.flag | replace: ' ', '<br>' }}</span>
+              </span>
+            {%- endif -%}
+            <div class="ohead">
+              <span class="oradio"></span>
+              {%- assign offer_image = b.settings.image | default: ov.featured_image | default: product.featured_image -%}
+              {%- if offer_image != blank -%}<img class="oimg" width="76" height="76" loading="eager" src="{{ offer_image | image_url: width: 200 }}" alt="{{ b.settings.name | escape }}">{%- endif -%}
+              <div class="otitle"><span class="oname">{{ b.settings.name }}</span><span class="obadge">{{ b.settings.badge }}</span></div>
+              <div class="oprice"><span class="onow">{{ ov.price | money_without_trailing_zeros }}</span><span class="owas">{{ b.settings.was_price }}</span></div>
+            </div>
+            {%- assign ww_card_name = b.settings.name | default: ov.title | downcase -%}
+            {%- if ww_card_name contains 'double' -%}
+              {%- assign ww_card_type = 'double' -%}
+            {%- elsif ww_card_name contains 'single' -%}
+              {%- assign ww_card_type = 'single' -%}
+            {%- else -%}
+              {%- assign ww_card_type = 'both' -%}
+            {%- endif -%}
+            <ul class="ogifts">
+            {%- comment -%} FIRST CHOICE: the "Free gift" blocks added in the theme editor (Customize > click a Free gift block > pick the product and whether it shows on the Double card, the Single card or both). Every matching block becomes one row, in the order the blocks are listed. If no block matches this card, the older sources below are used instead. {%- endcomment -%}
+            {%- capture ww_block_html -%}
+              {%- for bb in section.blocks -%}
+                {%- if bb.type == 'bundle_gift' -%}
+                  {%- assign g_show = bb.settings.applies_to | default: 'both' | downcase | strip -%}
+                  {%- if g_show == 'both' or g_show == ww_card_type or ww_card_type == 'both' -%}
+                    {%- assign bgp = bb.settings.product -%}
+                    {%- assign g_title = bb.settings.label | default: '' | strip -%}
+                    {%- if g_title == blank and bgp != blank -%}
+                      {%- assign g_title = '+ FREE ' | append: bgp.title -%}
+                    {%- endif -%}
+                    {%- if g_title != blank -%}
+                      {%- assign g_note = bb.settings.note | default: '' | strip -%}
+                      {%- assign g_label = bb.settings.value | default: '' | strip -%}
+                      {%- if g_label == blank -%}
+                        {%- if bgp != blank and bgp.price > 0 -%}
+                          {%- assign g_label = bgp.price | money_without_trailing_zeros -%}
+                        {%- else -%}
+                          {%- assign g_label = 'FREE' -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                      {%- assign g_label_up = g_label | upcase -%}
+                      {%- assign g_img = bb.settings.image -%}
+                      {%- assign g_icon = bb.settings.icon | default: '' | strip | downcase -%}
+                      {%- assign g_asset = 'ww-gift-delivery.png' -%}
+                      {%- assign g_pad = false -%}
+                      {%- case g_icon -%}
+                        {%- when 'sizing' -%}{%- assign g_asset = 'ww-gift-sizing.jpg' -%}
+                        {%- when 'bags' -%}{%- assign g_asset = 'ww-gift-bags.webp' -%}
+                        {%- when 'warmer' -%}{%- assign g_asset = 'ww-gift-warmer.jpg' -%}
+                        {%- when 'pillow' -%}{%- assign g_asset = 'ww-gift-pillow.jpg' -%}
+                        {%- when 'delivery' -%}{%- assign g_asset = 'ww-gift-delivery.png' -%}{%- assign g_pad = true -%}
+                      {%- endcase -%}
+                      {%- if g_img != blank -%}
+                        {%- assign g_src = g_img | image_url: width: 160 -%}
+                      {%- elsif g_icon != blank -%}
+                        {%- assign g_src = g_asset | asset_url -%}
+                      {%- elsif bgp != blank and bgp.featured_image != blank -%}
+                        {%- assign g_src = bgp.featured_image | image_url: width: 160 -%}
+                      {%- else -%}
+                        {%- assign g_src = g_asset | asset_url -%}
+                        {%- assign g_pad = true -%}
+                      {%- endif -%}
+                      <li>
+                        <span class="oc{% if g_pad %} pad{% endif %}"><img src="{{ g_src }}" alt="{{ g_title | escape }}" loading="lazy"></span>
+                        <span class="ot">{{ g_title }}{%- if g_note != blank -%}<small>{{ g_note }}</small>{%- endif -%}</span>
+                        {%- if g_label_up == 'FREE' -%}<span class="ov free">FREE</span>{%- else -%}<s class="ov">{{ g_label }}</s>{%- endif -%}
+                      </li>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- if ww_block_html contains '<li' -%}
+            {{- ww_block_html -}}
+            {%- else -%}
+            {%- comment -%} Pick the row source for this card: the product's own "Free gifts" selection first (when it has rows applying to this card), then the shared Free gift list, then the legacy textarea below. Rows are ordered by the Position field (blank = last); each becomes a "0000:entry-handle" key so a plain string sort is enough. {%- endcomment -%}
+            {%- assign ww_entries = nil -%}
+            {%- assign ww_keystr = '' -%}
+            {%- if ww_prod_count > 0 -%}
+              {%- for ge in ww_prod_entries -%}
+                {%- assign g_show = ge.applies_to.value | default: 'both' | downcase | strip -%}
+                {%- if g_show contains 'double' -%}
+                  {%- assign g_show = 'double' -%}
+                {%- elsif g_show contains 'single' -%}
+                  {%- assign g_show = 'single' -%}
+                {%- else -%}
+                  {%- assign g_show = 'both' -%}
+                {%- endif -%}
+                {%- if g_show == 'both' or g_show == ww_card_type or ww_card_type == 'both' -%}
+                  {%- assign g_title = ge.title.value | default: ge.name.value | default: ge.label.value | default: '' | strip -%}
+                  {%- if g_title != blank -%}
+                    {%- assign gpos = ge.position.value | default: 0 | plus: 0 -%}
+                    {%- if gpos > 0 -%}
+                      {%- if gpos > 8999 -%}{%- assign gpos = 9999 -%}{%- endif -%}
+                      {%- assign gpad = gpos | plus: 10000 | append: '' | slice: 1, 4 -%}
+                    {%- else -%}
+                      {%- assign gpad = '9999' -%}
+                    {%- endif -%}
+                    {%- assign ww_keystr = ww_keystr | append: gpad | append: ':' | append: ge.system.handle | append: '|' -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if ww_keystr contains ':' -%}
+                {%- assign ww_entries = ww_prod_entries -%}
+              {%- else -%}
+                {%- assign ww_keystr = '' -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- if ww_entries == nil and ww_gift_count > 0 -%}
+              {%- for ge in ww_gift_entries -%}
+                {%- assign g_show = ge.applies_to.value | default: 'both' | downcase | strip -%}
+                {%- if g_show contains 'double' -%}
+                  {%- assign g_show = 'double' -%}
+                {%- elsif g_show contains 'single' -%}
+                  {%- assign g_show = 'single' -%}
+                {%- else -%}
+                  {%- assign g_show = 'both' -%}
+                {%- endif -%}
+                {%- if g_show == 'both' or g_show == ww_card_type or ww_card_type == 'both' -%}
+                  {%- assign g_title = ge.title.value | default: ge.name.value | default: ge.label.value | default: '' | strip -%}
+                  {%- if g_title != blank -%}
+                    {%- assign gpos = ge.position.value | default: 0 | plus: 0 -%}
+                    {%- if gpos > 0 -%}
+                      {%- if gpos > 8999 -%}{%- assign gpos = 9999 -%}{%- endif -%}
+                      {%- assign gpad = gpos | plus: 10000 | append: '' | slice: 1, 4 -%}
+                    {%- else -%}
+                      {%- assign gpad = '9999' -%}
+                    {%- endif -%}
+                    {%- assign ww_keystr = ww_keystr | append: gpad | append: ':' | append: ge.system.handle | append: '|' -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if ww_keystr contains ':' -%}
+                {%- assign ww_entries = ww_gift_entries -%}
+              {%- else -%}
+                {%- assign ww_keystr = '' -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- if ww_entries -%}
+              {%- assign ww_keys = ww_keystr | split: '|' | sort -%}
+              {%- for key in ww_keys -%}
+                {%- assign ww_kh = key | split: ':' | last -%}
+                {%- for ge in ww_entries -%}
+                {%- if ge.system.handle == ww_kh -%}
+                {%- assign g_show = ge.applies_to.value | default: 'both' | downcase | strip -%}
+                {%- if g_show contains 'double' -%}
+                  {%- assign g_show = 'double' -%}
+                {%- elsif g_show contains 'single' -%}
+                  {%- assign g_show = 'single' -%}
+                {%- else -%}
+                  {%- assign g_show = 'both' -%}
+                {%- endif -%}
+                {%- if g_show == 'both' or g_show == ww_card_type or ww_card_type == 'both' -%}
+                  {%- assign g_title = ge.title.value | default: ge.name.value | default: ge.label.value | default: '' | strip -%}
+                  {%- if g_title != blank -%}
+                    {%- assign g_note = ge.note.value | default: '' | strip -%}
+                    {%- assign g_label = ge.value_label.value | default: 'FREE' | strip -%}
+                    {%- assign g_label_up = g_label | upcase -%}
+                    {%- assign g_photo = ge.photo.value -%}
+                    {%- assign g_img = g_photo.preview_image | default: g_photo -%}
+                    {%- assign g_icon = ge.icon.value | default: 'delivery' | strip | downcase -%}
+                    {%- case g_icon -%}
+                      {%- when 'sizing' -%}{%- assign g_asset = 'ww-gift-sizing.jpg' -%}
+                      {%- when 'bags' -%}{%- assign g_asset = 'ww-gift-bags.webp' -%}
+                      {%- when 'warmer' -%}{%- assign g_asset = 'ww-gift-warmer.jpg' -%}
+                      {%- when 'pillow' -%}{%- assign g_asset = 'ww-gift-pillow.jpg' -%}
+                      {%- else -%}{%- assign g_asset = 'ww-gift-delivery.png' -%}
+                    {%- endcase -%}
+                    <li>
+                      <span class="oc{% if g_icon == 'delivery' %} pad{% endif %}">{%- if g_img != blank -%}<img src="{{ g_img | image_url: width: 160 }}" alt="{{ g_title | escape }}" loading="lazy">{%- else -%}<img src="{{ g_asset | asset_url }}" alt="">{%- endif -%}</span>
+                      <span class="ot">{{ g_title }}{%- if g_note != blank -%}<small>{{ g_note }}</small>{%- endif -%}</span>
+                      {%- if g_label_up == 'FREE' -%}<span class="ov free">FREE</span>{%- else -%}<s class="ov">{{ g_label }}</s>{%- endif -%}
+                    </li>
+                  {%- endif -%}
+                {%- endif -%}
+                {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+            {%- comment -%} Last resort: the card's own gift list when it is still stored, otherwise a built-in list so a card is never empty. {%- endcomment -%}
+            {%- if b.settings.gifts != blank -%}
+              {%- assign ww_giftraw = b.settings.gifts -%}
+            {%- elsif ww_card_type == 'single' -%}
+              {%- capture ww_giftraw -%}sizing|+ FREE Sizing Kit|4 sizes + a tool to find your fit|FREE
+bags|+ FREE Storage Bags (50 pcs)||$12
+pillow|+ FREE Breastfeeding Pillow||$14
+delivery|+ FREE Delivery||FREE{%- endcapture -%}
+            {%- else -%}
+              {%- capture ww_giftraw -%}sizing|+ FREE Sizing Kit|4 sizes + a tool to find your fit|FREE
+bags|+ FREE Storage Bags (50 pcs)||$12
+warmer|+ FREE Fast Bottle Warmer||$40
+delivery|+ FREE Delivery||FREE{%- endcapture -%}
+            {%- endif -%}
+            {%- assign glines = ww_giftraw | newline_to_br | split: '<br />' -%}
+            {%- for gl in glines -%}
+              {%- assign gp = gl | strip | split: '|' -%}
+              {%- if gp.size > 1 -%}
+                {%- assign gk = gp[0] | strip | downcase -%}
+                {%- case gk -%}
+                  {%- when 'sizing' -%}{%- assign gimg = 'ww-gift-sizing.jpg' -%}
+                  {%- when 'bags' -%}{%- assign gimg = 'ww-gift-bags.webp' -%}
+                  {%- when 'warmer' -%}{%- assign gimg = 'ww-gift-warmer.jpg' -%}
+                  {%- when 'pillow' -%}{%- assign gimg = 'ww-gift-pillow.jpg' -%}
+                  {%- else -%}{%- assign gimg = 'ww-gift-delivery.png' -%}
+                {%- endcase -%}
+                {%- assign gv = gp[3] | strip -%}
+                <li>
+                  <span class="oc{% if gk == 'delivery' %} pad{% endif %}"><img src="{{ gimg | asset_url }}" alt=""></span>
+                  <span class="ot">{{ gp[1] | strip }}{% if gp[2] != blank %}<small>{{ gp[2] | strip }}</small>{% endif %}</span>
+                  {% if gv == 'FREE' %}<span class="ov free">FREE</span>{% else %}<s class="ov">{{ gv }}</s>{% endif %}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- endif -%}
+            {%- endif -%}
+            </ul>
+            
+            
+          </div>
+          {%- assign oi = oi | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      
+      </div>
+
+      {%- comment -%} Real bundle gift items from theme blocks {%- endcomment -%}
+{%- comment -%} Free gift added to the cart - pick the product in Theme settings {%- endcomment -%}
+{%- assign cart_gift = section.settings.cart_gift_product -%}
+{%- if cart_gift == blank -%}{%- assign cart_gift = all_products[section.settings.storage_gift_handle] -%}{%- endif -%}
+{%- assign cart_gift_variant = cart_gift.selected_or_first_available_variant -%}
+<div id="bundle-gift-data" hidden><span data-bundle-gift data-applies-to="{{ section.settings.cart_gift_applies_to | default: 'both' }}" data-variant-id="{{ cart_gift_variant.id }}" data-product-title="{{ cart_gift.title | escape }}" data-available="{{ cart_gift_variant.available }}"></span></div>
+
+
+      <div class="ww-addons" id="ww-addons" aria-label="Add to your order, 15% off">
+  <div class="aot" id="ao-title">Add to your order with a <span class="aohl">Christmas discount</span></div>
+  <div class="aohead">
+    <span class="aopill">15% off</span>
+    <div class="aonav"><button type="button" id="ao-prev" aria-label="Previous">&#8249;</button><button type="button" id="ao-next" aria-label="Next">&#8250;</button></div>
+  </div>
+  <div class="aotrack" id="ao-track"></div>
+  <div class="aosum" id="ao-sum"><span id="ao-sum-a"></span><span id="ao-sum-b"></span></div>
+      </div>
+
+      <button class="btn btn-atc btn-lg" id="atc" type="button" onclick="addToCart(this)" data-label="{{ section.settings.atc_label | escape }}" data-sold-out-label="Sold out">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        <span>{{ section.settings.atc_label }}</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+      </button>
+
+      {%- if section.settings.show_whatsapp_buttons -%}
+      <a class="btn btn-whatsapp btn-lg"
+         id="ww-wa-btn"
+         data-whatsapp-order
+         data-whatsapp-number="{{ wa_num | escape }}"
+         data-whatsapp-message="{{ section.settings.wa_message | escape }}"
+         data-product-title="{{ product.title | escape }}"
+         href="https://api.whatsapp.com/send/?phone={{ wa_num }}&text={{ wa_default_msg | strip | url_encode }}&type=phone_number&app_absent=0"
+         target="_blank" rel="noopener">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        {{ section.settings.wa_label }}
+      </a>
+      {%- endif -%}
+
+<div class="guarbox">
+        <span class="gi"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M22 8l13 5v9c0 8-5.5 13-13 16-1.5-.6-2.8-1.3-4-2z" fill="var(--sky)"/><g stroke="var(--navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4l13 5v9c0 8-5.5 13-13 16C10.5 31 5 26 5 18V9z"/><path d="M12 18.5l4.2 4.2 8-8.4"/></g></svg></span>
+        <div><b>6-month warranty</b><small>If it stops working or something goes wrong, we’ve got you covered.</small></div>
+      </div>
+
+      <div class="trust">
+        <div class="t"><div class="i"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 14h19v15H7z" fill="var(--sky)"/><g stroke="var(--navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h19v17H4z"/><path d="M23 15h6l6 6v6H23"/><circle cx="12" cy="29" r="3.2" fill="#fff"/><circle cx="28" cy="29" r="3.2" fill="#fff"/></g></svg></div>48h delivery</div>
+        <div class="t"><div class="i"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M22 8l13 5v9c0 8-5.5 13-13 16-1.5-.6-2.8-1.3-4-2z" fill="var(--sky)"/><g stroke="var(--navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4l13 5v9c0 8-5.5 13-13 16C10.5 31 5 26 5 18V9z"/><path d="M12 18.5l4.2 4.2 8-8.4"/></g></svg></div>6-month warranty</div>
+        <div class="t"><div class="i"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 11h28v19H9z" fill="var(--sky)"/><g stroke="var(--navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h24a4 4 0 014 4v14a4 4 0 01-4 4H19l-7 6v-6H8a4 4 0 01-4-4V11a4 4 0 014-4z"/><path d="M12 15h16M12 21h10"/></g></svg></div>WhatsApp 7 days</div>
+        <div class="t"><div class="i"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M12 17h16a8 8 0 010 16H14z" fill="var(--sky)" opacity=".9"/><g stroke="var(--navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8L6 15l7 7"/><path d="M6 15h17a9 9 0 010 18h-6"/></g></svg></div>Risk-free</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="buybar" id="buybar">
+  <div class="wrap">
+    <div class="p" id="barprice">
+      {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}
+      <small id="barname">{{ product.title }}</small>
+    </div>
+    <button class="btn btn-cta" type="button" onclick="document.getElementById('atc').scrollIntoView({behavior:'smooth',block:'center'})">
+      {{ section.settings.atc_label }}
+    </button>
+  </div>
+</div>
+
+{%- if section.settings.show_whatsapp_buttons and section.settings.show_sticky_whatsapp -%}
+  <a class="ww-wa-float"
+     data-whatsapp-order
+     data-whatsapp-number="{{ wa_num | escape }}"
+     data-whatsapp-message="{{ section.settings.wa_message | escape }}"
+     data-product-title="{{ product.title | escape }}"
+     href="https://api.whatsapp.com/send/?phone={{ wa_num }}&text={{ wa_default_msg | strip | url_encode }}&type=phone_number&app_absent=0"
+     target="_blank" rel="noopener"
+     aria-label="{{ section.settings.sticky_whatsapp_label | escape }}"
+     title="{{ section.settings.sticky_whatsapp_label | escape }}">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3A12.94 12.94 0 0 0 4.87 22.46L3 29l6.72-1.76A12.98 12.98 0 1 0 16.04 3Zm0 23.76c-2.1 0-4.15-.57-5.93-1.64l-.42-.25-3.99 1.05 1.07-3.89-.27-.44A10.72 10.72 0 1 1 16.04 26.76Zm5.88-8.03c-.32-.16-1.91-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.5.14-.66.15-.14.32-.37.49-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg>
+  </a>
+{%- endif -%}
+
+<script>
+(function(){
+  var thumbs = [].slice.call(document.querySelectorAll('#thumbs button'));
+  var main = document.getElementById('mainimg');
+  var gi = 0;
+
+  window.galSet = function(i) {
+    if (!thumbs.length || !main) return;
+    gi = (i + thumbs.length) % thumbs.length;
+    main.src = thumbs[gi].getAttribute('data-src');
+    thumbs.forEach(function(b, k) { b.classList.toggle('active', k === gi); });
+  };
+
+  window.galStep = function(d) {
+    galSet(gi + d);
+  };
+
+  if (thumbs.length && main) {
+    galSet(0);
+  }
+
+  function setAddButtonState(offer) {
+    var atc = document.getElementById('atc');
+    if (!atc) return;
+    var label = atc.querySelector('span') || atc;
+    var available = offer && offer.dataset.available === 'true';
+    atc.disabled = !available;
+    label.textContent = available ? atc.dataset.label : atc.dataset.soldOutLabel;
+  }
+
+  window.pickO = function(el) {
+    document.querySelectorAll('#offer .ocard').forEach(function(v) {
+      v.classList.remove('sel');
+      v.setAttribute('aria-checked', 'false');
+    });
+    el.classList.add('sel');
+    el.setAttribute('aria-checked', 'true');
+    setAddButtonState(el);
+
+    var barPrice = document.getElementById('barprice');
+    if (barPrice && barPrice.childNodes[0]) barPrice.childNodes[0].textContent = el.dataset.price;
+    var barName = document.getElementById('barname');
+    if (barName) barName.textContent = el.dataset.name;
+
+    // Dynamically update WhatsApp links and attribution payloads
+    document.querySelectorAll('[data-whatsapp-order]').forEach(function(link) {
+      var baseMsg = link.dataset.whatsappMessage || '{{ section.settings.wa_message | escape }}';
+      var prodTitle = link.dataset.productTitle || '{{ product.title | escape }}';
+      var fullMsg = baseMsg + ': ' + prodTitle + ' - ' + el.dataset.name;
+      link.href = 'https://api.whatsapp.com/send/?phone=' + link.dataset.whatsappNumber + '&text=' + encodeURIComponent(fullMsg) + '&type=phone_number&app_absent=0';
+    });
+
+    // Sync bottom reprise offer if on the page
+    document.querySelectorAll('.roffer .ocard').forEach(function(c) {
+      var on = c.dataset.name === el.dataset.name;
+      c.classList.toggle('sel', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  };
+
+  window.addToCart = function(btn) {
+    var sel = document.querySelector('#offer .ocard.sel') || document.querySelector('#offer .ocard');
+    if (!sel || sel.dataset.available !== 'true') return;
+    var id = parseInt(sel.dataset.variantId, 10);
+    if (!id) return;
+    var label = btn.querySelector('span') || btn;
+    var old = label.textContent;
+    btn.disabled = true;
+    label.textContent = 'Adding...';
+
+    var bundleName = sel.dataset.name || '{{ product.title | escape }}';
+    var bundleType = (bundleName.toLowerCase().indexOf('double') >= 0) ? 'double' : 'single';
+
+    var items = [{
+      id: id,
+      quantity: 1,
+      properties: { '_WeeWonders bundle': bundleName }
+    }];
+
+    var giftEls = Array.prototype.slice.call(document.querySelectorAll('#bundle-gift-data [data-bundle-gift]')).filter(function(g) {
+      var app = g.dataset.appliesTo;
+      if (g.dataset.available === 'false') return false; /* skip sold-out free gifts so the rest of the cart still adds */
+      return app === bundleType || app === 'both';
+    });
+
+    giftEls.forEach(function(g) {
+      var gid = parseInt(g.dataset.variantId, 10);
+      if (gid) {
+        items.push({
+          id: gid,
+          quantity: 1,
+          properties: {
+            '_WeeWonders free gift': 'Yes',
+            '_Bundle option': bundleName,
+            '_Bundle parent variant': String(id)
+          }
+        });
+      }
+    });
+
+    if (window.WWAddons) { items = items.concat(window.WWAddons.items(bundleName, id)); }
+
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    fetch(root + 'cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ items: items })
+    })
+    .then(function(r) {
+      if (!r.ok) {
+        return r.json().then(function(err) { throw new Error(err.description || 'Add to cart failed'); });
+      }
+      return r.json();
+    })
+    .then(function(data) {
+      document.dispatchEvent(new CustomEvent('ww:add-to-cart', {
+        detail: { name: bundleName, price: sel.dataset.price, variant_id: id, items: items }
+      }));
+      var afterAdd = '{{ section.settings.after_add | default: "cart" }}';
+      if (afterAdd === 'checkout') {
+        window.location.href = root + 'checkout';
+      } else {
+        window.location.href = root + 'cart';
+      }
+    })
+    .catch(function(err) {
+      console.error(err);
+      label.textContent = 'Try again';
+      btn.disabled = false;
+      setTimeout(function() { label.textContent = old; }, 2000);
+    });
+  };
+
+  var bar = document.getElementById('buybar');
+  setAddButtonState(document.querySelector('#offer .ocard.sel') || document.querySelector('#offer .ocard'));
+  window.addEventListener('scroll', function() {
+    if (bar) bar.classList.toggle('show', window.scrollY > 640);
+  }, { passive: true });
+})();
+</script>
+
+<script>
+(function(){
+  var OFF=0.15, IMG='?width=300';
+  var V={
+    pillow:[['Striped',53019505131817],['Animal',53019505164585],['Stars',53019505197353]],
+    cover:[['Green',53435726561577],['Baby Blue',53435726594345],['Blue',53435726627113],['Beige',53435726659881]],
+    holder:[['Checkered',53203572359465],['Black',53203572392233],['Beige',53203572425001],['Green',53203572457769]],
+    bag:[['Off White',53435612365097],['Navy Blue',53435612397865],['Dark Green',53435612430633]]
+  };
+  var CDN='https://cdn.shopify.com/s/files/1/0847/2120/5545/files/';
+  var P={
+    pillow:{h:'breastfeeding-pillow',t:'Breastfeeding Pillow',p:14,img:CDN+'Screenshot2026-04-20195447.png?v=1776706497',v:V.pillow},
+    warmer:{h:'bottle-warmer',t:'Fast Bottle Warmer',p:40,img:CDN+'ChatGPT_Image_Aug_6_2026_08_44_45_PM.png?v=1786038332',v:[['',48807430127913]]},
+    screen:{h:'baby-monitor-with-screen',t:'Baby Monitor with Screen',p:120,img:CDN+'7785f32d-5b70-4841-ac3c-856beaa76cd2.png?v=1787069695',v:[['',52981736866089]]},
+    monitor:{h:'baby-monitor',t:'Baby Monitor',p:44,fixed:25,img:CDN+'c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.png?v=1787071365',v:[['',48901884412201]]},
+    noise:{h:'white-noise-machine',t:'White Noise Machine',p:40,img:CDN+'ChatGPTImageAug18_2026_08_12_32PM.png?v=1787073229',v:[['',50586094534953]]},
+    cover:{h:'baby-nursing-cover',t:'Nursing Cover',p:12,img:CDN+'Hb0e546c8235d4a52b4ed34e0837d221ej.jpg?v=1787074637',v:V.cover},
+    holder:{h:'baby-holder',t:'Baby Holder',p:28,img:CDN+'Screenshot_2026-05-24_190342.png?v=1779641788',v:V.holder},
+    brush:{h:'bottle-cleaning-brush',t:'Cleaning Bottle Brushes',p:16,img:CDN+'ChatGPT_Image_Aug_18_2026_09_04_25_PM.png?v=1787076272',v:[['',53329921540393]]},
+    bag:{h:'untitled-aug18_13-12-05',t:'Bag for Mom',p:38,img:CDN+'ChatGPTImageAug18_2026_06_03_54PM.png?v=1787068651',v:V.bag}
+  };
+  var mc=document.getElementById('ww-mon-cfg');
+  if(mc){
+    var mv=parseInt(mc.getAttribute('data-variant-id'),10);
+    if(mv) P.monitor.v=[['',mv]];
+    if(mc.getAttribute('data-handle')) P.monitor.h=mc.getAttribute('data-handle');
+    if(mc.getAttribute('data-label')) P.monitor.t=mc.getAttribute('data-label');
+    if(mc.getAttribute('data-price')) P.monitor.fixed=parseFloat(mc.getAttribute('data-price'));
+    if(mc.getAttribute('data-was')) P.monitor.p=parseFloat(mc.getAttribute('data-was'));
+    if(mc.getAttribute('data-image')) P.monitor.img=mc.getAttribute('data-image');
+  }
+  /* Only items that are NOT already free gifts in that set */
+  var LIST={single:['screen','noise','warmer','brush','pillow','bag','cover','holder','monitor'],double:['screen','noise','warmer','brush','pillow','bag','cover','holder','monitor']};
+  /* Register repeatable add-on cards from theme blocks */
+  document.querySelectorAll('.ww-addon-cfg').forEach(function(el){
+    var k=el.getAttribute('data-key'), v=parseInt(el.getAttribute('data-variant-id'),10);
+    if(!k||!v) return;
+    P[k]={h:el.getAttribute('data-handle')||'',t:el.getAttribute('data-label')||'Add-on',p:parseFloat(el.getAttribute('data-was'))||0,fixed:parseFloat(el.getAttribute('data-price'))||0,img:el.getAttribute('data-image')||'',v:[['',v]],hidden:true};
+    LIST.single.push(k); LIST.double.push(k);
+  });
+  window.WWTick={set:function(k,on){st(k).on=!!on; summary(); updateWA(); updateBar();}};
+  var gone={}; /* variant ids that are sold out (filled from the store at load) */
+  var state={}; /* key -> {on:bool, vi:number} */
+  var root=document.getElementById('ww-addons'); if(!root) return;
+  var track=document.getElementById('ao-track');
+  function money(n){n=Math.round(n*100)/100;return '$'+(n%1?n.toFixed(2):n);}
+  function disc(p){return Math.round(p*(1-OFF)*100)/100;}
+ function dk(k){var q=P[k];return q.fixed!=null?q.fixed:disc(q.p);}
+  function tier(){var s=document.querySelector('#offer .ocard.sel');var n=(s&&s.dataset.name||'').toLowerCase();return n.indexOf('double')>=0?'double':'single';}
+  function parentId(){var s=document.querySelector('#offer .ocard.sel');return s?String(s.dataset.variantId):'';}
+  function st(k){return state[k]||(state[k]={on:false,vi:0});}
+  function render(){
+    var t=tier(),h='';
+    avail(t).forEach(function(k){
+ if(k==='monitor'||P[k].hidden)return;
+      var p=P[k],s=st(k),sel='';
+      if(vlist(k).length>1){if(gone[p.v[s.vi][1]])s.vi=vlist(k)[0];sel='<select class="aosel" data-k="'+k+'" aria-label="'+p.t+' option">'+vlist(k).map(function(i){return '<option value="'+i+'"'+(i===s.vi?' selected':'')+'>'+p.v[i][0]+'</option>';}).join('')+'</select>';}else if(gone[p.v[s.vi][1]]){s.vi=vlist(k)[0];}
+      h+='<label class="aoc'+(s.on?' on':'')+'" data-k="'+k+'"><input class="aock" type="checkbox" data-k="'+k+'"'+(s.on?' checked':'')+'><span class="aobox"></span>'
+        +'<span class="aoimg"><img loading="lazy" src="'+p.img+(p.img.indexOf('?')>0?'&':'?')+'width=300" alt="'+p.t+'"></span>'
+        +'<span class="aoname">'+p.t+'</span><span class="aopr"><em>'+money(dk(k))+'</em><s>'+money(p.p)+'</s></span>'+sel+'</label>';
+    });
+    track.innerHTML=h; summary(); updateWA(); updateBar(); fit();
+  }
+  function vlist(k){var a=P[k].v.map(function(v,i){return i;}).filter(function(i){return !gone[P[k].v[i][1]];});return a;}
+  function avail(t){return LIST[t].filter(function(k){return vlist(k).length>0;});}
+  function chosen(){var t=tier();return avail(t).filter(function(k){var s=st(k);if(gone[P[k].v[s.vi][1]]){s.vi=vlist(k)[0];}return s.on;});}
+  function summary(){
+    var c=chosen(),tot=0,sav=0;
+    c.forEach(function(k){tot+=dk(k);sav+=P[k].p-dk(k);});
+    var box=document.getElementById('ao-sum');
+    box.classList.toggle('show',c.length>0);
+    if(c.length){document.getElementById('ao-sum-a').textContent='Add-ons ('+c.length+'): +'+money(tot);document.getElementById('ao-sum-b').textContent='You save '+money(sav);}
+  }
+  function label(k){var p=P[k],s=st(k);return p.t+(p.v.length>1?' ('+p.v[s.vi][0]+')':'');}
+  function updateWA(){
+    var sel=document.querySelector('#offer .ocard.sel'); if(!sel) return;
+    var extra=chosen().map(label);
+    document.querySelectorAll('[data-whatsapp-order]').forEach(function(a){
+      var msg=(a.dataset.whatsappMessage||'Hi, I want to order the WeeWonders pump')+': '+(a.dataset.productTitle||'Wearable Breast Pump')+' - '+sel.dataset.name;
+      if(extra.length) msg+=' + add-ons (special price): '+extra.join(', ');
+      if(sel.dataset.reserve){msg=msg.replace('I want to order','I want to reserve')+' (delivery in '+sel.dataset.reserve+')';}
+      a.href='https://api.whatsapp.com/send/?phone='+a.dataset.whatsappNumber+'&text='+encodeURIComponent(msg)+'&type=phone_number&app_absent=0';
+    });
+  }
+  track.addEventListener('change',function(e){
+    var k=e.target.dataset.k; if(!k) return;
+    if(e.target.classList.contains('aosel')){st(k).vi=+e.target.value;}
+    else{st(k).on=e.target.checked;var c=e.target.closest('.aoc');if(c)c.classList.toggle('on',st(k).on);
+      document.dispatchEvent(new CustomEvent('ww:addon-toggle',{detail:{key:k,title:P[k].t,on:st(k).on,price:dk(k),tier:tier()}}));}
+    summary(); updateWA(); updateBar();
+  });
+  track.addEventListener('click',function(e){if(e.target.classList.contains('aosel')) e.stopPropagation();},true);
+  /* sticky bar: tier price + add-ons, number counts up */
+  var shown=null,raf=0;
+  function num(x){return parseFloat(String(x).replace(/[^0-9.]/g,''))||0;}
+  function setNum(el,v){el.textContent=money(v);}
+  function updateBar(){
+    var sel=document.querySelector('#offer .ocard.sel'); if(!sel) return;
+    var bp=document.getElementById('barprice'),bn=document.getElementById('barname'); if(!bp||!bn) return;
+    var total=num(sel.dataset.price); chosen().forEach(function(k){total+=dk(k);});
+    total=Math.round(total*100)/100;
+    var names=[sel.dataset.name].concat(chosen().map(function(k){return P[k].t;}));
+    bn.textContent=names.join(' + ');
+    var node=bp.childNodes[0];
+    if(!node||node.nodeType!==3){node=document.createTextNode('');bp.insertBefore(node,bp.firstChild);}
+    if(shown===null){shown=total;node.textContent=money(total);return;}
+    var from=shown,t0=null; cancelAnimationFrame(raf);
+    function step(ts){t0=t0||ts;var f=Math.min(1,(ts-t0)/380),v=from+(total-from)*f;node.textContent=money(f<1?v:total);shown=f<1?v:total;if(f<1)raf=requestAnimationFrame(step);}
+    raf=requestAnimationFrame(step);
+  }
+  /* title always on one line */
+  function fit(){var t=document.getElementById('ao-title');if(!t)return;t.style.fontSize='';var max=parseFloat(getComputedStyle(t).fontSize),w=t.parentNode.clientWidth,s=max;
+    while(t.scrollWidth>w&&s>12){s-=0.5;t.style.fontSize=s+'px';}}
+  window.addEventListener('resize',fit);
+  function nudge(d){track.scrollBy({left:d*170,behavior:'smooth'});}
+  document.getElementById('ao-prev').onclick=function(){nudge(-1);};
+  document.getElementById('ao-next').onclick=function(){nudge(1);};
+  var orig=window.pickO;
+  if(typeof orig==='function'){window.pickO=function(){var r=orig.apply(this,arguments);render();return r;};}
+  /* used by addToCart */
+  window.WWAddons={items:function(bundleName,parent){
+    return chosen().map(function(k){var s=st(k);return {id:P[k].v[s.vi][1],quantity:1,properties:{'_WeeWonders add-on':(k==='monitor'||P[k].h==='baby-monitor'?'Special price':'15% off'),'_Bundle parent variant':String(parent)}};});
+  },names:function(){var m={};Object.keys(P).forEach(function(k){P[k].v.forEach(function(v){m[v[1]]=P[k].t+(v[0]?' ('+v[0]+')':'');});});return m;}};
+  window.WWSaved=function(){var s=0;chosen().forEach(function(k){s+=P[k].p-dk(k);});return s;};
+  window.WWMonitor={on:function(){return !!st('monitor').on;},set:function(v){st('monitor').on=!!v;try{summary();updateWA();updateBar();}catch(e){}render();}};
+  render();
+  /* hide anything sold out so a sold-out add-on can never break the pump's add to cart */
+  try{Object.keys(P).forEach(function(k){
+    fetch('/products/'+P[k].h+'.js',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!d.variants)return; var ch=false;
+      d.variants.forEach(function(v){if(v.available===false){gone[v.id]=true;ch=true;}});
+      if(ch)render();
+    }).catch(function(){});
+  });}catch(e){}
+})();
+</script>
+
+
+<script>
+/* ===== Monitor tick under each offer + open-from-a-file rescue ===== */
+(function () {
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+
+  // Rescue: a saved copy of the page opened from a file can stay covered by the theme's loading screen
+  var rs = document.createElement("style");
+  rs.textContent = ".transition-cover{display:none!important}";
+  document.head.appendChild(rs);
+  function reveal() { document.body.classList.add("loaded"); }
+  if (document.readyState === "complete") reveal(); else window.addEventListener("load", reveal);
+  setTimeout(reveal, 2500);
+
+  if (!window.WWMonitor || window.__wwmt) return;
+  window.__wwmt = 1;
+  var MON = { was: 44, price: 35,
+    img: "{{ 'ww-xmas-warmer-tick.jpg' | asset_url }}" };
+  var css = [
+    ".bf-mtick{display:flex;align-items:center;gap:12px;margin:6px 12px 16px!important;padding:22px 14px!important;min-height:96px;border-radius:12px;background:#E7F6FD;border:1.5px dashed #5FB6E3;cursor:pointer;position:relative;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2B3C;text-align:left;box-sizing:border-box}",
+    ".ww-addons .aot{font-weight:800!important;white-space:normal!important;line-height:1.5!important}",
+    ".ww-addons .aoname{font-weight:800!important;color:#1A2B3C!important}",
+    ".ww-addons .aohead{margin-top:14px!important}.aobf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;margin:10px 0 14px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}",
+    ".aobf b{display:inline-block;background:#000;color:#fff;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 11px;line-height:1.2}",
+    ".aobf span{flex-basis:100%;font-size:13.5px;font-weight:700;color:#1A2B3C;line-height:1.35}",
+    ".aobf u{text-decoration-color:#8FD9F5;text-decoration-thickness:3px;text-underline-offset:2px}",
+    ".trust .t .i{background:none!important;width:auto!important;height:auto!important;margin:0 auto 6px!important;display:grid;place-items:center}",
+    ".trust .t .i svg{width:38px!important;height:38px!important}",
+    ".guarbox .gi{background:none!important;flex:none}.guarbox .gi svg{width:36px!important;height:36px!important}",
+    ".oprice{display:flex!important;flex-direction:column;align-items:flex-end;gap:5px}",
+    ".bf-mp{display:flex;flex-direction:column;align-items:flex-end;gap:3px}",
+    ".bf-msave{font-style:normal;background:#13A055;color:#fff;border-radius:999px;font-size:11.5px!important;font-weight:800;padding:5px 12px!important;line-height:1.2;white-space:nowrap;margin-top:3px}",
+    ".buybar .p.bf-hasave{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px}",
+    ".buybar .p .bf-bsave{order:1;background:#13A055;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:5px 11px;line-height:1.2;white-space:nowrap}",
+    ".buybar .p small{order:2;flex-basis:100%}",
+    "#buybar.buybar{padding-top:16px!important;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;min-height:96px}",
+    "#buybar.buybar .wrap{align-items:center}",
+    "#buybar.buybar .btn-cta{padding:19px 26px!important;font-size:16px!important}",
+    "#buybar.buybar .p{font-size:1.75rem!important}",
+    "#atc.btn-atc{min-height:76px!important;border-radius:16px!important;font-size:16px!important;letter-spacing:.1em;box-shadow:6px 6px 0 0 #8FD9F5!important;margin-bottom:10px!important;transition:transform .15s,box-shadow .15s}",
+    "#atc.btn-atc:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 0 #8FD9F5!important}",
+    "#atc.btn-atc:active{transform:translate(6px,6px);box-shadow:0 0 0 0 #8FD9F5!important}",
+    ".bf-timer{background:#000!important;border-color:#000!important}",
+    ".bf-timer .bf-th{color:#fff!important}",
+    ".bf-timer .bf-th .bf-ul{color:#8FD9F5!important}",
+    ".bf-timer .bf-units div{background:#8FD9F5!important;color:#000!important}",
+    ".bf-timer .bf-units b{color:#000!important}",
+    ".bf-timer .bf-units small{color:#000!important;font-weight:800!important}",
+    ".bf-timer .bf-note{color:#fff!important}",
+    ".bf-timer .bf-note u{text-decoration-color:#8FD9F5!important}",
+    ".bf-timer .bf-units div{background:#fff!important;color:#000!important}",
+    ".bf-timer .bf-note u{text-decoration-color:#fff!important}",
+    ".bf-timer .bf-th .bf-ul{color:#fff!important}",
+    ".ocard .flag svg path{fill:#000!important}",
+    ".bf-mtick{background:#fff!important;border-color:#000!important}",
+    ".bf-mtick.on{background:#F2F2F2!important}",
+    ".bf-lt{background:#b7332c!important}",
+    "#offer .ocard,#offer .offer,#offer .otiers{min-width:0!important;max-width:100%!important}",
+    "@media (max-width:400px){.bf-mimg{width:42px!important;height:42px!important}.bf-mtick{gap:8px!important;padding:16px 10px!important;margin:4px 8px 12px!important}.bf-mt1{font-size:12px!important}.bf-mtxt small{font-size:10.5px!important}.bf-mp b{font-size:15px!important}.bf-msave{font-size:10.5px!important;padding:4px 9px!important}.obadge.bf-save{font-size:11.5px!important;padding:6px 11px!important}.ohead{gap:8px!important}.oimg{width:60px!important;height:60px!important}.oname{font-size:14px!important}}",
+    ".bf-mtick:hover{border-color:#1A2B3C}",
+    "",
+    ".bf-mbox{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #1A2B3C;background:#fff;display:grid;place-items:center}",
+    ".bf-mbox::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}",
+    ".bf-mtick.on{background:#CBEAFA;border-style:solid;border-color:#1A2B3C}",
+    ".bf-mtick.on .bf-mbox{background:#1A2B3C}.bf-mtick.on .bf-mbox::after{opacity:1}",
+    ".bf-mimg{flex:none;width:54px;height:54px;border-radius:8px;background:#fff;overflow:hidden;display:grid;place-items:center}",
+    ".bf-mimg img{width:100%;height:100%;object-fit:contain}",
+    ".bf-mtxt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:13px!important;font-weight:700;line-height:1.25}",
+    ".bf-mtxt small{flex-basis:100%;display:block;font-weight:500!important;color:#5C6B7A!important;font-size:11px!important;line-height:1.3}",
+    ".bf-mt1{font-size:13px!important;font-weight:800!important;color:#1A2B3C!important}",
+    ".bf-lt{display:inline-block;margin:0;background:#1A2B3C;color:#fff!important;border-radius:999px;font-size:8.5px!important;line-height:1!important;white-space:nowrap;font-weight:800!important;letter-spacing:.05em;padding:4px 9px!important;margin:0!important}",
+    ".bf-mp{flex:none;text-align:right;line-height:1.1}.bf-mp b{display:block;font-size:17px!important;font-weight:800;color:#1A2B3C}.bf-mp s{display:block;color:#E8001C!important;font-weight:700;font-size:11px!important}"
+  ].join("\n");
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  var ticks = [];
+  function sync() { var s = $("#offer .ocard.sel"); var on = !!(s && s.__mon); var cb = document.querySelector('#ao-track input[type="checkbox"][data-k="warmer"]'); if (cb && cb.checked !== on) cb.click(); }
+  var orig = window.pickO;
+  if (typeof orig === "function") {
+    window.pickO = function () { var r = orig.apply(this, arguments); sync(); return r; };
+  }
+  $$("#offer .ocard").forEach(function (c) {
+    var lab = document.createElement("div");
+    lab.className = "bf-mtick"; lab.setAttribute("role", "checkbox"); lab.setAttribute("tabindex", "0");
+    lab.setAttribute("aria-checked", "false");
+    lab.innerHTML = '<span class="bf-mbox"></span>' +
+      '<span class="bf-mimg"><img alt="Fast Bottle Warmer" src="' + MON.img + '"></span>' +
+      '<span class="bf-mtxt"><span class="bf-mt1">Add a Fast Bottle Warmer</span><span class="bf-lt">CHRISTMAS</span></span>' +
+      '<span class="bf-mp"><s>$' + MON.was + '</s><b>$' + MON.price + '</b><em class="bf-msave">You save $' + (MON.was - MON.price) + '</em></span>';
+    c.appendChild(lab);
+    ticks.push(lab);
+    function toggle(e) {
+      e.stopPropagation();
+      c.__mon = !c.__mon;
+      lab.classList.toggle("on", c.__mon); lab.setAttribute("aria-checked", String(c.__mon));
+      if (c.classList.contains("sel")) sync(); else if (window.pickO) window.pickO(c);
+    }
+    lab.addEventListener("click", toggle);
+    lab.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(e); } });
+  });
+
+  /* Total saved pill in the sticky bar (pump + monitor + add-ons) */
+  var bp = $("#barprice");
+  if (bp) {
+    bp.className += " bf-hasave";
+    var bs = document.createElement("span"); bs.className = "bf-bsave"; bp.appendChild(bs);
+    var LISTP = { "Double Pump Set": 175, "Single Pump": 100 };
+    function num(x) { return parseFloat(String(x).replace(/[^0-9.]/g, "")) || 0; }
+    function saved() {
+      var s = $("#offer .ocard.sel"); if (!s) return 0;
+      var t = (LISTP[s.getAttribute("data-name")] || 0) - num(s.getAttribute("data-price"));
+      if (window.WWSaved) t += window.WWSaved();
+      return Math.round(t * 100) / 100;
+    }
+    function upd() { var t = saved(); bs.style.display = t > 0 ? "" : "none"; bs.textContent = "You save $" + (Math.round(t * 100) / 100); }
+    upd(); setInterval(upd, 250);
+  }
+})();
+</script>
+</div>
+
+
+
+<script>
+/* WA glyph white override JS */
+(function(){function fix(){var f=document.querySelector('.ww-wa-float');if(!f)return;f.style.setProperty('color','#fff','important');var s=f.querySelector('svg');if(s){s.style.setProperty('color','#fff','important');s.style.setProperty('fill','#fff','important');}}fix();setTimeout(fix,300);setTimeout(fix,1200);try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});}catch(e){}})();
+</script>
+
+<style id="wwx-style">
+#wwx-bg{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:0;overflow:hidden}
+#wwx-bg .wwx-o{position:absolute;display:block;opacity:.96;
+  filter:drop-shadow(0 3px 7px rgba(30,24,12,.16))}
+#wwx-bg .wwx-o img{display:block;width:100%;height:auto}
+#wwx-snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#wwx-snow canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.78;filter:blur(1px)}
+.wwx-logohat{position:absolute;top:7%;left:9%;width:17%;pointer-events:none;
+  transform:rotate(-18deg);transform-origin:80% 90%;
+  filter:drop-shadow(0 4px 7px rgba(14,34,58,.3));z-index:2}
+@media print{#wwx-bg,#wwx-snow,.wwx-logohat{display:none}}
+
+/* ---- the action button: red, with a soft glow behind it ---- */
+.ww-pdp .btn-atc,#atc.btn-atc{background:var(--wwx-red,#b7332c) !important;position:relative;
+  box-shadow:0 0 0 7px rgba(183,51,44,.22),0 16px 34px -8px rgba(183,51,44,.6) !important}
+.ww-pdp .btn-atc:hover,#atc.btn-atc:hover{background:#8f2722 !important;
+  box-shadow:0 0 0 7px rgba(183,51,44,.22),0 16px 34px -8px rgba(183,51,44,.6) !important}
+#atc.btn-atc:active{background:#7a211c !important;
+  box-shadow:0 0 0 7px rgba(183,51,44,.22),0 6px 14px -6px rgba(183,51,44,.5) !important}
+/* ---- the sticky bar button: left as the page's own white/sky color ---- */
+
+/* ---- the announcement bar: green/red alternation + a quiet holly pattern ---- */
+.ww-pdp .topbar{position:relative;overflow:visible;
+  animation:wwxTopbarFlash 5s ease-in-out infinite;z-index:0}
+@keyframes wwxTopbarFlash{
+  0%,40%{background:var(--wwx-red,#b7332c)}
+  50%,90%{background:var(--wwx-green,#1f7a44)}
+  100%{background:var(--wwx-red,#b7332c)}
+}
+.ww-pdp .topbar .wwx-topbar-pattern{display:block;position:absolute;left:0;right:0;
+  bottom:100%;height:70px;transform:translateY(14px);z-index:2;pointer-events:none;
+  background-image:{{ 'ww-xmas-topbar-holly-left.png' | asset_url }}'),{{ 'ww-xmas-topbar-holly-right.png' | asset_url }}');
+  background-repeat:no-repeat,no-repeat;
+  background-position:10px bottom,right 10px bottom;
+  background-size:60px auto,60px auto;opacity:.95}
+.ww-pdp .topbar>*:not(.wwx-topbar-pattern):not(.wwx-topbar-garland){position:relative;z-index:3}
+.wwx-atc-spark{position:absolute;width:20px;height:20px;color:#fff;pointer-events:none;
+  opacity:.85;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));
+  animation:wwxSparkTwinkle 2.6s ease-in-out infinite}
+.wwx-atc-spark svg{width:100%;height:100%;display:block}
+.wwx-atc-spark-tl{top:-9px;left:-9px}
+.wwx-atc-spark-br{bottom:-9px;right:-9px;animation-delay:1.3s}
+@keyframes wwxSparkTwinkle{
+  0%,100%{opacity:.55;transform:scale(.82) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.08) rotate(8deg)}
+}
+
+/* ---- a little reindeer, leaping across the top edge of the hero photo ---- */
+.ww-pdp .g-main{position:relative}
+.ww-pdp .g-main .wwx-reindeer-walk{position:absolute;left:0;top:0;width:100%;height:0;
+  pointer-events:none;z-index:4;overflow:visible}
+.ww-pdp .g-main .wwx-reindeer-walk img{position:absolute;top:-34px;width:72px;height:auto;
+  animation:wwxReindeerX 15s linear infinite,wwxReindeerHop 0.9s ease-in-out infinite;
+  filter:drop-shadow(0 8px 10px rgba(14,34,58,.3))}
+@keyframes wwxReindeerX{
+  0%{left:-12%}
+  100%{left:104%}
+}
+@keyframes wwxReindeerHop{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-10px) rotate(2deg)}
+}
+
+/* ---- a garland draped along the top of the announcement bar (no layout impact: absolute) ---- */
+.ww-pdp .topbar .wwx-topbar-garland{display:block;position:absolute;left:0;right:0;
+  bottom:100%;height:90px;transform:translateY(16px);
+  z-index:1;pointer-events:none;
+  background-image:{{ 'ww-xmas-topbar-garland.png' | asset_url }}');
+  background-repeat:repeat-x;background-position:left bottom;background-size:auto 90px}
+</style>
+<script id="wwx-script">
+(function () {
+  "use strict";
+
+  /* ---------------------------------------------------------------
+     CONFIG. One object. Flip WWX.on to false to switch the season off.
+     Everything decorative lives flat in the page's own cream margin:
+     no motion, no shadow-heavy 3D, no floating cards. It is printed
+     into the background, the same way the real page's own corner
+     art would be.
+     --------------------------------------------------------------- */
+  var WWX = window.WWX = {
+    on: true,
+    minWidth: 1100,      // below this the page runs edge to edge: no margin, so no layer
+    base: "assets/",     // on Shopify point this at the asset folder
+    safe: 1120,          // the content column we must never cross, px
+    gutterMin: 26,       // below this much free margin, the margin art steps out
+    ambient: true,       // the faint snow field
+    inset: 10,           // px in from the page edge
+    gap: 640,            // px down the page between one piece and the next
+    // the full cast, repeating in this order all the way down both
+    // margins; colour is deliberately mixed (brand blue beside the
+    // pieces' own red and green) rather than forced to one palette
+    pattern: [
+      { art:"bauble",     side:"left",  w:66,  rot:-8  },
+      { art:"santa-hat",  side:"right", w:58,  rot:10  },
+      { art:"wreath",     side:"left",  w:96,  rot:3   },
+      { art:"stars",      side:"right", w:42,  rot:-6  },
+      { art:"candy-cane", side:"left",  w:48,  rot:-14 },
+      { art:"reindeer",   side:"right", w:72,  rot:7   },
+      { art:"snowflake",  side:"left",  w:56,  rot:-11 },
+      { art:"holly",      side:"right", w:54,  rot:12  },
+      { art:"garland",    side:"left",  w:140, rot:-2  }
+    ]
+  };
+  WWX.data = {"bauble":"{{ 'ww-xmas-bauble.png' | asset_url }}","santa-hat":"{{ 'ww-xmas-santa-hat.png' | asset_url }}","candy-cane":"{{ 'ww-xmas-candy-cane.png' | asset_url }}","snowflake":"{{ 'ww-xmas-snowflake.png' | asset_url }}","stars":"{{ 'ww-xmas-stars.png' | asset_url }}","reindeer":"{{ 'ww-xmas-reindeer.png' | asset_url }}","garland":"{{ 'ww-xmas-garland.png' | asset_url }}","wreath":"{{ 'ww-xmas-wreath.png' | asset_url }}","holly":"{{ 'ww-xmas-holly.png' | asset_url }}","reindeer2-flip":"{{ 'ww-xmas-reindeer2-flip.png' | asset_url }}"};
+
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Santa hat, worn by the real logo, sized and moved with it ---- */
+  function hat() {
+    if (document.querySelector(".wwx-logohat")) return;
+    var link = document.querySelector(".header__heading-link");
+    if (!link) return;
+    var imgs = link.getElementsByTagName("img"), logo = null;
+    for (var i = 0; i < imgs.length; i++) {
+      var r = imgs[i].getBoundingClientRect();
+      if (r.width > 8 && r.height > 4) { logo = imgs[i]; break; }
+    }
+    if (!logo) return;
+    link.style.overflow = "visible";
+    var img = document.createElement("img");
+    img.src = WWX.data["santa-hat"];
+    img.alt = "";
+    img.className = "wwx-logohat";
+    img.setAttribute("aria-hidden", "true");
+    link.appendChild(img);
+  }
+
+  /* ---- Christmas-ify the existing trust badges: recolor + a small holly sprig ---- */
+  function badges() {
+    /* left as the page's own icon colors -- no change here */
+  }
+
+  /* ---- the announcement bar: the holiday copy ---- */
+  function topbarCopy() {
+    var bar = document.querySelector(".ww-pdp .topbar");
+    if (!bar || bar.getAttribute("data-wwx-copy")) return;
+    bar.setAttribute("data-wwx-copy", "1");
+    bar.textContent = "Holiday season is here at WeeWonders. Enjoy Xmas offers.";
+  }
+
+  /* ---- the announcement bar: a quiet repeating holly pattern behind the text ---- */
+  function topbarPattern() {
+    var bar = document.querySelector(".ww-pdp .topbar");
+    if (!bar || bar.querySelector(".wwx-topbar-pattern")) return;
+    var pat = document.createElement("div");
+    pat.className = "wwx-topbar-pattern";
+    pat.setAttribute("aria-hidden", "true");
+    bar.insertBefore(pat, bar.firstChild);
+  }
+
+  /* ---- a garland draped along the top of the announcement bar (absolute: no reflow) ---- */
+  function topbarGarland() {
+    var bar = document.querySelector(".ww-pdp .topbar");
+    if (!bar || bar.querySelector(".wwx-topbar-garland")) return;
+    var g = document.createElement("div");
+    g.className = "wwx-topbar-garland";
+    g.setAttribute("aria-hidden", "true");
+    bar.appendChild(g);
+  }
+
+  /* ---- a little reindeer leaping along the top edge of the hero photo ---- */
+  function reindeerWalk() {
+    var box = document.querySelector(".ww-pdp .g-main");
+    if (!box || box.querySelector(".wwx-reindeer-walk")) return;
+    var lane = document.createElement("div");
+    lane.className = "wwx-reindeer-walk";
+    lane.setAttribute("aria-hidden", "true");
+    var img = document.createElement("img");
+    img.alt = "";
+    img.src = WWX.data["reindeer2-flip"];
+    lane.appendChild(img);
+    box.appendChild(lane);
+  }
+
+  /* ---- the main Add to Cart button: a small sparkle, and the Christmas label ---- */
+  var SPARK_SVG = '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M16 1c0.8 6.4 2.1 10.1 4.4 11.6C22.7 13.9 26.4 14.4 31 16' +
+    'c-6.4 0.8-10.1 2.1-11.6 4.4C17.9 22.7 17.4 26.4 16 31' +
+    'c-0.8-6.4-2.1-10.1-4.4-11.6C9.3 17.9 5.6 17.4 1 16' +
+    'c6.4-0.8 10.1-2.1 11.6-4.4C14.1 9.3 14.4 5.6 16 1z" fill="currentColor"/></svg>';
+
+  /* ---- the main Add to Cart button: two floating sparkle accents, and the Christmas label ---- */
+  function cta() {
+    var btn = document.getElementById("atc");
+    if (!btn || btn.querySelector(".wwx-atc-spark")) return;
+    var label = btn.querySelector("span");
+    if (label) label.textContent = "Add to cart, Christmas offer";
+    btn.setAttribute("data-label", "Add to cart, Christmas offer");
+    ["tl", "br"].forEach(function (pos) {
+      var spark = document.createElement("span");
+      spark.className = "wwx-atc-spark wwx-atc-spark-" + pos;
+      spark.setAttribute("aria-hidden", "true");
+      spark.innerHTML = SPARK_SVG;
+      btn.appendChild(spark);
+    });
+  }
+
+  /* ---- a quiet snowfall, behind the whole page: z-index -1 ---- */
+  function snow() {
+    if (reduced || document.getElementById("wwx-snow")) return;
+    var box = document.createElement("div");
+    box.id = "wwx-snow";
+    box.setAttribute("aria-hidden", "true");
+    document.body.appendChild(box);
+    var cv = document.createElement("canvas");
+    box.appendChild(cv);
+    var x = cv.getContext("2d"), w, h, flakes = [];
+    function seed() {
+      return { x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+                r: Math.random() * 2.3 + .8, s: Math.random() * .62 + .42,
+                d: Math.random() * 6.28, sway: Math.random() * .24 + .06,
+                gold: Math.random() < .22 };
+    }
+    function size() {
+      w = cv.width = window.innerWidth; h = cv.height = window.innerHeight;
+      // scale with screen area, not a width breakpoint, so a phone's smaller
+      // viewport still reads as a full, even snowfall -- not a thinned-out one
+      var n = Math.max(34, Math.min(70, Math.round((w * h) / 8200)));
+      if (flakes.length !== n) { flakes = []; for (var i = 0; i < n; i++) flakes.push(seed()); }
+    }
+    size();
+    window.addEventListener("resize", size);
+    var running = true;
+    document.addEventListener("visibilitychange", function () {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(tick);
+    });
+    (function tick() {
+      if (running) {
+        x.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+          var p = flakes[i];
+          x.globalAlpha = .12 + p.r / 15;
+          x.fillStyle = p.gold ? "#ffe9b0" : "#ffffff";
+          x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+          p.y += p.s; p.d += .012; p.x += Math.sin(p.d) * p.sway;
+          if (p.y > h + 6) { p.y = -6; p.x = Math.random() * w; }
+          if (p.x > w + 6) p.x = -6; else if (p.x < -6) p.x = w + 6;
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  /* ---- the margin art: flat, static, printed into the cream background ---- */
+  function decorate() {
+    if (document.getElementById("wwx-bg")) return;
+    if (window.innerWidth < WWX.minWidth) return;
+
+    var box = document.createElement("div");
+    box.id = "wwx-bg";
+    box.setAttribute("aria-hidden", "true");
+    document.body.appendChild(box);
+
+    var vw = window.innerWidth;
+    var gutter = Math.max(0, (vw - WWX.safe) / 2);
+    var cap = Math.max(30, gutter - WWX.inset - 10);
+    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, window.innerHeight);
+    box.style.height = h + "px";
+    box.style.display = gutter < WWX.gutterMin ? "none" : "";
+
+    var pat = WWX.pattern, n = pat.length, y = 300, i = 0;
+    while (y < h - 260) {
+      var it = pat[i % n];
+      var w = Math.min(it.w, cap);
+      var el = document.createElement("div");
+      el.className = "wwx-o";
+      el.style.top = Math.round(y) + "px";
+      el.style[it.side] = WWX.inset + "px";
+      el.style.width = w + "px";
+      el.style.transform = "rotate(" + it.rot + "deg)";
+      var img = document.createElement("img");
+      img.src = WWX.data[it.art];
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      el.appendChild(img);
+      box.appendChild(el);
+      y += WWX.gap;
+      i++;
+    }
+  }
+
+  /* ---- keep it hidden, sized and clear of the content column ---- */
+  function layoutBg() {
+    var box = document.getElementById("wwx-bg");
+    if (!box) { decorate(); return; }
+    if (window.innerWidth < WWX.minWidth) { box.style.display = "none"; return; }
+    var gutter = Math.max(0, (window.innerWidth - WWX.safe) / 2);
+    box.style.display = gutter < WWX.gutterMin ? "none" : "";
+    box.style.height = Math.max(document.documentElement.scrollHeight,
+                                 document.body.scrollHeight, window.innerHeight) + "px";
+  }
+
+  function start() {
+    if (!WWX.on) return;
+    hat();                                   // on the logo, any width
+    badges();                                // left at the page's own icon colors
+    cta();                                   // the main button: red, a sparkle, the label
+    topbarCopy();                            // the announcement bar: the holiday line
+    topbarPattern();                         // the announcement bar: a quiet holly pattern
+    topbarGarland();                         // a garland draped along the top of the bar
+    reindeerWalk();                          // leaping across the top of the hero photo
+    if (WWX.ambient !== false) snow();       // a fuller fall, the whole page, any width
+    decorate();                              // the margin art, in the page's own cream
+
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(layoutBg, 160);
+    });
+  }
+
+  /* load after the page that matters */
+  function boot() {
+    if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 2200 });
+    else setTimeout(start, 900);
+  }
+  if (document.readyState === "complete") boot();
+  else window.addEventListener("load", boot);
+})();
+</script>
+
+{% schema %}
+{
+ "name": "XMAS Product (top)",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Top of page"
+  },
+  {
+   "type": "checkbox",
+   "id": "hide_announcement_bar",
+   "label": "Hide announcement bar",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "topbar_text",
+   "label": "Announcement text",
+   "default": "Free sizing kit in every box • Delivery in 48 hours • 6-month warranty • WhatsApp support 7 days"
+  },
+  {
+   "type": "checkbox",
+   "id": "show_nav",
+   "label": "Show mini menu (logo, links, rating)",
+   "default": false
+  },
+  {
+   "type": "image_picker",
+   "id": "logo",
+   "label": "Custom logo (optional)",
+   "info": "Leave empty to use default WeeWonders logo"
+  },
+  {
+   "type": "text",
+   "id": "nav_how",
+   "label": "Mini menu: How it works link text",
+   "default": "How it works"
+  },
+  {
+   "type": "text",
+   "id": "nav_reviews",
+   "label": "Mini menu: Reviews link text",
+   "default": "Reviews"
+  },
+  {
+   "type": "text",
+   "id": "nav_faq",
+   "label": "Mini menu: FAQ link text",
+   "default": "FAQ"
+  },
+  {
+   "type": "header",
+   "content": "Gallery badge and rating"
+  },
+  {
+   "type": "text",
+   "id": "stamp_big",
+   "label": "Badge number",
+   "default": "6"
+  },
+  {
+   "type": "text",
+   "id": "stamp_small",
+   "label": "Badge text",
+   "default": "Month warranty"
+  },
+  {
+   "type": "checkbox",
+   "id": "show_gallery_warranty_badge",
+   "label": "Show warranty badge on gallery image",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "rating",
+   "label": "Rating number",
+   "default": "4.8"
+  },
+  {
+   "type": "text",
+   "id": "rating_note",
+   "label": "Rating note",
+   "default": "Loved by thousands of Lebanese mothers"
+  },
+  {
+   "type": "header",
+   "content": "Headline"
+  },
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Headline",
+   "default": "Made to fit your body and your day"
+  },
+  {
+   "type": "text",
+   "id": "product_name",
+   "label": "Product name",
+   "default": "The WeeWonders Wearable Breast Pump"
+  },
+  {
+   "type": "textarea",
+   "id": "promise",
+   "label": "Promise line",
+   "default": "Without the pain, the long pumping hours, or the complicated setup."
+  },
+  {
+   "type": "header",
+   "content": "Key points"
+  },
+  {
+   "type": "text",
+   "id": "ksp_1",
+   "label": "Point 1",
+   "default": "Pump while you do everything else"
+  },
+  {
+   "type": "text",
+   "id": "ksp_2",
+   "label": "Point 2",
+   "default": "100% leak-proof"
+  },
+  {
+   "type": "text",
+   "id": "ksp_3",
+   "label": "Point 3",
+   "default": "Less pain from day one"
+  },
+  {
+   "type": "text",
+   "id": "ksp_4",
+   "label": "Point 4",
+   "default": "Battery that lasts you all day"
+  },
+  {
+   "type": "header",
+   "content": "Spec row"
+  },
+  {
+   "type": "text",
+   "id": "spec_1_big",
+   "label": "Spec 1 big",
+   "default": "5–6"
+  },
+  {
+   "type": "text",
+   "id": "spec_1_small",
+   "label": "Spec 1 small",
+   "default": "sessions / charge"
+  },
+  {
+   "type": "text",
+   "id": "spec_2_big",
+   "label": "Spec 2 big",
+   "default": "180 ml"
+  },
+  {
+   "type": "text",
+   "id": "spec_2_small",
+   "label": "Spec 2 small",
+   "default": "leak-proof cup"
+  },
+  {
+   "type": "text",
+   "id": "spec_3_big",
+   "label": "Spec 3 big",
+   "default": "4 modes"
+  },
+  {
+   "type": "text",
+   "id": "spec_3_small",
+   "label": "Spec 3 small",
+   "default": "12 levels each"
+  },
+  {
+   "type": "header",
+   "content": "Buttons"
+  },
+  {
+   "type": "text",
+   "id": "atc_label",
+   "label": "Add to cart label",
+   "default": "Add to cart"
+  },
+  {
+   "type": "select",
+   "id": "after_add",
+   "label": "After adding to cart",
+   "options": [
+    {
+     "value": "cart",
+     "label": "Go to cart"
+    },
+    {
+     "value": "checkout",
+     "label": "Go to checkout"
+    }
+   ],
+   "default": "cart"
+  },
+  {
+   "type": "checkbox",
+   "id": "show_whatsapp_buttons",
+   "label": "Show WhatsApp order buttons",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "wa_label",
+   "label": "WhatsApp button label",
+   "default": "Order on WhatsApp"
+  },
+  {
+   "type": "text",
+   "id": "wa_phone",
+   "label": "WhatsApp number (digits only)",
+   "default": "96181670851"
+  },
+  {
+   "type": "text",
+   "id": "wa_message",
+   "label": "WhatsApp message",
+   "default": "Hi, I want to order the WeeWonders pump"
+  },
+  {
+   "type": "checkbox",
+   "id": "show_sticky_whatsapp",
+   "label": "Show sticky floating WhatsApp button",
+   "default": true
+  },
+  {
+   "type": "text",
+   "id": "sticky_whatsapp_label",
+   "label": "Sticky WhatsApp label",
+   "default": "Order on WhatsApp"
+  },
+  {
+   "type": "header",
+   "content": "Warranty box and trust row"
+  },
+  {
+   "type": "text",
+   "id": "guarantee_title",
+   "label": "Warranty title",
+   "default": "6-month warranty"
+  },
+  {
+   "type": "textarea",
+   "id": "guarantee_text",
+   "label": "Warranty text",
+   "default": "If it stops working or something goes wrong, we’ve got you covered."
+  },
+  {
+   "type": "text",
+   "id": "trust_1",
+   "label": "Trust 1",
+   "default": "48h delivery"
+  },
+  {
+   "type": "text",
+   "id": "trust_2",
+   "label": "Trust 2",
+   "default": "6-month warranty"
+  },
+  {
+   "type": "text",
+   "id": "trust_3",
+   "label": "Trust 3",
+   "default": "WhatsApp 7 days"
+  },
+  {
+   "type": "text",
+   "id": "trust_4",
+   "label": "Trust 4",
+   "default": "Risk-free"
+  },
+  {
+   "type": "header",
+   "content": "Free gift added to cart"
+  },
+  {
+   "type": "product",
+   "id": "cart_gift_product",
+   "label": "Free gift product",
+   "info": "This product is added free to every pump order. Leave empty to use the storage bags product below."
+  },
+  {
+   "type": "select",
+   "id": "cart_gift_applies_to",
+   "label": "Add the free gift to",
+   "default": "both",
+   "options": [
+    { "value": "both", "label": "Both pump cards" },
+    { "value": "double", "label": "Double Pump only" },
+    { "value": "single", "label": "Single Pump only" }
+   ]
+  },
+  {
+   "type": "header",
+   "content": "Baby Monitor offer card"
+  },
+  {
+   "type": "product",
+   "id": "monitor_product",
+   "label": "Baby Monitor product (cart line)",
+   "info": "Leave empty to use the baby-monitor product."
+  },
+  {
+   "type": "text",
+   "id": "monitor_label",
+   "label": "Card title",
+   "default": "Add a Baby Monitor"
+  },
+  {
+   "type": "text",
+   "id": "monitor_badge",
+   "label": "Badge text",
+   "default": "BLACK FRIDAY"
+  },
+  {
+   "type": "text",
+   "id": "monitor_price",
+   "label": "Special price",
+   "default": "25"
+  },
+  {
+   "type": "text",
+   "id": "monitor_was",
+   "label": "Crossed-out price",
+   "default": "44"
+  },
+  {
+   "type": "image_picker",
+   "id": "monitor_image",
+   "label": "Product photo (optional)",
+   "info": "Leave empty to use the current Baby Monitor photo."
+  },
+  {
+   "type": "header",
+   "content": "Reserve buttons (pre-order)"
+  },
+  {
+   "type": "checkbox",
+   "id": "reserve_double",
+   "label": "Double Pump Set uses the Reserve button",
+   "default": true
+  },
+  {
+   "type": "checkbox",
+   "id": "reserve_single",
+   "label": "Single Pump uses the Reserve button (turn on when out of stock)",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "reserve_label",
+   "label": "Reserve button label",
+   "default": "Reserve your pump"
+  },
+  {
+   "type": "text",
+   "id": "reserve_eta",
+   "label": "Delivery window for reservations",
+   "default": "7 to 14 days"
+  },
+  {
+   "type": "header",
+   "content": "Advanced: fallback gifts (leave as is)"
+  },
+  {
+   "type": "text",
+   "id": "storage_gift_handle",
+   "label": "Storage bags product handle",
+   "default": "milk-storage-box",
+   "info": "Safety net only: used when the page has no Free gift blocks — leave these three as they are."
+  },
+  {
+   "type": "text",
+   "id": "warmer_gift_handle",
+   "label": "Bottle warmer product handle",
+   "default": "bottle-warmer",
+   "info": "Safety net only: used when the page has no Free gift blocks."
+  },
+  {
+   "type": "text",
+   "id": "pillow_gift_handle",
+   "label": "Breastfeeding pillow product handle",
+   "default": "breastfeeding-pillow",
+   "info": "Safety net only: used when the page has no Free gift blocks."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "addon_card",
+   "name": "Add-on card",
+   "settings": [
+    { "type": "product", "id": "product", "label": "Product (drives price, photo and cart line)", "info": "Pick the product for this add-on card." },
+    { "type": "text", "id": "label", "label": "Card title", "default": "Add this to your order" },
+    { "type": "text", "id": "badge", "label": "Badge text", "default": "BLACK FRIDAY" },
+    { "type": "text", "id": "price", "label": "Special price", "info": "Leave empty to use the product price." },
+    { "type": "text", "id": "was", "label": "Crossed-out price", "info": "Leave empty to use the product compare-at price." },
+    { "type": "image_picker", "id": "image", "label": "Custom photo (optional)", "info": "Leave empty to use the product photo." },
+    { "type": "select", "id": "applies_to", "label": "Show on which card?", "default": "both", "options": [
+      { "value": "both", "label": "Both pump cards" },
+      { "value": "double", "label": "Double Pump only" },
+      { "value": "single", "label": "Single Pump only" }
+    ] }
+   ]
+  },
+
+  {
+   "type": "gallery",
+   "name": "Gallery photo",
+   "settings": [
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Photo",
+     "info": "Leave empty to use the current photo from the store"
+    }
+   ]
+  },
+  {
+   "type": "offer",
+   "name": "Offer card",
+   "settings": [
+    {
+     "type": "text",
+     "id": "variant_title",
+     "label": "Variant title (must match product variant)",
+     "default": "Double Pump Set"
+    },
+    {
+     "type": "text",
+     "id": "name",
+     "label": "Name",
+     "default": "Double Pump Set"
+    },
+    {
+     "type": "text",
+     "id": "flag",
+     "label": "Flag (empty for none)",
+     "default": "Most popular"
+    },
+    {
+     "type": "text",
+     "id": "badge",
+     "label": "Savings badge",
+     "default": "Save $50"
+    },
+    {
+     "type": "text",
+     "id": "was_price",
+     "label": "Crossed-out price",
+     "default": "$220"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Offer photo"
+    }
+   ]
+  },
+  {
+   "type": "bundle_gift",
+   "name": "Free gift",
+   "settings": [
+    {
+     "type": "product",
+     "id": "product",
+     "label": "1. Gift product",
+     "info": "The free product shown in this row. Leave empty to make a text-only row (like the Sizing Kit or Delivery rows)."
+    },
+    {
+     "type": "select",
+     "id": "applies_to",
+     "label": "2. Show on which card?",
+     "default": "both",
+     "options": [
+      {
+       "value": "double",
+       "label": "Double Pump only"
+      },
+      {
+       "value": "single",
+       "label": "Single Pump only"
+      },
+      {
+       "value": "both",
+       "label": "Both cards"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "label",
+     "label": "3. Row title",
+     "info": "Example: + FREE Storage Bags (50 pcs). Leave empty to use the product name."
+    },
+    {
+     "type": "text",
+     "id": "note",
+     "label": "4. Small note under the title",
+     "info": "Example: 4 sizes + a tool to find your fit. Leave empty for no note."
+    },
+    {
+     "type": "text",
+     "id": "value",
+     "label": "5. Value on the right",
+     "info": "Type FREE or a price like $12. Leave empty to use the product price (or FREE when it costs 0)."
+    },
+    {
+     "type": "select",
+     "id": "icon",
+     "label": "6. Icon",
+     "options": [
+      {
+       "value": "",
+       "label": "Product photo"
+      },
+      {
+       "value": "sizing",
+       "label": "Sizing kit"
+      },
+      {
+       "value": "bags",
+       "label": "Storage bags"
+      },
+      {
+       "value": "warmer",
+       "label": "Bottle warmer"
+      },
+      {
+       "value": "pillow",
+       "label": "Breastfeeding pillow"
+      },
+      {
+       "value": "delivery",
+       "label": "Delivery"
+      }
+     ]
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "7. Custom photo (optional)",
+     "info": "Overrides the icon / product photo above."
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "WW Product (top)"
+  }
+ ]
+}
+{% endschema %}
+ك
