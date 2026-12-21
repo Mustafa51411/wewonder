@@ -1,0 +1,142 @@
+<link rel="stylesheet" href="{{ 'ww-pdp.css' | asset_url }}"><link rel="stylesheet" href="{{ 'ww-bundle.css' | asset_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<div class="ww-pdp">
+<section class="section pf-explainer" id="product-explainer"><div class="wrap">
+  {%- if section.settings.show_features -%}
+  <div class="pf-wrap">
+  <button class="pf-nav pf-prev" type="button" aria-label="Scroll back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="pf-track" id="pf-track">
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'feature_card' -%}
+    <div class="pf-card" {{ block.shopify_attributes }}>
+      <div class="pf-stage">
+        <svg class="pf-star s1" viewBox="-8 -8 116 116" fill="none" aria-hidden="true"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" fill="var(--sky)" transform="translate(-8 9)"/><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></svg>
+        <svg class="pf-star s2" viewBox="-8 -8 116 116" fill="none" aria-hidden="true"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" fill="var(--sky)" transform="translate(-8 9)"/><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="pf-glow"></div>
+        {%- if block.settings.image != blank -%}<img class="pf-img{% if block.settings.round_image %} pf-img-jpeg{% endif %}" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- endif -%}
+        <div class="pf-shadow"></div>
+      </div>
+      <h3 class="pf-title">{{ block.settings.title }}</h3>
+      <ul class="pf-bul">
+        {%- if block.settings.b1 != blank -%}<li><span class="pf-num">1</span><span>{% if block.settings.b1_hi != blank %}<span class="hl-solid">{{ block.settings.b1_hi }}</span>{{ block.settings.b1 }}{% else %}{{ block.settings.b1 }}{% endif %}</span></li>{%- endif -%}
+        {%- if block.settings.b2 != blank -%}<li><span class="pf-num">2</span><span>{% if block.settings.b2_hi != blank %}{{ block.settings.b2_pre }}<span class="hl-solid">{{ block.settings.b2_hi }}</span>{{ block.settings.b2 }}{% else %}{{ block.settings.b2 }}{% endif %}</span></li>{%- endif -%}
+        {%- if block.settings.b3 != blank -%}<li><span class="pf-num">3</span><span>{% if block.settings.b3_hi != blank %}<span class="hl-solid">{{ block.settings.b3_hi }}</span>{{ block.settings.b3 }}{% else %}{{ block.settings.b3 }}{% endif %}</span></li>{%- endif -%}
+      </ul>
+    </div>
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+  <button class="pf-nav pf-next" type="button" aria-label="Scroll forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  {%- endif -%}
+</div></section>
+
+{%- if section.settings.show_videos -%}
+<section class="section vc-explainer" id="product-videos"><div class="wrap">
+  <div class="center"><h2 class="vc-headline">{{ section.settings.videos_h_a }} <span class="hl-solid">{{ section.settings.videos_h_b }}</span></h2></div>
+  <div class="vc-wrap">
+  <button class="vc-nav vc-prev" type="button" aria-label="Scroll back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="vc-track" id="vc-track">
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'video_card' -%}
+      {%- assign v = block.settings.video -%}
+      {%- assign vsrc = v.sources | where: 'format', 'mp4' | last -%}
+    <div class="vc-card{% if vsrc == blank %} vc-soon{% endif %}" {{ block.shopify_attributes }}>
+      <div class="vc-frame">
+        {%- if vsrc != blank -%}
+        <video class="vc-video" playsinline preload="none"{% if block.settings.poster != blank %} poster="{{ block.settings.poster | image_url: width: 600 }}"{% endif %}><source src="{{ vsrc.url }}" type="video/mp4"></video>
+        <button class="vc-play" type="button" aria-label="Play video of {{ block.settings.title | escape }}"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></button>
+        {%- else -%}
+          {%- if block.settings.poster != blank -%}<img class="vc-poster" src="{{ block.settings.poster | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}">{%- endif -%}
+          <div class="vc-overlay"></div><span class="vc-badge">{{ block.settings.soon_label }}</span>
+        {%- endif -%}
+      </div>
+      <div class="vc-cap">{{ block.settings.title }}</div>
+    </div>
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+  <button class="vc-nav vc-next" type="button" aria-label="Scroll forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div></section>
+{%- endif -%}
+</div>
+<script>
+(function(){
+  var track = document.getElementById('pf-track');
+  if(track){
+    document.querySelectorAll('.pf-nav').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var dir = btn.classList.contains('pf-next') ? 1 : -1;
+        var card = track.querySelector('.pf-card');
+        var step = card ? card.getBoundingClientRect().width + 18 : 280;
+        track.scrollBy({left: dir*step, behavior:'smooth'});
+      });
+    });
+  }
+  var vtrack = document.getElementById('vc-track');
+  if(vtrack){
+    document.querySelectorAll('.vc-nav').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var dir = btn.classList.contains('vc-next') ? 1 : -1;
+        var card = vtrack.querySelector('.vc-card');
+        var step = card ? card.getBoundingClientRect().width + 16 : 300;
+        vtrack.scrollBy({left: dir*step, behavior:'smooth'});
+      });
+    });
+    vtrack.querySelectorAll('.vc-card:not(.vc-soon)').forEach(function(card){
+      var video = card.querySelector('video');
+      var btn = card.querySelector('.vc-play');
+      if(!video || !btn) return;
+      function toggle(){
+        if(video.paused){ video.setAttribute('controls',''); video.play(); card.classList.add('playing'); }
+        else { video.pause(); }
+      }
+      btn.addEventListener('click', toggle);
+      video.addEventListener('pause', function(){ card.classList.remove('playing'); });
+      video.addEventListener('ended', function(){ card.classList.remove('playing'); });
+    });
+  }
+})();
+</script>
+{% schema %}
+{
+  "name": "WW Bundle features",
+  "settings": [
+    { "type": "checkbox", "id": "show_features", "label": "Show product feature cards", "default": true },
+    { "type": "checkbox", "id": "show_videos", "label": "Show videos section", "default": true },
+    { "type": "text", "id": "videos_h_a", "label": "Videos heading (plain)", "default": "See the products" },
+    { "type": "text", "id": "videos_h_b", "label": "Videos heading (highlighted)", "default": "in action" }
+  ],
+  "blocks": [
+    {
+      "type": "feature_card",
+      "name": "Feature card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Product photo" },
+        { "type": "checkbox", "id": "round_image", "label": "Round photo (for jpg photos)", "default": false },
+        { "type": "text", "id": "title", "label": "Title", "default": "Product name" },
+        { "type": "text", "id": "b1_hi", "label": "Bullet 1 highlight", "default": "" },
+        { "type": "textarea", "id": "b1", "label": "Bullet 1 text", "default": "Bullet one" },
+        { "type": "text", "id": "b2_pre", "label": "Bullet 2 text before highlight", "default": "" },
+        { "type": "text", "id": "b2_hi", "label": "Bullet 2 highlight", "default": "" },
+        { "type": "textarea", "id": "b2", "label": "Bullet 2 text after highlight", "default": "" },
+        { "type": "text", "id": "b3_hi", "label": "Bullet 3 highlight", "default": "" },
+        { "type": "textarea", "id": "b3", "label": "Bullet 3 text", "default": "" }
+      ]
+    },
+    {
+      "type": "video_card",
+      "name": "Video card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Caption", "default": "Product name" },
+        { "type": "video", "id": "video", "label": "Video (upload here — empty shows coming soon)" },
+        { "type": "image_picker", "id": "poster", "label": "Poster / cover photo" },
+        { "type": "text", "id": "soon_label", "label": "Coming-soon badge text", "default": "Video coming soon" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "WW Bundle features" } ]
+}
+{% endschema %}
