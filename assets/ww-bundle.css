@@ -162,3 +162,20 @@ body.ww-bundle-page {padding-bottom:84px}
 .ww-bundle-page .ww-pdp .pf-prev{left:-6px}
 .ww-bundle-page .ww-pdp .pf-next{right:-6px}
 @media(max-width:640px){.ww-pdp .pf-nav{display:none}}
+/* Bundle page readability: bigger bundle-row + feature/video text (bundle template only) */
+.ww-bundle-page .ww-pdp .bi-name{font-size:1.55rem}
+.ww-bundle-page .ww-pdp .bi-value{font-size:1.15rem}
+.ww-bundle-page .ww-pdp .bi-value-x em{font-size:1.05rem}
+.ww-bundle-page .ww-pdp .pump-opt{font-size:1.2rem;padding:9px 20px}
+.ww-bundle-page .ww-pdp .bi-num{width:34px;height:34px;flex-basis:34px;font-size:1.05rem}
+.ww-bundle-page .ww-pdp .pf-bul li span:last-child{font-size:1.35rem;line-height:1.45}
+.ww-bundle-page .ww-pdp .pf-num{width:30px;height:30px;flex-basis:30px;font-size:.98rem}
+.ww-bundle-page .ww-pdp .vc-cap{font-size:1.3rem}
+.ww-bundle-page .ww-pdp .vc-badge{font-size:1.05rem;padding:8px 16px}
+.ww-bundle-page .ww-pdp .bp-hero .bp-all{font-size:1.35rem}
+.ww-bundle-page .ww-pdp .bp-hero .bp-was-label{font-size:1.05rem}
+.ww-bundle-page .ww-pdp .bp-hero .bp-was{font-size:1.7rem}
+.ww-bundle-page .ww-pdp .bp-hero .bp-sub{font-size:1.35rem}
+.ww-bundle-page .ww-pdp .rep-bundle-items{font-size:1.2rem}
+.ww-bundle-page .ww-pdp .rep-bundle-name{font-size:1.7rem}
+

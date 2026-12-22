@@ -118,7 +118,7 @@
                 {%- if vlow contains 'single' -%}{%- assign pump_single_var = v -%}{%- endif -%}
                 {%- if vlow contains 'double' -%}{%- assign pump_double_var = v -%}{%- endif -%}
               {%- endfor -%}
-              <img class="bi-img" id="pump-img" src="{% if bimg != blank %}{{ bimg | image_url: width: 300 }}{% elsif pump_single_var != nil %}{{ pump_single_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% else %}{{ product.featured_image | image_url: width: 300 }}{% endif %}" data-single-src="{% if pump_single_var != nil %}{{ pump_single_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% endif %}" data-double-src="{% if pump_double_var != nil %}{{ pump_double_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% endif %}" alt="{{ bname | escape }}">
+              <img class="bi-img" id="pump-img" src="{% if bimg != blank %}{{ bimg | image_url: width: 300 }}{% elsif section.settings.default_variant == 'double' %}{{ 'ww-bundle-bi-pump-double.webp' | asset_url }}{% else %}{{ 'ww-bundle-bi-pump-single.webp' | asset_url }}{% endif %}" data-single-src="{{ 'ww-bundle-bi-pump-single.webp' | asset_url }}" data-double-src="{{ 'ww-bundle-bi-pump-double.webp' | asset_url }}" alt="{{ bname | escape }}">
               <span class="bi-info">
                 <span class="bi-name" id="pump-name">{{ bname }}</span>
                 <span class="bi-value" id="pump-value">${{ blk.settings.list_price }} value</span>
@@ -133,7 +133,15 @@
           <li class="bundle-item">
             <span class="bi-num">{{ ww_bundle_index }}</span>
             <span class="bi-pill">
-              {%- if bimg != blank -%}<img class="bi-img" src="{{ bimg | image_url: width: 300 }}" alt="{{ bname | escape }}">{%- endif -%}
+              {%- assign bi_low = bname | downcase -%}
+              {%- assign bi_asset = '' -%}
+              {%- if bi_low contains 'warmer' -%}{%- assign bi_asset = 'ww-bundle-bi-warmer.webp' -%}
+              {%- elsif bi_low contains 'bag' -%}{%- assign bi_asset = 'ww-bundle-bi-bag.webp' -%}
+              {%- elsif bi_low contains 'cover' -%}{%- assign bi_asset = 'ww-bundle-bi-cover.webp' -%}
+              {%- elsif bi_low contains 'brush' -%}{%- assign bi_asset = 'ww-bundle-bi-brush.webp' -%}
+              {%- endif -%}
+              {%- if bimg != blank -%}<img class="bi-img" src="{{ bimg | image_url: width: 300 }}" alt="{{ bname | escape }}">
+              {%- elsif bi_asset != '' -%}<img class="bi-img" src="{{ bi_asset | asset_url }}" alt="{{ bname | escape }}">{%- endif -%}
               <span class="bi-info">
                 <span class="bi-name">{{ bname }}</span>
                 <span class="bi-value{% if blk.settings.included %} bi-value-x{% endif %}">{%- if blk.settings.included -%}<s>${{ blk.settings.list_price }}</s><em>Included</em>{%- elsif blk.settings.list_price != blank -%}${{ blk.settings.list_price }} value{%- endif -%}</span>
