@@ -103,8 +103,7 @@
             {%- for v in product.variants -%}{%- if v.id == blk.settings.variant_id -%}{%- assign bvar = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
           {%- endif -%}
           {%- assign bimg = blk.settings.image -%}
-          {%- if bimg == blank and bvar != nil -%}{%- assign bimg = bvar.featured_image -%}{%- endif -%}
-          {%- if bimg == blank and bprod != blank -%}{%- assign bimg = bprod.featured_image -%}{%- endif -%}
+          {%- assign bimg = blk.settings.image -%}
           {%- assign bname = blk.settings.name | default: blk.settings.name -%}
           {%- if bname == blank and bprod != blank -%}{%- assign bname = bprod.title -%}{%- endif -%}
           {%- if bname == blank -%}{%- assign bname = blk.settings.name_single -%}{%- endif -%}
@@ -140,8 +139,8 @@
               {%- elsif bi_low contains 'cover' -%}{%- assign bi_asset = 'ww-bundle-bi-cover.webp' -%}
               {%- elsif bi_low contains 'brush' -%}{%- assign bi_asset = 'ww-bundle-bi-brush.webp' -%}
               {%- endif -%}
-              {%- if bimg != blank -%}<img class="bi-img" src="{{ bimg | image_url: width: 300 }}" alt="{{ bname | escape }}">
-              {%- elsif bi_asset != '' -%}<img class="bi-img" src="{{ bi_asset | asset_url }}" alt="{{ bname | escape }}">{%- endif -%}
+              {%- if bi_asset != '' -%}<img class="bi-img" src="{{ bi_asset | asset_url }}" alt="{{ bname | escape }}">
+              {%- elsif bimg != blank -%}<img class="bi-img" src="{{ bimg | image_url: width: 300 }}" alt="{{ bname | escape }}">{%- endif -%}
               <span class="bi-info">
                 <span class="bi-name">{{ bname }}</span>
                 <span class="bi-value{% if blk.settings.included %} bi-value-x{% endif %}">{%- if blk.settings.included -%}<s>${{ blk.settings.list_price }}</s><em>Included</em>{%- elsif blk.settings.list_price != blank -%}${{ blk.settings.list_price }} value{%- endif -%}</span>
