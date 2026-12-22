@@ -86,10 +86,10 @@
       <h1><span class="hl">{{ section.settings.heading }}</span></h1>
       <div class="bundle-price bp-hero">
         <span class="bp-row">
-          <span class="bp-pill"><span class="bp-all">All for</span><span class="bp-value">$160</span></span>
-          <span class="bp-was-wrap"><span class="bp-was-label">instead of</span><s class="bp-was">$206</s></span>
+          <span class="bp-pill"><span class="bp-all">{{ section.settings.bundle_all_label }}</span><span class="bp-value">${{ section.settings.bundle_price_single }}</span></span>
+          <span class="bp-was-wrap"><span class="bp-was-label">{{ section.settings.bundle_instead_label }}</span><s class="bp-was">${{ section.settings.bundle_was_single }}</s></span>
         </span>
-        <span class="bp-sub">Save $46</span>
+        <span class="bp-sub">Save ${{ section.settings.bundle_save_single }}</span>
       </div>
 
       <ul class="bundle-items">
@@ -148,10 +148,10 @@
       <div id="bundle-gift-data" hidden><span data-bundle-gift data-applies-to="{{ section.settings.cart_gift_applies_to | default: 'both' }}" data-variant-id="{{ cart_gift_variant.id }}" data-product-title="{{ cart_gift.title | escape }}" data-available="{{ cart_gift_variant.available }}"></span></div>
 
 
-      <div class="ww-addons" id="ww-addons" aria-label="Add to your order, 15% off">
-  <div class="aot" id="ao-title">Add to your order with a <span class="aohl">Christmas discount</span></div>
+      <div class="ww-addons" id="ww-addons" aria-label="Add to your order, {{ section.settings.addons_pill }}">
+  <div class="aot" id="ao-title">{{ section.settings.addons_h_a }} <span class="aohl">{{ section.settings.addons_h_b }}</span></div>
   <div class="aohead">
-    <span class="aopill">15% off</span>
+    <span class="aopill">{{ section.settings.addons_pill }}</span>
     <div class="aonav"><button type="button" id="ao-prev" aria-label="Previous">&#8249;</button><button type="button" id="ao-next" aria-label="Next">&#8250;</button></div>
   </div>
   <div class="aotrack" id="ao-track"></div>
@@ -828,6 +828,54 @@
     "id": "eyebrow",
     "label": "Eyebrow",
     "default": "The Set"
+   },
+   {
+    "type": "text",
+    "id": "bundle_all_label",
+    "label": "Bundle price label (Single)",
+    "default": "All for"
+   },
+   {
+    "type": "text",
+    "id": "bundle_price_single",
+    "label": "Bundle price — Single ($)",
+    "default": "160"
+   },
+   {
+    "type": "text",
+    "id": "bundle_was_single",
+    "label": "Was price — Single ($)",
+    "default": "206"
+   },
+   {
+    "type": "text",
+    "id": "bundle_save_single",
+    "label": "Save amount — Single ($)",
+    "default": "46"
+   },
+   {
+    "type": "text",
+    "id": "bundle_instead_label",
+    "label": "Instead-of label",
+    "default": "instead of"
+   },
+   {
+    "type": "text",
+    "id": "addons_h_a",
+    "label": "Add-ons heading (plain)",
+    "default": "Add to your order with a"
+   },
+   {
+    "type": "text",
+    "id": "addons_h_b",
+    "label": "Add-ons heading (highlighted)",
+    "default": "Christmas discount"
+   },
+   {
+    "type": "text",
+    "id": "addons_pill",
+    "label": "Add-ons pill",
+    "default": "15% off"
    },
   {
    "type": "text",

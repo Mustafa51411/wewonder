@@ -249,7 +249,15 @@
         "warmer_gift_handle": "bottle-warmer",
         "pillow_gift_handle": "breastfeeding-pillow",
         "default_variant": "single",
-        "eyebrow": "The Set"
+        "eyebrow": "The Set",
+        "bundle_all_label": "All for",
+        "bundle_price_single": "160",
+        "bundle_was_single": "206",
+        "bundle_save_single": "46",
+        "bundle_instead_label": "instead of",
+        "addons_h_a": "Add to your order with a",
+        "addons_h_b": "Christmas discount",
+        "addons_pill": "15% off"
       }
     },
     "ww_product_classic": {
@@ -471,7 +479,7 @@
         "fc_pump": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/weewonders-single-pump_fd9fad37-a530-4faa-977a-3d77a3e072a9.png",
+            "image": "shopify://files/pf-wearable-pump.webp",
             "round_image": false,
             "title": "Wearable Breast Pump",
             "b1_hi": "Hands-free",
@@ -486,8 +494,8 @@
         "fc_warmer": {
           "type": "feature_card",
           "settings": {
-            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/ChatGPT_Image_Aug_6_2026_08_44_45_PM.png?v=1786038332",
-            "round_image": true,
+            "image": "shopify://files/pf-fast-bottle-warmer.jpg",
+            "round_image": false,
             "title": "Fast Bottle Warmer",
             "b1_hi": "Ready in minutes",
             "b1": ", straight from the fridge",
@@ -501,8 +509,8 @@
         "fc_bag": {
           "type": "feature_card",
           "settings": {
-            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/ChatGPTImageAug18_2026_06_03_54PM.png?v=1787068651",
-            "round_image": true,
+            "image": "shopify://files/pf-mom-bag.jpg",
+            "round_image": false,
             "title": "Mom Bag",
             "b1_hi": "Everything organized",
             "b1": " in one bag",
@@ -516,8 +524,8 @@
         "fc_cover": {
           "type": "feature_card",
           "settings": {
-            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/Hb0e546c8235d4a52b4ed34e0837d221ej.jpg?v=1787074637",
-            "round_image": true,
+            "image": "shopify://files/pf-nursing-cover.jpg",
+            "round_image": false,
             "title": "Nursing Cover",
             "b1_hi": "",
             "b1": "Nurse or pump anywhere, privately",
@@ -531,8 +539,8 @@
         "fc_brush": {
           "type": "feature_card",
           "settings": {
-            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/ChatGPT_Image_Aug_18_2026_09_04_25_PM.png?v=1787076272",
-            "round_image": true,
+            "image": "shopify://files/pf-cleaning-brush-set.jpg",
+            "round_image": false,
             "title": "Cleaning Brush Set",
             "b1_hi": "",
             "b1": "A brush for every part",
@@ -547,8 +555,8 @@
           "type": "video_card",
           "settings": {
             "title": "Wearable Breast Pump",
-            "video": "",
-            "poster": "shopify://shop_images/weewonders-single-pump_fd9fad37-a530-4faa-977a-3d77a3e072a9.png",
+            "video": "shopify://files/vc-pump-video.mp4",
+            "poster": "shopify://files/vc-pump-poster.jpg",
             "soon_label": "Video coming soon"
           }
         },
@@ -557,7 +565,7 @@
           "settings": {
             "title": "Fast Bottle Warmer",
             "video": "",
-            "poster": "shopify://shop_images/ChatGPT_Image_Aug_6_2026_08_44_45_PM.png",
+            "poster": "shopify://files/vc-fast-bottle-warmer.jpg",
             "soon_label": "Video coming soon"
           }
         },
@@ -566,7 +574,7 @@
           "settings": {
             "title": "Mom Bag",
             "video": "",
-            "poster": "shopify://shop_images/ChatGPTImageAug18_2026_06_03_54PM.png",
+            "poster": "shopify://files/vc-mom-bag.jpg",
             "soon_label": "Video coming soon"
           }
         },
@@ -575,7 +583,7 @@
           "settings": {
             "title": "Nursing Cover",
             "video": "",
-            "poster": "shopify://shop_images/Hb0e546c8235d4a52b4ed34e0837d221ej.jpg",
+            "poster": "shopify://files/vc-nursing-cover.jpg",
             "soon_label": "Video coming soon"
           }
         },
@@ -584,7 +592,7 @@
           "settings": {
             "title": "Cleaning Brush Set",
             "video": "",
-            "poster": "shopify://shop_images/ChatGPT_Image_Aug_18_2026_09_04_25_PM.png",
+            "poster": "shopify://files/vc-cleaning-brush-set.jpg",
             "soon_label": "Video coming soon"
           }
         }
