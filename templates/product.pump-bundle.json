@@ -479,7 +479,7 @@
         "fc_pump": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://files/pf-wearable-pump.webp",
+            "image": "",
             "round_image": false,
             "title": "Wearable Breast Pump",
             "b1_hi": "Hands-free",
@@ -494,7 +494,7 @@
         "fc_warmer": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://files/pf-fast-bottle-warmer.jpg",
+            "image": "",
             "round_image": false,
             "title": "Fast Bottle Warmer",
             "b1_hi": "Ready in minutes",
@@ -509,7 +509,7 @@
         "fc_bag": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://files/pf-mom-bag.jpg",
+            "image": "",
             "round_image": false,
             "title": "Mom Bag",
             "b1_hi": "Everything organized",
@@ -524,7 +524,7 @@
         "fc_cover": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://files/pf-nursing-cover.jpg",
+            "image": "",
             "round_image": false,
             "title": "Nursing Cover",
             "b1_hi": "",
@@ -539,7 +539,7 @@
         "fc_brush": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://files/pf-cleaning-brush-set.jpg",
+            "image": "",
             "round_image": false,
             "title": "Cleaning Brush Set",
             "b1_hi": "",
@@ -555,8 +555,8 @@
           "type": "video_card",
           "settings": {
             "title": "Wearable Breast Pump",
-            "video": "shopify://files/vc-pump-video.mp4",
-            "poster": "shopify://files/vc-pump-poster.jpg",
+            "video": "",
+            "poster": "",
             "soon_label": "Video coming soon"
           }
         },
@@ -565,7 +565,7 @@
           "settings": {
             "title": "Fast Bottle Warmer",
             "video": "",
-            "poster": "shopify://files/vc-fast-bottle-warmer.jpg",
+            "poster": "",
             "soon_label": "Video coming soon"
           }
         },
@@ -574,7 +574,7 @@
           "settings": {
             "title": "Mom Bag",
             "video": "",
-            "poster": "shopify://files/vc-mom-bag.jpg",
+            "poster": "",
             "soon_label": "Video coming soon"
           }
         },
@@ -583,7 +583,7 @@
           "settings": {
             "title": "Nursing Cover",
             "video": "",
-            "poster": "shopify://files/vc-nursing-cover.jpg",
+            "poster": "",
             "soon_label": "Video coming soon"
           }
         },
@@ -592,7 +592,7 @@
           "settings": {
             "title": "Cleaning Brush Set",
             "video": "",
-            "poster": "shopify://files/vc-cleaning-brush-set.jpg",
+            "poster": "",
             "soon_label": "Video coming soon"
           }
         }

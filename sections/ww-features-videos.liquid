@@ -15,7 +15,17 @@
         <svg class="pf-star s1" viewBox="-8 -8 116 116" fill="none" aria-hidden="true"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" fill="var(--sky)" transform="translate(-8 9)"/><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></svg>
         <svg class="pf-star s2" viewBox="-8 -8 116 116" fill="none" aria-hidden="true"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" fill="var(--sky)" transform="translate(-8 9)"/><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></svg>
         <div class="pf-glow"></div>
-        {%- if block.settings.image != blank -%}<img class="pf-img{% if block.settings.round_image %} pf-img-jpeg{% endif %}" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- endif -%}
+        {%- assign pf_img = block.settings.image -%}
+        {%- if pf_img == blank -%}
+          {%- assign pf_low = block.settings.title | downcase -%}
+          {%- if pf_low contains 'pump' -%}{%- assign pf_img_asset = 'ww-bundle-pf-pump.webp' -%}
+          {%- elsif pf_low contains 'warmer' -%}{%- assign pf_img_asset = 'ww-bundle-pf-warmer.jpg' -%}
+          {%- elsif pf_low contains 'bag' -%}{%- assign pf_img_asset = 'ww-bundle-pf-bag.jpg' -%}
+          {%- elsif pf_low contains 'cover' -%}{%- assign pf_img_asset = 'ww-bundle-pf-cover.jpg' -%}
+          {%- elsif pf_low contains 'brush' -%}{%- assign pf_img_asset = 'ww-bundle-pf-brush.jpg' -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if pf_img != blank -%}<img class="pf-img{% if block.settings.round_image %} pf-img-jpeg{% endif %}" src="{{ pf_img | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- elsif pf_img_asset != blank -%}<img class="pf-img{% if block.settings.round_image %} pf-img-jpeg{% endif %}" src="{{ pf_img_asset | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- endif -%}
         <div class="pf-shadow"></div>
       </div>
       <h3 class="pf-title">{{ block.settings.title }}</h3>
@@ -43,14 +53,29 @@
     {%- if block.type == 'video_card' -%}
       {%- assign v = block.settings.video -%}
       {%- assign vsrc = v.sources | where: 'format', 'mp4' | last -%}
-    <div class="vc-card{% if vsrc == blank %} vc-soon{% endif %}" {{ block.shopify_attributes }}>
+    {%- assign vc_has_video = false -%}
+    {%- if vsrc != blank -%}{%- assign vc_has_video = true -%}{%- endif -%}
+    {%- if vc_has_video == false and vc_low contains 'pump' -%}{%- assign vc_has_video = true -%}{%- endif -%}
+    <div class="vc-card{% if vc_has_video == false %} vc-soon{% endif %}" {{ block.shopify_attributes }}>
       <div class="vc-frame">
+        {%- assign vc_poster = block.settings.poster -%}
+        {%- assign vc_low = block.settings.title | downcase -%}
+        {%- if vc_low contains 'pump' -%}{%- assign vc_poster_asset = 'ww-bundle-vc-pump-poster.jpg' -%}
+        {%- elsif vc_low contains 'warmer' -%}{%- assign vc_poster_asset = 'ww-bundle-vc-warmer.jpg' -%}
+        {%- elsif vc_low contains 'bag' -%}{%- assign vc_poster_asset = 'ww-bundle-vc-bag.jpg' -%}
+        {%- elsif vc_low contains 'cover' -%}{%- assign vc_poster_asset = 'ww-bundle-vc-cover.jpg' -%}
+        {%- elsif vc_low contains 'brush' -%}{%- assign vc_poster_asset = 'ww-bundle-vc-brush.jpg' -%}
+        {%- endif -%}
         {%- if vsrc != blank -%}
-        <video class="vc-video" playsinline preload="none"{% if block.settings.poster != blank %} poster="{{ block.settings.poster | image_url: width: 600 }}"{% endif %}><source src="{{ vsrc.url }}" type="video/mp4"></video>
+        <video class="vc-video" playsinline preload="none"{% if vc_poster != blank %} poster="{{ vc_poster | image_url: width: 600 }}"{% elsif vc_poster_asset != blank %} poster="{{ vc_poster_asset | asset_url }}"{% endif %}><source src="{{ vsrc.url }}" type="video/mp4"></video>
         <button class="vc-play" type="button" aria-label="Play video of {{ block.settings.title | escape }}"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></button>
         {%- else -%}
-          {%- if block.settings.poster != blank -%}<img class="vc-poster" src="{{ block.settings.poster | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}">{%- endif -%}
+          {%- if vc_poster != blank -%}<img class="vc-poster" src="{{ vc_poster | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}">
+          {%- elsif vc_poster_asset != blank -%}<img class="vc-poster" src="{{ vc_poster_asset | asset_url }}" alt="{{ block.settings.title | escape }}">{%- endif -%}
           <div class="vc-overlay"></div><span class="vc-badge">{{ block.settings.soon_label }}</span>
+        {%- elsif vc_has_video -%}
+        <video class="vc-video" playsinline preload="none"{% if vc_poster != blank %} poster="{{ vc_poster | image_url: width: 600 }}"{% elsif vc_poster_asset != blank %} poster="{{ vc_poster_asset | asset_url }}"{% endif %}><source src="{{ 'ww-bundle-pump-video.mp4' | asset_url }}" type="video/mp4"></video>
+        <button class="vc-play" type="button" aria-label="Play video of {{ block.settings.title | escape }}"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></button>
         {%- endif -%}
       </div>
       <div class="vc-cap">{{ block.settings.title }}</div>
