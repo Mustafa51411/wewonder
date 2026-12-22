@@ -69,13 +69,13 @@
         {%- if vsrc != blank -%}
         <video class="vc-video" playsinline preload="none"{% if vc_poster != blank %} poster="{{ vc_poster | image_url: width: 600 }}"{% elsif vc_poster_asset != blank %} poster="{{ vc_poster_asset | asset_url }}"{% endif %}><source src="{{ vsrc.url }}" type="video/mp4"></video>
         <button class="vc-play" type="button" aria-label="Play video of {{ block.settings.title | escape }}"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></button>
+        {%- elsif vc_has_video -%}
+        <video class="vc-video" playsinline preload="none"{% if vc_poster != blank %} poster="{{ vc_poster | image_url: width: 600 }}"{% elsif vc_poster_asset != blank %} poster="{{ vc_poster_asset | asset_url }}"{% endif %}><source src="{{ 'ww-bundle-pump-video.mp4' | asset_url }}" type="video/mp4"></video>
+        <button class="vc-play" type="button" aria-label="Play video of {{ block.settings.title | escape }}"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></button>
         {%- else -%}
           {%- if vc_poster != blank -%}<img class="vc-poster" src="{{ vc_poster | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}">
           {%- elsif vc_poster_asset != blank -%}<img class="vc-poster" src="{{ vc_poster_asset | asset_url }}" alt="{{ block.settings.title | escape }}">{%- endif -%}
           <div class="vc-overlay"></div><span class="vc-badge">{{ block.settings.soon_label }}</span>
-        {%- elsif vc_has_video -%}
-        <video class="vc-video" playsinline preload="none"{% if vc_poster != blank %} poster="{{ vc_poster | image_url: width: 600 }}"{% elsif vc_poster_asset != blank %} poster="{{ vc_poster_asset | asset_url }}"{% endif %}><source src="{{ 'ww-bundle-pump-video.mp4' | asset_url }}" type="video/mp4"></video>
-        <button class="vc-play" type="button" aria-label="Play video of {{ block.settings.title | escape }}"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></button>
         {%- endif -%}
       </div>
       <div class="vc-cap">{{ block.settings.title }}</div>
