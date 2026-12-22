@@ -196,7 +196,7 @@
       "name": "XMAS Product (top)",
       "settings": {
         "hide_announcement_bar": false,
-        "topbar_text": "48 HOUR DELIVERY | 24/7 WHATSAPP SUPPORT",
+        "topbar_text": "48 HOUR DELIVERY | 24/7 WHATSAPP SUPPORT 7 DAYS A WEEK",
         "show_nav": false,
         "nav_how": "How it works",
         "nav_reviews": "Reviews",
@@ -206,7 +206,7 @@
         "show_gallery_warranty_badge": false,
         "rating": "4.8",
         "rating_note": "Loved by thousands of Lebanese mothers",
-        "heading": "Made to fit your body and your day",
+        "heading": "The Complete Breastfeeding Experience",
         "product_name": "The WeeWonders Wearable Breast Pump",
         "promise": "Without the pain, the long pumping hours, or the complicated setup.",
         "ksp_1": "Pump while you do everything else",
@@ -248,7 +248,8 @@
         "storage_gift_handle": "milk-storage-box",
         "warmer_gift_handle": "bottle-warmer",
         "pillow_gift_handle": "breastfeeding-pillow",
-        "default_variant": "single"
+        "default_variant": "single",
+        "eyebrow": "The Set"
       }
     },
     "ww_product_classic": {

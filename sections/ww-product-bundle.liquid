@@ -81,20 +81,14 @@
 
     <div class="buy">
       <div class="rate"><span class="stars">★★★★★</span> {{ section.settings.rating }}/5 <span class="en">{{ section.settings.rating_note }}</span></div>
-      <h1><span class="hl">{{ section.settings.heading }}</span>,</h1>
-      <div class="pname">{{ section.settings.product_name }}</div>
-      <p class="promise">{{ section.settings.promise }}</p>
-      <ul class="ksp">
-        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>{{ section.settings.ksp_1 }}</li>
-        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 7 9 7 13a7 7 0 11-14 0c0-4 3-8 7-13z"/></svg></span>{{ section.settings.ksp_2 }}</li>
-        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5.5 5.5 0 00-9.3-4A5.5 5.5 0 002 8.5c0 6 9.5 11 9.5 11s9.3-5 9.3-10.9z"/></svg></span>{{ section.settings.ksp_3 }}</li>
-        <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="10" rx="3"/><path d="M21 10v4"/></svg></span>{{ section.settings.ksp_4 }}</li>
-      </ul>
-
-      <div class="specrow">
-        <div><b>{{ section.settings.spec_1_big }}</b><small>{{ section.settings.spec_1_small }}</small></div>
-        <div><b>{{ section.settings.spec_2_big }}</b><small>{{ section.settings.spec_2_small }}</small></div>
-        <div><b>{{ section.settings.spec_3_big }}</b><small>{{ section.settings.spec_3_small }}</small></div>
+      <div class="eyebrow">{{ section.settings.eyebrow | default: "The Set" }}</div>
+      <h1><span class="hl">{{ section.settings.heading }}</span></h1>
+      <div class="bundle-price bp-hero">
+        <span class="bp-row">
+          <span class="bp-pill"><span class="bp-all">All for</span><span class="bp-value">$160</span></span>
+          <span class="bp-was-wrap"><span class="bp-was-label">instead of</span><s class="bp-was">$206</s></span>
+        </span>
+        <span class="bp-sub">Save $46</span>
       </div>
 
       <ul class="bundle-items">
@@ -112,6 +106,7 @@
           {%- if bimg == blank and bprod != blank -%}{%- assign bimg = bprod.featured_image -%}{%- endif -%}
           {%- assign bname = blk.settings.name | default: blk.settings.name -%}
           {%- if bname == blank and bprod != blank -%}{%- assign bname = bprod.title -%}{%- endif -%}
+          {%- if bname == blank -%}{%- assign bname = blk.settings.name_single -%}{%- endif -%}
           {%- if blk.settings.type == 'pump' -%}
           <li class="bundle-item" id="pump-item">
             <span class="bi-num">{{ ww_bundle_index }}</span>
@@ -127,8 +122,8 @@
                 <span class="bi-name" id="pump-name">{{ bname }}</span>
                 <span class="bi-value" id="pump-value">${{ blk.settings.list_price }} value</span>
                 <span class="pump-toggle" role="group" aria-label="Choose single or double pump">
-                  <button type="button" class="pump-opt{% if section.settings.default_variant == 'single' %} sel{% endif %}" data-variant="single" data-list="{% if pump_single_var != nil %}{{ pump_single_var.price | divided_by: 100 }}{% endif %}" data-name="{{ blk.settings.name_single | escape }}">Single</button>
-                  <button type="button" class="pump-opt{% if section.settings.default_variant == 'double' %} sel{% endif %}" data-variant="double" data-list="{% if pump_double_var != nil %}{{ pump_double_var.price | divided_by: 100 }}{% endif %}" data-name="{{ blk.settings.name_double | escape }}">Double</button>
+                  <button type="button" class="pump-opt{% if section.settings.default_variant == 'single' %} sel{% endif %}" data-variant="single" data-vid="{% if pump_single_var != nil %}{{ pump_single_var.id }}{% endif %}" data-list="{% if pump_single_var != nil %}{{ pump_single_var.price | divided_by: 100 }}{% endif %}" data-name="{{ blk.settings.name_single | escape }}">Single</button>
+                  <button type="button" class="pump-opt{% if section.settings.default_variant == 'double' %} sel{% endif %}" data-variant="double" data-vid="{% if pump_double_var != nil %}{{ pump_double_var.id }}{% endif %}" data-list="{% if pump_double_var != nil %}{{ pump_double_var.price | divided_by: 100 }}{% endif %}" data-name="{{ blk.settings.name_double | escape }}">Double</button>
                 </span>
               </span>
             </span>
@@ -255,6 +250,7 @@
       btn.classList.add("sel");
       var variant = btn.getAttribute("data-variant");
       var listPrice = parseInt(btn.getAttribute("data-list"), 10);
+      window.WWBundleVariantId = parseInt(btn.getAttribute("data-vid"), 10) || window.WWBundleVariantId;
       var name = btn.getAttribute("data-name");
       if (pumpImg) {
         pumpImg.src = variant === "double" ? pumpImg.getAttribute("data-double-src") : pumpImg.getAttribute("data-single-src");
@@ -343,6 +339,7 @@
     btn.disabled = true;
     label.textContent = 'Adding...';
     var bundleType = (variantKind === 'double') ? 'double' : 'single';
+    if (window.WWBundleVariantId) { id = window.WWBundleVariantId; }
     var items = [{ id: id, quantity: 1, properties: { '_WeeWonders bundle': bundleName } }];
     var giftEls = Array.prototype.slice.call(document.querySelectorAll('#bundle-gift-data [data-bundle-gift]')).filter(function(g) {
       var app = g.dataset.appliesTo;
@@ -382,7 +379,7 @@
   };
 
   var bar = document.getElementById('buybar');
-  setAddButtonState(document.querySelector('#offer .ocard.sel') || document.querySelector('#offer .ocard'));
+  setAddButtonState(null);
   window.addEventListener('scroll', function() {
     if (bar) bar.classList.toggle('show', window.scrollY > 640);
   }, { passive: true });
@@ -764,7 +761,7 @@
    "type": "text",
    "id": "topbar_text",
    "label": "Announcement text",
-   "default": "Free sizing kit in every box • Delivery in 48 hours • 6-month warranty • WhatsApp support 7 days"
+   "default": "48 HOUR DELIVERY | 24/7 WHATSAPP SUPPORT 7 DAYS A WEEK"
   },
   {
    "type": "checkbox",
@@ -824,6 +821,12 @@
    "label": "Rating number",
    "default": "4.8"
   },
+   {
+    "type": "text",
+    "id": "eyebrow",
+    "label": "Eyebrow",
+    "default": "The Set"
+   },
   {
    "type": "text",
    "id": "rating_note",
@@ -838,7 +841,7 @@
    "type": "text",
    "id": "heading",
    "label": "Headline",
-   "default": "Made to fit your body and your day"
+   "default": "The Complete Breastfeeding Experience"
   },
   {
    "type": "text",
