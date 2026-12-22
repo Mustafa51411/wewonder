@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ww_product_UGy4NT": {
@@ -162,7 +171,7 @@
         "trust_3": "WhatsApp 7 days",
         "trust_4": "Risk-free",
         "cart_gift_product": "milk-storage-box",
-        "cart_gift_applies_to": "both",
+        "cart_gift_applies_to": "none",
         "monitor_product": "baby-monitor",
         "monitor_label": "Add a Baby Monitor",
         "monitor_badge": "",

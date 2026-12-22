@@ -200,7 +200,9 @@
                       {%- endif -%}
                       <li>
                         <span class="oc{% if g_pad %} pad{% endif %}"><img src="{{ g_src }}" alt="{{ g_title | escape }}" loading="lazy"></span>
-                        <span class="ot">{{ g_title }}{%- if g_note != blank -%}<small>{{ g_note }}</small>{%- endif -%}</span>
+                        <span class="ot">{{ g_title }}{%- if g_note != blank -%}<small>{{ g_note }}</small>{%- endif -%}
+                        {%- if bgp != blank and bgp.has_only_default_variant == false -%}<select class="ogvar" data-gift-block="{{ bb.id }}" aria-label="{{ bgp.title | escape }}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">{%- for gv in bgp.variants -%}{%- if gv.available -%}<option value="{{ gv.id }}">{{ gv.title | escape }}</option>{%- endif -%}{%- endfor -%}</select>{%- endif -%}
+                        </span>
                         {%- if g_label_up == 'FREE' -%}<span class="ov free">FREE</span>{%- else -%}<s class="ov">{{ g_label }}</s>{%- endif -%}
                       </li>
                     {%- endif -%}
@@ -366,7 +368,10 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
 {%- assign cart_gift = section.settings.cart_gift_product -%}
 {%- if cart_gift == blank -%}{%- assign cart_gift = all_products[section.settings.storage_gift_handle] -%}{%- endif -%}
 {%- assign cart_gift_variant = cart_gift.selected_or_first_available_variant -%}
-<div id="bundle-gift-data" hidden><span data-bundle-gift data-applies-to="{{ section.settings.cart_gift_applies_to | default: 'both' }}" data-variant-id="{{ cart_gift_variant.id }}" data-product-title="{{ cart_gift.title | escape }}" data-available="{{ cart_gift_variant.available }}"></span></div>
+<div id="bundle-gift-data" hidden><span data-bundle-gift data-applies-to="{{ section.settings.cart_gift_applies_to | default: 'both' }}" data-variant-id="{{ cart_gift_variant.id }}" data-product-title="{{ cart_gift.title | escape }}" data-available="{{ cart_gift_variant.available }}"></span>
+{%- for bb in section.blocks -%}{%- if bb.type == 'bundle_gift' and bb.settings.product != blank -%}{%- assign bgv = bb.settings.product.selected_or_first_available_variant -%}<span data-bundle-gift data-gift-block="{{ bb.id }}" data-applies-to="{{ bb.settings.applies_to | default: 'both' }}" data-variant-id="{{ bgv.id }}" data-product-title="{{ bb.settings.product.title | escape }}" data-available="{{ bgv.available }}"></span>{%- endif -%}{%- endfor -%}
+<style>.ogifts .ogvar{display:block;margin-top:5px;max-width:100%;font:inherit;font-size:12px;padding:3px 6px;border:1px solid #c9d3dd;border-radius:6px;background:#fff;color:inherit;cursor:pointer}</style>
+</div>
 
 
       <div class="ww-addons" id="ww-addons" aria-label="Add to your order, 15% off">
@@ -527,6 +532,8 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
 
     giftEls.forEach(function(g) {
       var gid = parseInt(g.dataset.variantId, 10);
+      var gpick = g.dataset.giftBlock ? sel.querySelector('select.ogvar[data-gift-block="' + g.dataset.giftBlock + '"]') : null;
+      if (gpick && gpick.value) { gid = parseInt(gpick.value, 10); }
       if (gid) {
         items.push({
           id: gid,
@@ -1466,7 +1473,8 @@ delivery|+ FREE Delivery||FREE{%- endcapture -%}
    "options": [
     { "value": "both", "label": "Both pump cards" },
     { "value": "double", "label": "Double Pump only" },
-    { "value": "single", "label": "Single Pump only" }
+    { "value": "single", "label": "Single Pump only" },
+    { "value": "none", "label": "None (use the Free gift rows)" }
    ]
   },
   {
