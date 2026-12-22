@@ -486,7 +486,7 @@
         "fc_warmer": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_Aug_6_2026_08_44_45_PM.png",
+            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/ChatGPT_Image_Aug_6_2026_08_44_45_PM.png?v=1786038332",
             "round_image": true,
             "title": "Fast Bottle Warmer",
             "b1_hi": "Ready in minutes",
@@ -501,7 +501,7 @@
         "fc_bag": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/ChatGPTImageAug18_2026_06_03_54PM.png",
+            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/ChatGPTImageAug18_2026_06_03_54PM.png?v=1787068651",
             "round_image": true,
             "title": "Mom Bag",
             "b1_hi": "Everything organized",
@@ -516,7 +516,7 @@
         "fc_cover": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/Hb0e546c8235d4a52b4ed34e0837d221ej.jpg",
+            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/Hb0e546c8235d4a52b4ed34e0837d221ej.jpg?v=1787074637",
             "round_image": true,
             "title": "Nursing Cover",
             "b1_hi": "",
@@ -531,7 +531,7 @@
         "fc_brush": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_Aug_18_2026_09_04_25_PM.png",
+            "image": "https://cdn.shopify.com/s/files/1/0847/2120/5545/files/ChatGPT_Image_Aug_18_2026_09_04_25_PM.png?v=1787076272",
             "round_image": true,
             "title": "Cleaning Brush Set",
             "b1_hi": "",
@@ -548,7 +548,7 @@
           "settings": {
             "title": "Wearable Breast Pump",
             "video": "",
-            "poster": "",
+            "poster": "shopify://shop_images/weewonders-single-pump_fd9fad37-a530-4faa-977a-3d77a3e072a9.png",
             "soon_label": "Video coming soon"
           }
         },
@@ -557,7 +557,7 @@
           "settings": {
             "title": "Fast Bottle Warmer",
             "video": "",
-            "poster": "",
+            "poster": "shopify://shop_images/ChatGPT_Image_Aug_6_2026_08_44_45_PM.png",
             "soon_label": "Video coming soon"
           }
         },
@@ -566,7 +566,7 @@
           "settings": {
             "title": "Mom Bag",
             "video": "",
-            "poster": "",
+            "poster": "shopify://shop_images/ChatGPTImageAug18_2026_06_03_54PM.png",
             "soon_label": "Video coming soon"
           }
         },
@@ -575,7 +575,7 @@
           "settings": {
             "title": "Nursing Cover",
             "video": "",
-            "poster": "",
+            "poster": "shopify://shop_images/Hb0e546c8235d4a52b4ed34e0837d221ej.jpg",
             "soon_label": "Video coming soon"
           }
         },
@@ -584,7 +584,7 @@
           "settings": {
             "title": "Cleaning Brush Set",
             "video": "",
-            "poster": "",
+            "poster": "shopify://shop_images/ChatGPT_Image_Aug_18_2026_09_04_25_PM.png",
             "soon_label": "Video coming soon"
           }
         }
