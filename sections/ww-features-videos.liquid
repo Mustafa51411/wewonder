@@ -19,10 +19,10 @@
         {%- if pf_img == blank -%}
           {%- assign pf_low = block.settings.title | downcase -%}
           {%- if pf_low contains 'pump' -%}{%- assign pf_img_asset = 'ww-bundle-pf-pump.webp' -%}
-          {%- elsif pf_low contains 'warmer' -%}{%- assign pf_img_asset = 'ww-bundle-pf-warmer.jpg' -%}
-          {%- elsif pf_low contains 'bag' -%}{%- assign pf_img_asset = 'ww-bundle-pf-bag.jpg' -%}
-          {%- elsif pf_low contains 'cover' -%}{%- assign pf_img_asset = 'ww-bundle-pf-cover.jpg' -%}
-          {%- elsif pf_low contains 'brush' -%}{%- assign pf_img_asset = 'ww-bundle-pf-brush.jpg' -%}
+          {%- elsif pf_low contains 'warmer' -%}{%- assign pf_img_asset = 'ww-bundle-pf-warmer.webp' -%}
+          {%- elsif pf_low contains 'bag' -%}{%- assign pf_img_asset = 'ww-bundle-pf-bag.webp' -%}
+          {%- elsif pf_low contains 'cover' -%}{%- assign pf_img_asset = 'ww-bundle-pf-cover.webp' -%}
+          {%- elsif pf_low contains 'brush' -%}{%- assign pf_img_asset = 'ww-bundle-pf-brush.webp' -%}
           {%- endif -%}
         {%- endif -%}
         {%- if pf_img != blank -%}<img class="pf-img{% if block.settings.round_image %} pf-img-jpeg{% endif %}" src="{{ pf_img | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- elsif pf_img_asset != blank -%}<img class="pf-img{% if pf_img_asset contains '.jpg' or block.settings.round_image %} pf-img-jpeg{% endif %}" src="{{ pf_img_asset | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- endif -%}
