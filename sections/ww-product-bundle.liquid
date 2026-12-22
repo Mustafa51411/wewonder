@@ -118,7 +118,7 @@
                 {%- if vlow contains 'single' -%}{%- assign pump_single_var = v -%}{%- endif -%}
                 {%- if vlow contains 'double' -%}{%- assign pump_double_var = v -%}{%- endif -%}
               {%- endfor -%}
-              <img class="bi-img" id="pump-img" src="{% if bimg != blank %}{{ bimg | image_url: width: 300 }}{% endif %}" data-single-src="{% if pump_single_var != nil %}{{ pump_single_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% endif %}" data-double-src="{% if pump_double_var != nil %}{{ pump_double_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% endif %}" alt="{{ bname | escape }}">
+              <img class="bi-img" id="pump-img" src="{% if bimg != blank %}{{ bimg | image_url: width: 300 }}{% elsif pump_single_var != nil %}{{ pump_single_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% else %}{{ product.featured_image | image_url: width: 300 }}{% endif %}" data-single-src="{% if pump_single_var != nil %}{{ pump_single_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% endif %}" data-double-src="{% if pump_double_var != nil %}{{ pump_double_var.featured_image | default: product.featured_image | image_url: width: 300 }}{% endif %}" alt="{{ bname | escape }}">
               <span class="bi-info">
                 <span class="bi-name" id="pump-name">{{ bname }}</span>
                 <span class="bi-value" id="pump-value">${{ blk.settings.list_price }} value</span>
@@ -288,9 +288,10 @@
     var atc = document.getElementById('atc');
     if (!atc) return;
     var label = atc.querySelector('span') || atc;
-    var available = offer && offer.dataset.available === 'true';
-    atc.disabled = !available;
-    label.textContent = available ? atc.dataset.label : atc.dataset.soldOutLabel;
+    var sym = document.querySelector('.pump-opt.sel') || document.querySelector('.pump-opt');
+    var vid = (window.WWBundleVariantId) || (sym ? parseInt(sym.getAttribute('data-vid'), 10) : 0);
+    atc.disabled = !vid;
+    label.textContent = vid ? (atc.dataset.label || 'Add to cart') : (atc.dataset.soldOutLabel || 'Sold out');
   }
 
   window.pickO = function(el) {
