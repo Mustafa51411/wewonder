@@ -551,7 +551,8 @@
           "settings": {
             "title": "Wearable Breast Pump",
             "video": "shopify://files/videos/WhatsApp Video 2026-02-25 at 3.06.03 PM.mp4",
-            "soon_label": "Video coming soon"
+            "poster": "shopify://shop_images/Screenshot_2026-12-24_at_9.53.36_AM.png",
+            "soon_label": ""
           }
         },
         "vc_warmer": {
@@ -566,21 +567,22 @@
           "type": "video_card",
           "settings": {
             "title": "Mom Bag",
-            "soon_label": "Video coming soon"
+            "soon_label": ""
           }
         },
         "vc_cover": {
           "type": "video_card",
           "settings": {
             "title": "Nursing Cover",
-            "soon_label": "Video coming soon"
+            "video": "shopify://files/videos/v1c044g50000d7ql3rfog65hk7o32sdg.MP4",
+            "soon_label": ""
           }
         },
         "vc_brush": {
           "type": "video_card",
           "settings": {
             "title": "Cleaning Brush Set",
-            "soon_label": "Video coming soon"
+            "soon_label": ""
           }
         }
       },
