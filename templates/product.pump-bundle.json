@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ww_product_UGy4NT": {
@@ -12,7 +21,6 @@
             "name_single": "Wearable Breast Pump",
             "name_double": "Wearable Breast Pump (Double)",
             "list_price": "100",
-            "image": "",
             "included": false,
             "applies_to": "both",
             "cart_mode": "none"
@@ -24,8 +32,9 @@
             "type": "item",
             "product": "bottle-warmer",
             "name": "Fast Bottle Warmer",
+            "name_single": "Wearable Breast Pump",
+            "name_double": "Wearable Breast Pump (Double)",
             "list_price": "40",
-            "image": "",
             "included": false,
             "applies_to": "both",
             "cart_mode": "paid"
@@ -37,8 +46,9 @@
             "type": "item",
             "product": "untitled-aug18_13-12-05",
             "name": "Mom Bag",
+            "name_single": "Wearable Breast Pump",
+            "name_double": "Wearable Breast Pump (Double)",
             "list_price": "38",
-            "image": "",
             "included": true,
             "applies_to": "both",
             "cart_mode": "free"
@@ -50,8 +60,9 @@
             "type": "item",
             "product": "baby-nursing-cover",
             "name": "Nursing Cover",
+            "name_single": "Wearable Breast Pump",
+            "name_double": "Wearable Breast Pump (Double)",
             "list_price": "12",
-            "image": "",
             "included": true,
             "applies_to": "both",
             "cart_mode": "free"
@@ -63,8 +74,9 @@
             "type": "item",
             "product": "bottle-cleaning-brush",
             "name": "Cleaning Brush Set",
+            "name_single": "Wearable Breast Pump",
+            "name_double": "Wearable Breast Pump (Double)",
             "list_price": "16",
-            "image": "",
             "included": true,
             "applies_to": "both",
             "cart_mode": "free"
@@ -205,6 +217,15 @@
         "stamp_small": "month warranty",
         "show_gallery_warranty_badge": false,
         "rating": "4.8",
+        "eyebrow": "The Set",
+        "bundle_all_label": "All for",
+        "bundle_price_single": "160",
+        "bundle_was_single": "206",
+        "bundle_save_single": "46",
+        "bundle_instead_label": "instead of",
+        "addons_h_a": "Add to your order with a",
+        "addons_h_b": "Christmas discount",
+        "addons_pill": "15% off",
         "rating_note": "Loved by thousands of Lebanese mothers",
         "heading": "The Complete Breastfeeding Experience",
         "product_name": "The WeeWonders Wearable Breast Pump",
@@ -219,7 +240,7 @@
         "spec_2_small": "leak-proof cup",
         "spec_3_big": "4 modes",
         "spec_3_small": "12 levels each",
-        "atc_label": "Add to cart",
+        "default_variant": "single",
         "after_add": "cart",
         "show_whatsapp_buttons": true,
         "wa_label": "Order on WhatsApp",
@@ -241,23 +262,9 @@
         "monitor_price": "27",
         "monitor_was": "40",
         "monitor_image": "shopify://shop_images/c5f8a26a-9328-41e5-9284-ca9ca9cc063e_f313b296-6c62-4882-becc-955cb4e9a628.webp",
-        "reserve_double": false,
-        "reserve_single": false,
-        "reserve_label": "",
-        "reserve_eta": "7 to 14 days",
         "storage_gift_handle": "milk-storage-box",
         "warmer_gift_handle": "bottle-warmer",
-        "pillow_gift_handle": "breastfeeding-pillow",
-        "default_variant": "single",
-        "eyebrow": "The Set",
-        "bundle_all_label": "All for",
-        "bundle_price_single": "160",
-        "bundle_was_single": "206",
-        "bundle_save_single": "46",
-        "bundle_instead_label": "instead of",
-        "addons_h_a": "Add to your order with a",
-        "addons_h_b": "Christmas discount",
-        "addons_pill": "15% off"
+        "pillow_gift_handle": "breastfeeding-pillow"
       }
     },
     "ww_product_classic": {
@@ -408,6 +415,7 @@
         "offer_c4ibpi",
         "addon_card_a4LMwX"
       ],
+      "disabled": true,
       "name": "WW Product (top)",
       "settings": {
         "hide_announcement_bar": false,
@@ -463,58 +471,47 @@
         "storage_gift_handle": "milk-storage-box",
         "warmer_gift_handle": "bottle-warmer",
         "pillow_gift_handle": "breastfeeding-pillow"
-      },
-      "disabled": true
+      }
     },
     "ww_doctors_7BMrEf": {
       "type": "ww-features-videos",
-      "name": "WW Doctors videos",
-      "settings": {
-        "show_features": true,
-        "show_videos": true,
-        "videos_h_a": "See the products",
-        "videos_h_b": "in action"
-      },
       "blocks": {
         "fc_pump": {
           "type": "feature_card",
           "settings": {
-            "image": "",
             "round_image": false,
             "title": "Wearable Breast Pump",
             "b1_hi": "Hands-free",
-            "b1": " fit, inside her own bra",
+            "b1": "fit, inside her own bra",
             "b2_pre": "",
             "b2_hi": "Whisper quiet",
             "b2": ", under 50dB",
             "b3_hi": "4 flange sizes",
-            "b3": " plus a measuring tool"
+            "b3": "plus a measuring tool"
           }
         },
         "fc_warmer": {
           "type": "feature_card",
           "settings": {
-            "image": "",
             "round_image": false,
             "title": "Fast Bottle Warmer",
             "b1_hi": "Ready in minutes",
             "b1": ", straight from the fridge",
-            "b2_pre": "Shuts off ",
+            "b2_pre": "Shuts off",
             "b2_hi": "on its own",
             "b2": "",
             "b3_hi": "No more guessing",
-            "b3": " the temperature"
+            "b3": "the temperature"
           }
         },
         "fc_bag": {
           "type": "feature_card",
           "settings": {
-            "image": "",
             "round_image": false,
             "title": "Mom Bag",
             "b1_hi": "Everything organized",
-            "b1": " in one bag",
-            "b2_pre": "Insulated to ",
+            "b1": "in one bag",
+            "b2_pre": "Insulated to",
             "b2_hi": "keep milk cool",
             "b2": "",
             "b3_hi": "Carries like a normal bag",
@@ -524,12 +521,11 @@
         "fc_cover": {
           "type": "feature_card",
           "settings": {
-            "image": "",
             "round_image": false,
             "title": "Nursing Cover",
             "b1_hi": "",
             "b1": "Nurse or pump anywhere, privately",
-            "b2_pre": "Soft, breathable ",
+            "b2_pre": "Soft, breathable",
             "b2_hi": "muslin fabric",
             "b2": "",
             "b3_hi": "Adjustable neckline",
@@ -539,12 +535,11 @@
         "fc_brush": {
           "type": "feature_card",
           "settings": {
-            "image": "",
             "round_image": false,
             "title": "Cleaning Brush Set",
             "b1_hi": "",
             "b1": "A brush for every part",
-            "b2_pre": "Keeps everything ",
+            "b2_pre": "Keeps everything",
             "b2_hi": "spotless",
             "b2": ", fast",
             "b3_hi": "Stands up to air-dry",
@@ -555,8 +550,7 @@
           "type": "video_card",
           "settings": {
             "title": "Wearable Breast Pump",
-            "video": "",
-            "poster": "",
+            "video": "shopify://files/videos/WhatsApp Video 2026-02-25 at 3.06.03 PM.mp4",
             "soon_label": "Video coming soon"
           }
         },
@@ -564,17 +558,14 @@
           "type": "video_card",
           "settings": {
             "title": "Fast Bottle Warmer",
-            "video": "",
-            "poster": "",
-            "soon_label": "Video coming soon"
+            "video": "shopify://files/videos/v14044g50000d64p3e7og65oi9p9m390.MP4",
+            "soon_label": ""
           }
         },
         "vc_bag": {
           "type": "video_card",
           "settings": {
             "title": "Mom Bag",
-            "video": "",
-            "poster": "",
             "soon_label": "Video coming soon"
           }
         },
@@ -582,8 +573,6 @@
           "type": "video_card",
           "settings": {
             "title": "Nursing Cover",
-            "video": "",
-            "poster": "",
             "soon_label": "Video coming soon"
           }
         },
@@ -591,8 +580,6 @@
           "type": "video_card",
           "settings": {
             "title": "Cleaning Brush Set",
-            "video": "",
-            "poster": "",
             "soon_label": "Video coming soon"
           }
         }
@@ -608,7 +595,14 @@
         "vc_bag",
         "vc_cover",
         "vc_brush"
-      ]
+      ],
+      "name": "WW Doctors videos",
+      "settings": {
+        "show_features": true,
+        "show_videos": true,
+        "videos_h_a": "See the products",
+        "videos_h_b": "in action"
+      }
     },
     "ww_difference_LYJXzr": {
       "type": "ww-difference",
@@ -787,7 +781,6 @@
     },
     "ww_offer_bottom_riaPD8": {
       "type": "ww-offer-bottom-bundle",
-      "blocks": {},
       "name": "WW Bottom offer",
       "settings": {
         "h_a": "Grab the bundle at",
