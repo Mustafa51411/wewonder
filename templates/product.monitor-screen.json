@@ -1,0 +1,644 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "product": {
+      "type": "wwm-product",
+      "blocks": {
+        "photo-0": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-camera-and-screen-4.jpg",
+            "alt": "The bear camera and its 5-inch screen, with a baby on the screen"
+          }
+        },
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-mother-holds-screen-in-bed-3.jpg",
+            "alt": "A mother in bed at night holds the screen. It shows her baby in the dark"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-kitchen-3.jpg",
+            "alt": "The screen on the kitchen counter while a mother cooks"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-camera-in-babys-room-3.jpg",
+            "alt": "The camera on a chest of drawers in a baby's room, away from the crib"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-screen-in-hands-3.jpg",
+            "alt": "A mother sits on her bed and holds the screen, with her thumb on the arrows that turn the camera"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-father-at-work-2.jpg",
+            "alt": "A father at work sees his baby on his phone"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-mother-talks-to-baby-3.jpg",
+            "alt": "A mother holds the screen and presses the microphone button to talk to her baby"
+          }
+        },
+        "photo-7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-whats-in-the-box-3.jpg",
+            "alt": "The camera, the screen, two chargers, two cables, the wall mount, screws and the manual"
+          }
+        },
+        "point-8": {
+          "type": "point",
+          "settings": {
+            "text": "Shows you your baby in the dark"
+          }
+        },
+        "point-9": {
+          "type": "point",
+          "settings": {
+            "text": "Works at home without Wi-Fi or an app"
+          }
+        },
+        "point-10": {
+          "type": "point",
+          "settings": {
+            "text": "Alerts you when your baby cries"
+          }
+        },
+        "point-11": {
+          "type": "point",
+          "settings": {
+            "text": "Opens on your phone when you're out"
+          }
+        },
+        "promise-12": {
+          "type": "promise",
+          "settings": {
+            "title": "Cash on delivery",
+            "text": "Or pay by card"
+          }
+        },
+        "promise-13": {
+          "type": "promise",
+          "settings": {
+            "title": "2 to 3 days",
+            "text": "Delivery in Lebanon"
+          }
+        },
+        "promise-14": {
+          "type": "promise",
+          "settings": {
+            "title": "1 year",
+            "text": "Warranty"
+          }
+        },
+        "question-15": {
+          "type": "question",
+          "settings": {
+            "question": "Does it really work without Wi-Fi?",
+            "answer": "<p>Yes. The camera sends the picture straight to the screen. You only need Wi-Fi to watch from your phone.</p>"
+          }
+        },
+        "question-16": {
+          "type": "question",
+          "settings": {
+            "question": "Will it reach from his room to mine?",
+            "answer": "<p>It's made to be used around the house, through walls. Thick walls and long distances make the signal weaker. Send us a WhatsApp message about your home, and we'll tell you what to expect.</p>"
+          }
+        },
+        "question-17": {
+          "type": "question",
+          "settings": {
+            "question": "Will it alert me when he cries?",
+            "answer": "<p>Yes, on the screen and on your phone. Alerts on the phone need Wi-Fi.</p>"
+          }
+        },
+        "question-18": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to pay every month?",
+            "answer": "<p>No. You pay once. If you want to save videos, add a memory card. It isn't in the box.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "photo-0",
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "point-8",
+        "point-9",
+        "point-10",
+        "point-11",
+        "promise-12",
+        "promise-13",
+        "promise-14",
+        "question-15",
+        "question-16",
+        "question-17",
+        "question-18"
+      ],
+      "settings": {
+        "sub": "A camera for your baby's room, and a 5-inch screen that stays next to you.",
+        "wa_phone": "96181670851",
+        "wa_label": "Ask us on WhatsApp",
+        "wa_message": "Hi, I have a question about the Baby Monitor with Screen",
+        "show_bar": true
+      }
+    },
+    "tabs": {
+      "type": "wwm-tabs",
+      "blocks": {
+        "tab-0": {
+          "type": "tab",
+          "settings": {
+            "text": "At night",
+            "anchor": "night"
+          }
+        },
+        "tab-1": {
+          "type": "tab",
+          "settings": {
+            "text": "At home and out",
+            "anchor": "home"
+          }
+        },
+        "tab-2": {
+          "type": "tab",
+          "settings": {
+            "text": "Screen or phone",
+            "anchor": "phone"
+          }
+        },
+        "tab-3": {
+          "type": "tab",
+          "settings": {
+            "text": "Alerts",
+            "anchor": "alerts"
+          }
+        },
+        "tab-4": {
+          "type": "tab",
+          "settings": {
+            "text": "Without Wi-Fi",
+            "anchor": "wifi"
+          }
+        },
+        "tab-5": {
+          "type": "tab",
+          "settings": {
+            "text": "In the box",
+            "anchor": "box"
+          }
+        },
+        "tab-6": {
+          "type": "tab",
+          "settings": {
+            "text": "Questions",
+            "anchor": "questions"
+          }
+        }
+      },
+      "block_order": [
+        "tab-0",
+        "tab-1",
+        "tab-2",
+        "tab-3",
+        "tab-4",
+        "tab-5",
+        "tab-6"
+      ],
+      "settings": {
+        "label": "On this page"
+      }
+    },
+    "night": {
+      "type": "wwm-hero",
+      "settings": {
+        "anchor": "night",
+        "image": "shopify://shop_images/baby-monitor-night-hero-3.jpg",
+        "image_mobile": "shopify://shop_images/baby-monitor-night-hero-phone-3.jpg",
+        "alt": "The screen on a nightstand at night, seen from bed. It shows a baby lying awake in the dark",
+        "heading": "See if your baby is awake before you get up",
+        "text": "He makes a noise at night, and you don't know if he woke up. Look at the screen next to your bed. It shows him in the dark."
+      }
+    },
+    "sounds": {
+      "type": "wwm-cards",
+      "blocks": {
+        "card-0": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-night-grunting.jpg",
+            "alt": "Night picture of a baby asleep, making a face",
+            "title": "He's grunting.",
+            "text": "He's asleep."
+          }
+        },
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-night-screeching.jpg",
+            "alt": "Night picture of a baby asleep with an open mouth",
+            "title": "He's screeching.",
+            "text": "He's asleep."
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-night-awake.jpg",
+            "alt": "Night picture of a baby with open eyes",
+            "title": "He's quiet.",
+            "text": "He's awake."
+          }
+        }
+      },
+      "block_order": [
+        "card-0",
+        "card-1",
+        "card-2"
+      ],
+      "settings": {
+        "anchor": "",
+        "layout": "night",
+        "cream": true,
+        "heading": "You can't tell from the sound if your baby is awake",
+        "lead": "Some babies grunt, screech and kick in their sleep. If you go in to check, the sound of the door can wake him up. With the screen, you look first, and then you decide if you need to go.",
+        "note": ""
+      }
+    },
+    "home": {
+      "type": "wwm-cards",
+      "blocks": {
+        "card-0": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-kitchen-wide-3.jpg",
+            "alt": "A mother cooks in her kitchen with the screen on the counter next to her",
+            "title": "At home",
+            "text": "Keep the screen in the kitchen, in the living room or next to your bed. You don't need your phone to see him."
+          }
+        },
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-father-at-work-wide-2.jpg",
+            "alt": "A father at his desk sees his baby on his phone",
+            "title": "When you're out",
+            "text": "Open the app and see him from work or from the supermarket. You can share it with his father and his grandparents, so they see him on their phones too."
+          }
+        }
+      },
+      "block_order": [
+        "card-0",
+        "card-1"
+      ],
+      "settings": {
+        "anchor": "home",
+        "layout": "duo",
+        "cream": false,
+        "heading": "Use the screen at home and your phone when you're out",
+        "lead": "",
+        "note": "To watch from a phone, the camera has to be connected to your home Wi-Fi."
+      }
+    },
+    "compare": {
+      "type": "wwm-compare",
+      "blocks": {
+        "row-0": {
+          "type": "row",
+          "settings": {
+            "what": "To see your baby at night",
+            "left": "You unlock your phone, open the app and wait for the picture",
+            "right": "You look at the screen next to your bed"
+          }
+        },
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "what": "Battery",
+            "left": "The app uses up your phone's battery",
+            "right": "The screen has its own battery and charger"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "what": "If the Wi-Fi stops",
+            "left": "The picture stops",
+            "right": "The screen still shows him"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "what": "If his grandmother is with him",
+            "left": "She needs the app on her phone",
+            "right": "You give her the screen"
+          }
+        }
+      },
+      "block_order": [
+        "row-0",
+        "row-1",
+        "row-2",
+        "row-3"
+      ],
+      "settings": {
+        "anchor": "phone",
+        "cream": true,
+        "heading": "Why not just use a phone and a Wi-Fi camera?",
+        "lead": "You can. This is what changes when the camera has its own screen.",
+        "left": "Phone and a Wi-Fi camera",
+        "right": "This monitor"
+      }
+    },
+    "alerts": {
+      "type": "wwm-cards",
+      "blocks": {
+        "card-0": {
+          "type": "card",
+          "settings": {
+            "title": "Your baby cries",
+            "tag": "Screen and phone",
+            "tag_screen": true,
+            "tag_phone": true
+          }
+        },
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "His room gets too hot or too cold",
+            "tag": "Screen and phone",
+            "tag_screen": true,
+            "tag_phone": true
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "He moves",
+            "tag": "Phone only",
+            "tag_screen": false,
+            "tag_phone": true
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "He leaves the area you chose",
+            "tag": "Phone only",
+            "tag_screen": false,
+            "tag_phone": true
+          }
+        }
+      },
+      "block_order": [
+        "card-0",
+        "card-1",
+        "card-2",
+        "card-3"
+      ],
+      "settings": {
+        "anchor": "alerts",
+        "layout": "alert",
+        "cream": false,
+        "heading": "It alerts you when your baby cries",
+        "lead": "You don't have to keep looking at the screen. This is what it alerts you about, and where the alert shows up.",
+        "note": "Alerts on the phone need Wi-Fi. An alert can come late or not come at all, so keep checking on him yourself."
+      }
+    },
+    "wifi": {
+      "type": "wwm-ways",
+      "blocks": {
+        "way-0": {
+          "type": "way",
+          "settings": {
+            "title": "With the screen",
+            "first": "Camera",
+            "middle": "",
+            "last": "Screen",
+            "last_icon": "screen",
+            "text": "The picture goes straight from the camera to the screen. It works when the internet is down."
+          }
+        },
+        "way-1": {
+          "type": "way",
+          "settings": {
+            "title": "With the phone",
+            "first": "Camera",
+            "middle": "Your Wi-Fi",
+            "last": "Phone",
+            "last_icon": "phone",
+            "text": "The picture goes through the internet, so you can see him from anywhere."
+          }
+        }
+      },
+      "block_order": [
+        "way-0",
+        "way-1"
+      ],
+      "settings": {
+        "anchor": "wifi",
+        "cream": true,
+        "heading": "It doesn't need the internet to show you your baby",
+        "lead": "If you never connect the camera to your Wi-Fi, it never goes online. You choose if you want to use the app."
+      }
+    },
+    "more": {
+      "type": "wwm-cards",
+      "blocks": {
+        "card-0": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-screen-in-hands-wide-3.jpg",
+            "alt": "A thumb on the arrow of the screen",
+            "title": "Turn the camera",
+            "text": "Press the arrows on the screen to look left, right, up or down. You don't have to go into his room to move it."
+          }
+        },
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-mother-talks-to-baby-wide-3.jpg",
+            "alt": "A mother holds the screen with her thumb on the microphone button",
+            "title": "Talk to him",
+            "text": "Press the microphone button on the screen, and he hears your voice in his room."
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-lullaby-camera-3.jpg",
+            "alt": "The camera on a chest of drawers, turned towards a baby asleep in the crib",
+            "title": "Play him a lullaby",
+            "text": "The camera has lullabies in it, so you don't leave a phone in his room to play them."
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-dark-room-3.jpg",
+            "alt": "The camera in a baby's dark room at night",
+            "title": "Keep his room dark",
+            "text": "The camera sees in the dark with infrared. There's no light shining on him while he sleeps."
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-room-temperature-3.jpg",
+            "alt": "A hand points a remote at the air conditioner in a baby's room",
+            "title": "Check how warm his room is",
+            "text": "The temperature of the room shows on the screen."
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-monitor-balcony-3.jpg",
+            "alt": "A mother hangs clothes on the balcony with the screen on the table next to her",
+            "title": "Carry the screen around",
+            "text": "It works for about 6 hours on its battery. At night, keep it plugged in next to your bed."
+          }
+        }
+      },
+      "block_order": [
+        "card-0",
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ],
+      "settings": {
+        "anchor": "",
+        "layout": "feature",
+        "cream": false,
+        "heading": "What else you can do with it",
+        "lead": "",
+        "note": ""
+      }
+    },
+    "box": {
+      "type": "wwm-box",
+      "settings": {
+        "anchor": "box",
+        "cream": true,
+        "image": "shopify://shop_images/baby-monitor-whats-in-the-box-wide-3.jpg",
+        "alt": "The camera, the screen, two chargers, two cables, the wall mount, screws and the manual on a table",
+        "heading": "What's in the box",
+        "items": "<ul><li>The camera</li><li>The 5-inch screen</li><li>Two chargers with their cables</li><li>A wall mount with screws</li><li>The manual</li></ul>",
+        "setup_heading": "How to set it up",
+        "steps": "<ol><li>Put the camera on a shelf or a dresser, at least one metre from the crib, and plug it in.</li><li>Charge the screen and turn it on.</li><li>Follow the manual to pair them. Your baby's room shows up on the screen.</li></ol>",
+        "help": "If you get stuck, send us a message on WhatsApp and we'll do it with you."
+      }
+    },
+    "questions": {
+      "type": "wwm-faq",
+      "blocks": {
+        "question-0": {
+          "type": "question",
+          "settings": {
+            "question": "Can the screen stay on all night?",
+            "answer": "<p>Yes, when it's plugged in. On its battery it lasts about 6 hours with the picture on.</p>"
+          }
+        },
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "What happens when the electricity goes off?",
+            "answer": "<p>The camera has to stay plugged in, so it turns off unless you have a generator or a UPS. The screen has its own battery, but it needs the camera to show you a picture.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Can his father watch from his own phone?",
+            "answer": "<p>Yes. You share the camera with him in the app. You can share it with his grandparents too, even if they live in another country.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I save videos?",
+            "answer": "<p>Yes, on a memory card of up to 128GB. The card isn't in the box, and there's no monthly fee.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "How clear is the picture?",
+            "answer": "<p>The camera is 2K. The screen is 5 inches and 720p.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Does it measure his breathing?",
+            "answer": "<p>No. It lets you see him and hear him. It doesn't measure his breathing, his heartbeat or his body temperature, and it doesn't replace checking on him.</p>"
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "question": "What if something goes wrong with it?",
+            "answer": "<p>Send us a message on WhatsApp. It has a 1-year warranty.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-0",
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5",
+        "question-6"
+      ],
+      "settings": {
+        "anchor": "questions",
+        "heading": "Questions parents ask"
+      }
+    }
+  },
+  "order": [
+    "product",
+    "tabs",
+    "night",
+    "sounds",
+    "home",
+    "compare",
+    "alerts",
+    "wifi",
+    "more",
+    "box",
+    "questions"
+  ]
+}

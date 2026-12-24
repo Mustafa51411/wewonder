@@ -1,0 +1,32 @@
+{{ 'wwm.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="wwm wwm-s{% if s.cream %} wwm--cream{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}><div class="wwm-w">
+  <h2>{{ s.heading }}</h2>
+  {%- if s.lead != blank -%}<p class="wwm-lead">{{ s.lead }}</p>{%- endif -%}
+  <div class="wwm-g wwm-g--duo">
+    {%- for block in section.blocks -%}
+      <div class="wwm-way" {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3>
+        <ol class="wwm-line" role="list">
+          <li>{% render 'wwm-icon', icon: 'camera' %}{{ block.settings.first }}</li><li class="wwm-ar" aria-hidden="true"></li>
+          {%- if block.settings.middle != blank -%}<li>{% render 'wwm-icon', icon: 'wifi' %}{{ block.settings.middle }}</li><li class="wwm-ar" aria-hidden="true"></li>{%- endif -%}
+          <li>{% render 'wwm-icon', icon: block.settings.last_icon %}{{ block.settings.last }}</li>
+        </ol>
+        <p>{{ block.settings.text }}</p></div>
+    {%- endfor -%}
+  </div>
+</div></div>
+{% schema %}
+{
+  "name": "Monitor: how it connects",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for the tabs" },
+    { "type": "checkbox", "id": "cream", "label": "Cream background", "default": true },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "It doesn't need the internet to show you your baby" },
+    { "type": "textarea", "id": "lead", "label": "Text under the heading" }
+  ],
+  "blocks": [ { "type": "way", "name": "Way", "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "With the screen" }, { "type": "text", "id": "first", "label": "First step", "default": "Camera" }, { "type": "text", "id": "middle", "label": "Middle step (optional)" }, { "type": "text", "id": "last", "label": "Last step", "default": "Screen" },
+    { "type": "select", "id": "last_icon", "label": "Icon of the last step", "default": "screen", "options": [ { "value": "screen", "label": "Screen" }, { "value": "phone", "label": "Phone" } ] }, { "type": "textarea", "id": "text", "label": "Text" } ] } ],
+  "presets": [ { "name": "Monitor: how it connects" } ]
+}
+{% endschema %}

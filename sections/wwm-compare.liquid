@@ -1,0 +1,27 @@
+{{ 'wwm.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="wwm wwm-s{% if s.cream %} wwm--cream{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}><div class="wwm-w">
+  <h2>{{ s.heading }}</h2>
+  {%- if s.lead != blank -%}<p class="wwm-lead">{{ s.lead }}</p>{%- endif -%}
+  <table class="wwm-table">
+    <thead><tr><td></td><th scope="col">{{ s.left }}</th><th scope="col">{{ s.right }}</th></tr></thead>
+    <tbody>
+      {%- for block in section.blocks -%}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.what }}</th><td>{{ block.settings.left }}</td><td>{{ block.settings.right }}</td></tr>{%- endfor -%}
+    </tbody>
+  </table>
+</div></div>
+{% schema %}
+{
+  "name": "Monitor: comparison",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for the tabs" },
+    { "type": "checkbox", "id": "cream", "label": "Cream background", "default": true },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why not just use a phone and a Wi-Fi camera?" },
+    { "type": "textarea", "id": "lead", "label": "Text under the heading" },
+    { "type": "text", "id": "left", "label": "Name of the other one", "default": "Phone and a Wi-Fi camera" },
+    { "type": "text", "id": "right", "label": "Name of ours", "default": "This monitor" }
+  ],
+  "blocks": [ { "type": "row", "name": "Row", "settings": [ { "type": "text", "id": "what", "label": "What", "default": "Battery" }, { "type": "text", "id": "left", "label": "The other one" }, { "type": "text", "id": "right", "label": "Ours" } ] } ],
+  "presets": [ { "name": "Monitor: comparison" } ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+<nav class="wwm wwm-tabs" aria-label="{{ section.settings.label | escape }}"><ul role="list">
+  {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><a href="#{{ block.settings.anchor | handleize }}">{{ block.settings.text }}</a></li>{%- endfor -%}
+</ul></nav>
+{% schema %}
+{
+  "name": "Monitor: tabs",
+  "class": "wwm-tabs-wrap",
+  "settings": [ { "type": "text", "id": "label", "label": "Name (screen readers)", "default": "On this page" } ],
+  "blocks": [ { "type": "tab", "name": "Tab", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "At night" }, { "type": "text", "id": "anchor", "label": "Section name it goes to", "default": "night" } ] } ],
+  "presets": [ { "name": "Monitor: tabs" } ]
+}
+{% endschema %}

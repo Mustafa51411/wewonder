@@ -1,0 +1,16 @@
+{{ 'wwm.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="wwm wwm-s"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}><div class="wwm-w">
+  <h2>{{ s.heading }}</h2>
+  <div class="wwm-faq">
+    {%- for block in section.blocks -%}<details class="wwm-q"{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>{%- endfor -%}
+  </div>
+</div></div>
+{% schema %}
+{
+  "name": "Monitor: questions",
+  "settings": [ { "type": "text", "id": "anchor", "label": "Section name for the tabs" }, { "type": "text", "id": "heading", "label": "Heading", "default": "Questions parents ask" } ],
+  "blocks": [ { "type": "question", "name": "Question", "settings": [ { "type": "text", "id": "question", "label": "Question", "default": "Can I save videos?" }, { "type": "richtext", "id": "answer", "label": "Answer" } ] } ],
+  "presets": [ { "name": "Monitor: questions" } ]
+}
+{% endschema %}

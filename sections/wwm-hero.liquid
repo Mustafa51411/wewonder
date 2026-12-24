@@ -1,0 +1,25 @@
+{{ 'wwm.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="wwm wwm-hero"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="wwm-hero__t"><h2>{{ s.heading }}</h2>{% if s.text != blank %}<p>{{ s.text }}</p>{% endif %}</div>
+  {%- if s.image != blank -%}
+    <picture>
+      {%- if s.image_mobile != blank -%}<source media="(max-width: 800px)" srcset="{{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">{%- endif -%}
+      {{ s.image | image_url: width: 2400 | image_tag: widths: '900,1400,1900,2400', sizes: '100vw', loading: 'lazy', alt: s.alt }}
+    </picture>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Monitor: big picture",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for the tabs" },
+    { "type": "image_picker", "id": "image", "label": "Picture (wide)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Picture for phones (square)" },
+    { "type": "text", "id": "alt", "label": "What the picture shows" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See if your baby is awake before you get up" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "presets": [ { "name": "Monitor: big picture" } ]
+}
+{% endschema %}

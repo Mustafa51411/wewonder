@@ -1,0 +1,41 @@
+{{ 'wwm.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="wwm wwm-s{% if s.cream %} wwm--cream{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}><div class="wwm-w">
+  <h2>{{ s.heading }}</h2>
+  {%- if s.lead != blank -%}<p class="wwm-lead">{{ s.lead }}</p>{%- endif -%}
+  <div class="wwm-g wwm-g--{{ s.layout }}">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="wwm-c" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}
+          {%- assign sizes = '(min-width: 801px) 380px, 80vw' -%}
+          {%- if s.layout == 'duo' -%}{%- assign sizes = '(min-width: 801px) 580px, 100vw' -%}{%- endif -%}
+          {{ b.image | image_url: width: 1500 | image_tag: widths: '400,700,1000,1500', sizes: sizes, loading: 'lazy', alt: b.alt }}
+        {%- endif -%}
+        <div class="wwm-c__t"><h3>{{ b.title }}</h3>{% if b.text != blank %}<p>{{ b.text }}</p>{% endif %}</div>
+        {%- if b.tag != blank -%}
+          <span class="wwm-tag">{%- if b.tag_screen -%}{% render 'wwm-icon', icon: 'screen' %}{%- endif -%}{%- if b.tag_phone -%}{% render 'wwm-icon', icon: 'phone' %}{%- endif -%}{{ b.tag }}</span>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if s.note != blank -%}<p class="wwm-note">{{ s.note }}</p>{%- endif -%}
+</div></div>
+{% schema %}
+{
+  "name": "Monitor: cards",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for the tabs" },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "feature", "options": [ { "value": "feature", "label": "3 cards with pictures" }, { "value": "duo", "label": "2 big pictures" }, { "value": "night", "label": "3 night pictures" }, { "value": "alert", "label": "4 small cards" } ] },
+    { "type": "checkbox", "id": "cream", "label": "Cream background", "default": false },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What else you can do with it" },
+    { "type": "textarea", "id": "lead", "label": "Text under the heading" },
+    { "type": "textarea", "id": "note", "label": "Small text at the bottom" }
+  ],
+  "blocks": [ { "type": "card", "name": "Card", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Picture" }, { "type": "text", "id": "alt", "label": "What the picture shows" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Turn the camera" }, { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "tag", "label": "Label" }, { "type": "checkbox", "id": "tag_screen", "label": "Screen icon in the label", "default": false }, { "type": "checkbox", "id": "tag_phone", "label": "Phone icon in the label", "default": false } ] } ],
+  "presets": [ { "name": "Monitor: cards" } ]
+}
+{% endschema %}

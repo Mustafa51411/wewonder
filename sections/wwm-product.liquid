@@ -1,0 +1,106 @@
+{{ 'wwm.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wwm.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign s = section.settings
+  assign photos = section.blocks | where: 'type', 'photo'
+  assign points = section.blocks | where: 'type', 'point'
+  assign promises = section.blocks | where: 'type', 'promise'
+  assign questions = section.blocks | where: 'type', 'question'
+-%}
+<div class="wwm"><div class="wwm-w wwm-top">
+  <div class="wwm-gal">
+    <div class="wwm-stage" tabindex="0" role="group" aria-label="{{ product.title | escape }}">
+      {%- for block in photos -%}
+        <div class="wwm-slide" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {%- liquid
+              assign how = 'lazy'
+              if forloop.first
+                assign how = 'eager'
+              endif
+              assign alt = block.settings.alt | default: block.settings.image.alt | default: product.title | escape
+            -%}
+            {{ block.settings.image | image_url: width: 1500 | image_tag: widths: '400,700,1000,1500', sizes: '(min-width: 801px) 600px, 100vw', loading: how, alt: alt }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <button type="button" class="wwm-arrow wwm-arrow--p" aria-label="{{ s.prev_label | escape }}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11.500 3 5.500 9l6 6"/></svg></button>
+    <button type="button" class="wwm-arrow wwm-arrow--n" aria-label="{{ s.next_label | escape }}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6.500 3 6 6-6 6"/></svg></button>
+    <div class="wwm-thumbs">
+      {%- for block in photos -%}
+        <button type="button" aria-label="{{ block.settings.alt | default: product.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}>
+          {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div>
+    <h1>{{ product.title }}</h1>
+    {%- if s.sub != blank -%}<p class="wwm-sub">{{ s.sub }}</p>{%- endif -%}
+    <div class="wwm-price">
+      <span>{{ v.price | money_without_trailing_zeros }}</span>
+      {%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+    </div>
+    <ul class="wwm-pts" role="list">
+      {%- for block in points -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endfor -%}
+    </ul>
+    <product-form class="wwm-form">
+      <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+      {%- form 'product', product, id: form_id, data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ v.id }}" disabled="disabled">
+        <button type="submit" name="add" class="wwm-btn"{% unless v.available %} disabled="disabled"{% endunless %}>
+          {%- if v.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+        </button>
+      {%- endform -%}
+    </product-form>
+    {%- if s.wa_phone != blank -%}
+      <a class="wwm-btn wwm-btn--o" href="https://api.whatsapp.com/send/?phone={{ s.wa_phone | escape }}&text={{ s.wa_message | url_encode }}&type=phone_number&app_absent=0" target="_blank" rel="noopener">{% render 'wwm-icon', icon: 'whatsapp' %}{{ s.wa_label }}</a>
+    {%- endif -%}
+    <div class="wwm-prom">
+      {%- for block in promises -%}<div {{ block.shopify_attributes }}><b>{{ block.settings.title }}</b>{{ block.settings.text }}</div>{%- endfor -%}
+    </div>
+    {%- for block in questions -%}
+      <details class="wwm-q"{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- if s.show_bar -%}
+<div class="wwm-bar" inert><div>
+  {%- if photos.first.settings.image != blank -%}{{ photos.first.settings.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+  <b>{{ product.title }}</b><span>{{ v.price | money_without_trailing_zeros }}</span>
+  <button type="submit" form="{{ form_id }}" class="wwm-btn"{% unless v.available %} disabled="disabled"{% endunless %}>
+    {%- if v.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+  </button>
+</div></div>
+{%- endif -%}
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Monitor: product",
+  "settings": [
+    { "type": "text", "id": "sub", "label": "Line under the title" },
+    { "type": "text", "id": "wa_phone", "label": "WhatsApp number", "info": "Digits only, with the country code. Leave empty to hide the button.", "default": "96181670851" },
+    { "type": "text", "id": "wa_label", "label": "WhatsApp button", "default": "Ask us on WhatsApp" },
+    { "type": "text", "id": "wa_message", "label": "WhatsApp message", "default": "Hi, I have a question about the Baby Monitor with Screen" },
+    { "type": "checkbox", "id": "show_bar", "label": "Show the bar at the bottom", "default": true },
+    { "type": "text", "id": "prev_label", "label": "Previous photo (screen readers)", "default": "Previous photo" },
+    { "type": "text", "id": "next_label", "label": "Next photo (screen readers)", "default": "Next photo" }
+  ],
+  "blocks": [
+    { "type": "photo", "name": "Photo", "settings": [ { "type": "image_picker", "id": "image", "label": "Photo (square)" }, { "type": "text", "id": "alt", "label": "What the photo shows" } ] },
+    { "type": "point", "name": "Point", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Shows you your baby in the dark" } ] },
+    { "type": "promise", "name": "Promise", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Cash on delivery" }, { "type": "text", "id": "text", "label": "Text" } ] },
+    { "type": "question", "name": "Question", "settings": [ { "type": "text", "id": "question", "label": "Question", "default": "Does it work without Wi-Fi?" }, { "type": "richtext", "id": "answer", "label": "Answer" } ] }
+  ],
+  "presets": [ { "name": "Monitor: product" } ]
+}
+{% endschema %}
