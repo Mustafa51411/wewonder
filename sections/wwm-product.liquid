@@ -60,7 +60,7 @@
       {%- endform -%}
     </product-form>
     {%- if s.wa_phone != blank -%}
-      <a class="wwm-btn wwm-btn--o" href="https://api.whatsapp.com/send/?phone={{ s.wa_phone | escape }}&text={{ s.wa_message | url_encode }}&type=phone_number&app_absent=0" target="_blank" rel="noopener">{% render 'wwm-icon', icon: 'whatsapp' %}{{ s.wa_label }}</a>
+      <a class="wwm-btn wwm-btn--wa" href="https://api.whatsapp.com/send/?phone={{ s.wa_phone | escape }}&text={{ s.wa_message | url_encode }}&type=phone_number&app_absent=0" target="_blank" rel="noopener">{% render 'wwm-icon', icon: 'whatsapp' %}{{ s.wa_label }}</a>
     {%- endif -%}
     <div class="wwm-prom">
       {%- for block in promises -%}<div {{ block.shopify_attributes }}><b>{{ block.settings.title }}</b>{{ block.settings.text }}</div>{%- endfor -%}
